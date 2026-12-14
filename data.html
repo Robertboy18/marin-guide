@@ -5,16 +5,16 @@
 <link rel="stylesheet" href="style.css"></head>
 <body>
 <header class="site"><div class="bar"><a class="brand" href="index.html">Marin <span>end to end</span></a>
-<nav class="tabs"><a href="index.html">Overview</a><a href="history.html">History</a><a href="pretraining.html">Pretraining</a><a href="sft.html">SFT</a><a href="rl.html">RL</a><a href="evals.html">Evals</a><a href="data.html" class="on">Data and tasks</a><a href="now.html">Now</a><a href="glossary.html">Glossary</a></nav></div></header>
+<nav class="tabs"><a href="index.html">Overview</a><a href="history.html">History</a><a href="pretraining.html">Pretraining</a><a href="sft.html">SFT</a><a href="rl.html">RL</a><a href="evals.html">Evals</a><a href="data.html" class="on" aria-current="page">Data and tasks</a><a href="now.html">Now</a><a href="glossary.html">Glossary</a></nav></div></header>
 <main>
 <div class="prose-wide"><h1>Data and tasks</h1>
-<p class="lede">RL needs tasks, not text: a prompt, a way to check the answer, and some evidence that the check is right. This is the part of Marin I work on most (Lean), so it gets its own page. Below is how a dataset becomes RL tasks, what the task tooling does, and where Lean fits.</p>
-<h2 id="flow">How does a dataset become RL tasks?</h2>
-<figure id="fig-data-tasks"><div class="frame"><svg role="img" style="width:min(100%, 1098px)" data-w="824" data-h="188"
+<p class="lede">A theorem and its proof make a supervised training example. For RL, the model gets the statement and writes its own proof. A Lean grader checks whether the proof establishes the original theorem.</p>
+<h2 id="flow">How does Marin turn a dataset into RL tasks?</h2>
+<figure id="fig-data-tasks"><div class="frame"><svg aria-labelledby="fig-data-tasks-caption" role="group" style="width:min(100%, 1098px)" data-w="824" data-h="188"
  viewBox="0.00 0.00 823.60 187.60" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(10.8 176.8)">
-<g id="node1" class="node">
-<g id="a_node1"><a xlink:href="#step-ds" xlink:title="A public dataset, or tasks generated and validated by TaskForge" target="_self"><title>A public dataset, or tasks generated and validated by TaskForge</title>
+<g id="fig-data-tasks-graph0" class="graph" transform="scale(1 1) rotate(0) translate(10.8 176.8)">
+<g id="fig-data-tasks-node1" class="node">
+<g id="fig-data-tasks-a_node1"><a xlink:href="#step-ds" xlink:title="A public dataset, or tasks generated and validated by TaskForge" target="_self"><title>A public dataset, or tasks generated and validated by TaskForge</title>
 <path fill="#fdf4e3" stroke="#b7791f" stroke-width="1.3" d="M99.5,-166C99.5,-166 23.5,-166 23.5,-166 17.5,-166 11.5,-160 11.5,-154 11.5,-154 11.5,-127 11.5,-127 11.5,-121 17.5,-115 23.5,-115 23.5,-115 99.5,-115 99.5,-115 105.5,-115 111.5,-121 111.5,-127 111.5,-127 111.5,-154 111.5,-154 111.5,-160 105.5,-166 99.5,-166"/>
 <text text-anchor="start" x="39.5" y="-152.4" font-family="IBM Plex Sans Medium" font-size="12.00" fill="#1c2530">Dataset</text>
 <text text-anchor="start" x="22" y="-142" font-family="IBM Plex Sans" font-size="10.00" fill="#5a6876">Hugging Face or a</text>
@@ -23,8 +23,8 @@
 </a>
 </g>
 </g>
-<g id="node2" class="node">
-<g id="a_node2"><a xlink:href="#step-decl" xlink:title="Registered in task_curation/sources.py" target="_self"><title>Registered in task_curation/sources.py</title>
+<g id="fig-data-tasks-node2" class="node">
+<g id="fig-data-tasks-a_node2"><a xlink:href="#step-decl" xlink:title="Registered in task_curation/sources.py" target="_self"><title>Registered in task_curation/sources.py</title>
 <path fill="#fdf4e3" stroke="#b7791f" stroke-width="1.3" d="M324,-166C324,-166 249,-166 249,-166 243,-166 237,-160 237,-154 237,-154 237,-127 237,-127 237,-121 243,-115 249,-115 249,-115 324,-115 324,-115 330,-115 336,-121 336,-127 336,-127 336,-154 336,-154 336,-160 330,-166 324,-166"/>
 <text text-anchor="start" x="265" y="-152.4" font-family="IBM Plex Sans Medium" font-size="12.00" fill="#1c2530">Declare</text>
 <text text-anchor="start" x="247" y="-142" font-family="IBM Plex Sans" font-size="10.00" fill="#5a6876">converter, grader,</text>
@@ -33,12 +33,12 @@
 </a>
 </g>
 </g>
-<g id="edge1" class="edge">
+<g id="fig-data-tasks-edge1" class="edge">
 <path fill="none" stroke="#7b8794" stroke-width="1.2" d="M111.71,-140.5C146.68,-140.5 193.38,-140.5 229.71,-140.5"/>
 <polygon fill="#7b8794" stroke="#7b8794" stroke-width="1.2" points="229.83,-142.95 236.83,-140.5 229.83,-138.05 229.83,-142.95"/>
 </g>
-<g id="node3" class="node">
-<g id="a_node3"><a xlink:href="#step-camp" xlink:title="Converts, runs grader controls and GLM review, writes TaskSpec Parquet" target="_self"><title>Converts, runs grader controls and GLM review, writes TaskSpec Parquet</title>
+<g id="fig-data-tasks-node3" class="node">
+<g id="fig-data-tasks-a_node3"><a xlink:href="#step-camp" xlink:title="Converts, runs grader controls and GLM review, writes TaskSpec Parquet" target="_self"><title>Converts, runs grader controls and GLM review, writes TaskSpec Parquet</title>
 <path fill="#fdf4e3" stroke="#b7791f" stroke-width="1.3" d="M573,-161C573,-161 450,-161 450,-161 444,-161 438,-155 438,-149 438,-149 438,-132 438,-132 438,-126 444,-120 450,-120 450,-120 573,-120 573,-120 579,-120 585,-126 585,-132 585,-132 585,-149 585,-149 585,-155 579,-161 573,-161"/>
 <text text-anchor="start" x="484" y="-147.4" font-family="IBM Plex Sans Medium" font-size="12.00" fill="#1c2530">Campaign</text>
 <text text-anchor="start" x="460.5" y="-137" font-family="IBM Plex Sans" font-size="10.00" fill="#5a6876">QUICK, SAMPLE, FULL</text>
@@ -46,12 +46,12 @@
 </a>
 </g>
 </g>
-<g id="edge2" class="edge">
+<g id="fig-data-tasks-edge2" class="edge">
 <path fill="none" stroke="#7b8794" stroke-width="1.2" d="M336.16,-140.5C363.83,-140.5 398.97,-140.5 430.52,-140.5"/>
 <polygon fill="#7b8794" stroke="#7b8794" stroke-width="1.2" points="430.61,-142.95 437.61,-140.5 430.61,-138.05 430.61,-142.95"/>
 </g>
-<g id="node4" class="node">
-<g id="a_node4"><a xlink:href="#step-cat2" xlink:title="Published to rl&#45;data/catalog/production" target="_self"><title>Published to rl&#45;data/catalog/production</title>
+<g id="fig-data-tasks-node4" class="node">
+<g id="fig-data-tasks-a_node4"><a xlink:href="#step-cat2" xlink:title="Published to rl&#45;data/catalog/production" target="_self"><title>Published to rl&#45;data/catalog/production</title>
 <path fill="#f2f4f6" stroke="#6b7785" stroke-width="1.3" d="M778,-166C778,-166 695,-166 695,-166 689,-166 683,-160 683,-154 683,-154 683,-127 683,-127 683,-121 689,-115 695,-115 695,-115 778,-115 778,-115 784,-115 790,-121 790,-127 790,-127 790,-154 790,-154 790,-160 784,-166 778,-166"/>
 <text text-anchor="start" x="715" y="-152.4" font-family="IBM Plex Sans Medium" font-size="12.00" fill="#1c2530">Catalog</text>
 <text text-anchor="start" x="693" y="-142" font-family="IBM Plex Sans" font-size="10.00" fill="#5a6876">decisions, controls,</text>
@@ -60,12 +60,12 @@
 </a>
 </g>
 </g>
-<g id="edge3" class="edge">
+<g id="fig-data-tasks-edge3" class="edge">
 <path fill="none" stroke="#7b8794" stroke-width="1.2" d="M585.17,-140.5C614.47,-140.5 647.77,-140.5 675.66,-140.5"/>
 <polygon fill="#7b8794" stroke="#7b8794" stroke-width="1.2" points="676,-142.95 683,-140.5 676,-138.05 676,-142.95"/>
 </g>
-<g id="node5" class="node">
-<g id="a_node5"><a xlink:href="#step-atl" xlink:title="atlas.oa.dev; Atlas v2 (DB&#45;first) is a draft PR" target="_self"><title>atlas.oa.dev; Atlas v2 (DB&#45;first) is a draft PR</title>
+<g id="fig-data-tasks-node5" class="node">
+<g id="fig-data-tasks-a_node5"><a xlink:href="#step-atl" xlink:title="atlas.oa.dev; Atlas v2 (DB&#45;first) is a draft PR" target="_self"><title>atlas.oa.dev; Atlas v2 (DB&#45;first) is a draft PR</title>
 <path fill="#fcecf0" stroke="#b83258" stroke-width="1.3" d="M790,-46C790,-46 683,-46 683,-46 677,-46 671,-40 671,-34 671,-34 671,-17 671,-17 671,-11 677,-5 683,-5 683,-5 790,-5 790,-5 796,-5 802,-11 802,-17 802,-17 802,-34 802,-34 802,-40 796,-46 790,-46"/>
 <text text-anchor="start" x="722" y="-32.4" font-family="IBM Plex Sans Medium" font-size="12.00" fill="#1c2530">Atlas</text>
 <text text-anchor="start" x="691" y="-22" font-family="IBM Plex Sans" font-size="10.00" fill="#5a6876">browse every source</text>
@@ -73,12 +73,12 @@
 </a>
 </g>
 </g>
-<g id="edge4" class="edge">
+<g id="fig-data-tasks-edge4" class="edge">
 <path fill="none" stroke="#7b8794" stroke-width="1.2" d="M736.5,-114.98C736.5,-96.75 736.5,-72.24 736.5,-53.48"/>
 <polygon fill="#7b8794" stroke="#7b8794" stroke-width="1.2" points="738.95,-53.34 736.5,-46.34 734.05,-53.34 738.95,-53.34"/>
 </g>
-<g id="node6" class="node">
-<g id="a_node6"><a xlink:href="#step-sel" xlink:title="Removes overlap with held&#45;out sets and duplicates" target="_self"><title>Removes overlap with held&#45;out sets and duplicates</title>
+<g id="fig-data-tasks-node6" class="node">
+<g id="fig-data-tasks-a_node6"><a xlink:href="#step-sel" xlink:title="Removes overlap with held&#45;out sets and duplicates" target="_self"><title>Removes overlap with held&#45;out sets and duplicates</title>
 <path fill="#e5f4f2" stroke="#0f6e6a" stroke-width="1.3" d="M546.5,-51C546.5,-51 476.5,-51 476.5,-51 470.5,-51 464.5,-45 464.5,-39 464.5,-39 464.5,-12 464.5,-12 464.5,-6 470.5,0 476.5,0 476.5,0 546.5,0 546.5,0 552.5,0 558.5,-6 558.5,-12 558.5,-12 558.5,-39 558.5,-39 558.5,-45 552.5,-51 546.5,-51"/>
 <text text-anchor="start" x="485.5" y="-37.4" font-family="IBM Plex Sans Medium" font-size="12.00" fill="#1c2530">Selection</text>
 <text text-anchor="start" x="474.5" y="-27" font-family="IBM Plex Sans" font-size="10.00" fill="#5a6876">families, quotas,</text>
@@ -87,12 +87,12 @@
 </a>
 </g>
 </g>
-<g id="edge5" class="edge">
+<g id="fig-data-tasks-edge5" class="edge">
 <path fill="none" stroke="#7b8794" stroke-width="1.2" d="M686.57,-114.98C650.46,-96.52 601.75,-71.63 564.88,-52.78"/>
 <polygon fill="#7b8794" stroke="#7b8794" stroke-width="1.2" points="565.95,-50.58 558.6,-49.57 563.72,-54.94 565.95,-50.58"/>
 </g>
-<g id="node7" class="node">
-<g id="a_node7"><a xlink:href="#step-lock" xlink:title="Checked&#45;in definition plus a lock since 2026&#45;12&#45;11" target="_self"><title>Checked&#45;in definition plus a lock since 2026&#45;12&#45;11</title>
+<g id="fig-data-tasks-node7" class="node">
+<g id="fig-data-tasks-a_node7"><a xlink:href="#step-lock" xlink:title="Checked&#45;in definition plus a lock since 2026&#45;12&#45;11" target="_self"><title>Checked&#45;in definition plus a lock since 2026&#45;12&#45;11</title>
 <path fill="#e5f4f2" stroke="#0f6e6a" stroke-width="1.3" d="M340,-46C340,-46 233,-46 233,-46 227,-46 221,-40 221,-34 221,-34 221,-17 221,-17 221,-11 227,-5 233,-5 233,-5 340,-5 340,-5 346,-5 352,-11 352,-17 352,-17 352,-34 352,-34 352,-40 346,-46 340,-46"/>
 <text text-anchor="start" x="250" y="-32.4" font-family="IBM Plex Sans Medium" font-size="12.00" fill="#1c2530">Task set lock</text>
 <text text-anchor="start" x="253" y="-22" font-family="IBM Plex Sans" font-size="10.00" fill="#5a6876">versioned rows</text>
@@ -100,12 +100,12 @@
 </a>
 </g>
 </g>
-<g id="edge6" class="edge">
+<g id="fig-data-tasks-edge6" class="edge">
 <path fill="none" stroke="#7b8794" stroke-width="1.2" d="M464.33,-25.5C434.02,-25.5 394.01,-25.5 359.63,-25.5"/>
 <polygon fill="#7b8794" stroke="#7b8794" stroke-width="1.2" points="359.38,-23.05 352.38,-25.5 359.38,-27.95 359.38,-23.05"/>
 </g>
-<g id="node8" class="node">
-<g id="a_node8"><a xlink:href="#step-pres" xlink:title="Presets read their task sets from the locks" target="_self"><title>Presets read their task sets from the locks</title>
+<g id="fig-data-tasks-node8" class="node">
+<g id="fig-data-tasks-a_node8"><a xlink:href="#step-pres" xlink:title="Presets read their task sets from the locks" target="_self"><title>Presets read their task sets from the locks</title>
 <path fill="#e5f4f2" stroke="#0f6e6a" stroke-width="1.3" d="M111,-46C111,-46 12,-46 12,-46 6,-46 0,-40 0,-34 0,-34 0,-17 0,-17 0,-11 6,-5 12,-5 12,-5 111,-5 111,-5 117,-5 123,-11 123,-17 123,-17 123,-34 123,-34 123,-40 117,-46 111,-46"/>
 <text text-anchor="start" x="35.5" y="-32.4" font-family="IBM Plex Sans Medium" font-size="12.00" fill="#1c2530">RL preset</text>
 <text text-anchor="start" x="10" y="-22" font-family="IBM Plex Sans" font-size="10.00" fill="#5a6876">train and held&#45;out sets</text>
@@ -113,13 +113,13 @@
 </a>
 </g>
 </g>
-<g id="edge7" class="edge">
+<g id="fig-data-tasks-edge7" class="edge">
 <path fill="none" stroke="#7b8794" stroke-width="1.2" d="M220.82,-25.5C192.36,-25.5 159.03,-25.5 130.24,-25.5"/>
 <polygon fill="#7b8794" stroke="#7b8794" stroke-width="1.2" points="130.02,-23.05 123.02,-25.5 130.02,-27.95 130.02,-23.05"/>
 </g>
 </g>
 </svg>
-</div><figcaption><b>Figure 7.1.</b> From a dataset to an RL preset. A source is declared with its converter, grader and controls. A curation campaign converts it, runs the controls and samples GLM reviews into a catalog, and Atlas shows that catalog. A selection recipe then picks tasks into a versioned, locked task set that the presets read.</figcaption></figure>
+</div><figcaption id="fig-data-tasks-caption"><b>Figure 7.1.</b> From a dataset to an RL preset. A source is declared with its converter, grader and controls. A curation campaign converts it, runs the controls and samples GLM reviews into a catalog, and Atlas shows that catalog. A selection recipe then picks tasks into a versioned, locked task set that the presets read.</figcaption></figure>
 <div class="tablewrap"><table>
 <thead><tr>
 <th>Step</th>
@@ -167,8 +167,8 @@
 <td><code>mochi_rl.py</code>, <code>snowball_rl.py</code></td>
 </tr>
 </tbody></table></div>
-<p>A "control" is a known submission run through the grader before any model sees the task. The golden control (the reference solution) must score 1, and a negative or empty submission must score 0. A campaign runs the control on a seeded sample of at most 20 kept tasks. At a 95% pass rate the rest can skip validation; otherwise every kept task is validated and failures are rejected (<a href="https://github.com/marin-community/marin/blob/95314059c737532a2116c7c09509b5c4d12e2014/docs/references/task-curation.md#L259-L278">task-curation.md</a>). When I review a grader I go a bit further. I ask four questions: can a reply score 1 without solving the task, can it avoid its 0, can it stall the grader, and can it affect other grades?</p>
-<h2 id="tools">The task tooling</h2>
+<p>A "control" is a known submission run through the grader before any model sees the task. The golden control (the reference solution) must score 1, and a negative or empty submission must score 0. A campaign runs the control on a seeded sample of at most 20 kept tasks. At a 95% pass rate the rest can skip validation; otherwise every kept task is validated and failures are rejected (<a href="https://github.com/marin-community/marin/blob/95314059c737532a2116c7c09509b5c4d12e2014/docs/references/task-curation.md#L259-L278">task-curation.md</a>).</p>
+<h2 id="tools">Tools for building and checking tasks</h2>
 <div class="tablewrap"><table>
 <thead><tr>
 <th>Library</th>
@@ -197,7 +197,7 @@
 </tbody></table></div>
 <h2 id="atlas">Atlas v2</h2>
 <p>Atlas is being rebuilt. The old branch was frozen on 2026-12-05, and Atlas v2 (<a href="https://github.com/marin-community/marin/issues/12948">#12948</a>) is a "minimal DB-first" pipeline of ten stages per source, stored in Postgres. It's still a draft, and ownership moved from Ben Feuer to Zack Nichols this month. The process for adding a source, per Ben: grader fixes and loader code go to main, datasets to public Hugging Face, images to public GHCR, and then an issue tagging Zack and Matt Wittmann.</p>
-<p>One open problem, measured by Xiaoyuan Wang. With eval questions as the corpus, the default decontamination (8-grams, any shared feature) flags 2,883 of DAPO-Math-17k's 17,398 prompts. About 1,320 of those really hold an eval problem. The other 1,563 just share a stock phrase like "where m and n are relatively prime positive integers" (<a href="https://github.com/marin-community/marin/issues/12948#issuecomment-7543946779">comment</a>). Comparing the question itself finds the real copies without those false flags.</p>
+<p>Xiaoyuan Wang checked how often the filter flags unrelated questions. With eval questions as the corpus, the default filter (8-grams, any shared feature) flags 2,883 of DAPO-Math-17k's 17,398 prompts. About 1,320 of those really hold an eval problem. The other 1,563 just share a stock phrase like "where m and n are relatively prime positive integers" (<a href="https://github.com/marin-community/marin/issues/12948#issuecomment-7543946779">comment</a>). Comparing the question itself finds the real copies without those false flags.</p>
 <h2 id="lean">Where does Lean fit?</h2>
 <div class="tablewrap"><table>
 <thead><tr>
@@ -242,7 +242,7 @@
 </tr>
 </tbody></table></div>
 <p>Everything Lean in RL and evals is graded by the same kernel-replay grader (Lean 4.34.1): check the reference, compile the candidate, export, clean up, then verify the proof in the kernel. Since <a href="https://github.com/marin-community/marin/issues/13113">#13113</a>, a verify timeout scores 0 instead of ending as an infrastructure error, which RL would have skipped. Namespace and module support is approved and waiting to merge (<a href="https://github.com/marin-community/marin/issues/13054">#13054</a>), and the Goedel converter follows it (<a href="https://github.com/marin-community/marin/issues/12971">#12971</a>).</p>
-<p>On the way: our Nemotron-Math-Proofs-Lean-v4.34.1 dataset on Hugging Face (421,675 proofs of 368,218 statements), the SFT allowlist in <a href="https://github.com/marin-community/marin/issues/11648">#11648</a> (323,155 rows), Goedel RL V2 (about 96,800 tasks) and AuXSpec (3,337 tasks). There's plenty left to do here :)</p></div>
+<p>Other Lean datasets under consideration include the Nemotron-Math-Proofs-Lean-v4.34.1 dataset on Hugging Face (421,675 proofs of 368,218 statements), the SFT allowlist in <a href="https://github.com/marin-community/marin/issues/11648">#11648</a> (323,155 rows), Goedel RL V2 (about 96,800 tasks) and AuXSpec (3,337 tasks).</p></div>
 </main>
-<footer>An unofficial guide to Marin by Robert Joseph George, built 2026-12-14 from Marin main 95314059c7 (2026-12-13) and the public GitHub threads. Not an official Marin page. Corrections welcome.</footer>
+<footer>Updated December 2026</footer>
 </body></html>

@@ -93,3 +93,21 @@ footer { max-width: 1060px; margin: 0 auto; padding: 18px 28px 40px; color: var(
 .tl-key { display: flex; gap: 16px; font-size: 0.8rem; color: var(--muted); margin-bottom: 6px; }
 .tl-key span::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 5px; border-radius: 2px; vertical-align: -1px; }
 .tl-key .m::before { background: #2b6cb0; } .tl-key .s::before { background: #6b7785; } .tl-key .p::before { background: #0f6e6a; } .tl-key .o::before { background: #b83258; }
+
+@media screen and (max-width: 800px) {
+  .bar, main, footer { padding-inline: 16px; }
+  main { padding-block: 22px 40px; overflow-wrap: anywhere; }
+  nav.tabs { flex-wrap: wrap; }
+  nav.tabs a { padding: 6px 8px; }
+  .brand { padding-bottom: 6px; }
+  .tl-key { flex-wrap: wrap; gap: 6px 14px; }
+  .stack .layer { grid-template-columns: 1fr; gap: 3px; }
+  .stack .name { text-align: left; }
+  .stack { gap: 12px; }
+  figure .frame { padding: 10px; }
+  figure svg { min-width: 580px; }
+  figure svg[data-w] { min-width: 900px; }
+  table { overflow-wrap: normal; }
+  td { min-width: 7em; }
+  td code { overflow-wrap: anywhere; }
+}

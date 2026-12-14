@@ -5,10 +5,10 @@
 <link rel="stylesheet" href="style.css"></head>
 <body>
 <header class="site"><div class="bar"><a class="brand" href="index.html">Marin <span>end to end</span></a>
-<nav class="tabs"><a href="index.html">Overview</a><a href="history.html">History</a><a href="pretraining.html">Pretraining</a><a href="sft.html">SFT</a><a href="rl.html">RL</a><a href="evals.html">Evals</a><a href="data.html">Data and tasks</a><a href="now.html">Now</a><a href="glossary.html" class="on">Glossary</a></nav></div></header>
+<nav class="tabs"><a href="index.html">Overview</a><a href="history.html">History</a><a href="pretraining.html">Pretraining</a><a href="sft.html">SFT</a><a href="rl.html">RL</a><a href="evals.html">Evals</a><a href="data.html">Data and tasks</a><a href="now.html">Now</a><a href="glossary.html" class="on" aria-current="page">Glossary</a></nav></div></header>
 <main>
 <div class="prose-wide"><h1>Glossary</h1>
-<p class="lede">Marin threads use a lot of names. Here's what each one means, with a link to where it's defined or first used. Models and runs first, then data, then training.</p>
+
 <h2>Models and runs</h2>
 <div class="tablewrap"><table>
 <thead><tr>
@@ -21,7 +21,7 @@
 </tr>
 <tr>
 <td>Big Mochi</td>
-<td>The end-to-end Mochi SFT plus 100k-task RL run, milestone due 2026-12-21 (<a href="https://github.com/marin-community/marin/issues/12798">#12798</a>).</td>
+<td>The planned RL run starting from Mochi SFT, with about 70,000 tasks (<a href="https://github.com/marin-community/marin/issues/12798">#12798</a>).</td>
 </tr>
 <tr>
 <td>Snowball</td>
@@ -33,7 +33,7 @@
 </tr>
 <tr>
 <td>Belay</td>
-<td>The human-guided, agent-run loop that hill-climbs the grug <code>fast_track</code> ladder, and the recipe it produces (<a href="https://github.com/marin-community/marin/issues/9514">#9514</a>).</td>
+<td>A search in which agents test training recipes on the grug <code>fast_track</code> ladder. Belay also refers to the resulting recipe (<a href="https://github.com/marin-community/marin/issues/9514">#9514</a>).</td>
 </tr>
 <tr>
 <td>Data Belay</td>
@@ -76,7 +76,7 @@
 </tr></thead><tbody>
 <tr>
 <td>Harrier</td>
-<td>The 0.6b embedding model used to put pretraining documents into 40 topic buckets, and the name of the hero mixture (<a href="https://github.com/marin-community/marin/issues/8435#issuecomment-5336301526">#8435</a>).</td>
+<td>The 0.6B embedding model used to put pretraining documents into 40 topic buckets, and the name of the hero mixture (<a href="https://github.com/marin-community/marin/issues/8435#issuecomment-5336301526">#8435</a>).</td>
 </tr>
 <tr>
 <td>10/05 or 10.05</td>
@@ -84,7 +84,7 @@
 </tr>
 <tr>
 <td>V5 ... V10.3</td>
-<td>Sealed SFT mix versions (<a href="https://github.com/marin-community/marin/issues/12199">#12199</a>, <a href="https://github.com/marin-community/marin/issues/12847">#12847</a>).</td>
+<td>Versions of the SFT data mix. V10.3 is still in progress (<a href="https://github.com/marin-community/marin/issues/12199">#12199</a>, <a href="https://github.com/marin-community/marin/issues/12847">#12847</a>).</td>
 </tr>
 <tr>
 <td>6164</td>
@@ -171,5 +171,5 @@
 </tr>
 </tbody></table></div></div>
 </main>
-<footer>An unofficial guide to Marin by Robert Joseph George, built 2026-12-14 from Marin main 95314059c7 (2026-12-13) and the public GitHub threads. Not an official Marin page. Corrections welcome.</footer>
+<footer>Updated December 2026</footer>
 </body></html>

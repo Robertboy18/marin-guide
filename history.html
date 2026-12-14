@@ -1,14 +1,14 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How did we get here? · Marin, end to end</title>
+<title>Marin’s history · Marin, end to end</title>
 <link rel="stylesheet" href="style.css"></head>
 <body>
 <header class="site"><div class="bar"><a class="brand" href="index.html">Marin <span>end to end</span></a>
-<nav class="tabs"><a href="index.html">Overview</a><a href="history.html" class="on">History</a><a href="pretraining.html">Pretraining</a><a href="sft.html">SFT</a><a href="rl.html">RL</a><a href="evals.html">Evals</a><a href="data.html">Data and tasks</a><a href="now.html">Now</a><a href="glossary.html">Glossary</a></nav></div></header>
+<nav class="tabs"><a href="index.html">Overview</a><a href="history.html" class="on" aria-current="page">History</a><a href="pretraining.html">Pretraining</a><a href="sft.html">SFT</a><a href="rl.html">RL</a><a href="evals.html">Evals</a><a href="data.html">Data and tasks</a><a href="now.html">Now</a><a href="glossary.html">Glossary</a></nav></div></header>
 <main>
-<div class="prose-wide"><h1>How did we get here?</h1>
-<p class="lede">Marin isn't even three years old, but it has already been through two dense models, a full rebuild of its infrastructure, a scaling suite and three mixture-of-experts runs. Each run left behind a lesson that shows up in the code today, so I think the history is worth knowing.</p>
+<div class="prose-wide"><h1>Marin’s history</h1>
+
 <figure id="fig-timeline"><div class="frame"><div class="tl-key"><span class="m">models and runs</span><span class="s">stack</span><span class="p">post-training</span><span class="o">people and funding</span></div>
 <div class="tl">
 <div class="yr">2024</div>
@@ -50,159 +50,159 @@
 </div></div><figcaption><b>Figure 2.1.</b> Marin from 2024 to Big Mochi, with each entry linked to its source. Colors mark the lane: models and runs, the stack, post-training, and people and funding.</figcaption></figure>
 <h2 id="8b">Marin 8B, the "Tootsie Roll" run (2024-11 to 2025-05)</h2>
 <p>In David Hall's words, the plan was "to match Llama 3.1 8B with a fully open source model", with one person working on Marin full-time (<a href="https://marin.community/blog/2026/09/03/marin-535b-launch-note/">launch note</a>). The process even got a name, "Tootsie Roll": start with the best recipe you have and fold in new data and techniques as the run goes. Its phases "were not planned in advance", and each got an animal name (<a href="https://github.com/marin-community/marin/blob/95314059c737532a2116c7c09509b5c4d12e2014/docs/reports/marin-8b-retro.md">retro</a>).</p>
-<figure id="fig-hist-8b-lr"><div class="frame"><svg xmlns:xlink="http://www.w3.org/1999/xlink" role="img" style="width:min(100%, 547px)" viewBox="0 0 410.56 215.02664" xmlns="http://www.w3.org/2000/svg" version="1.1">
- 
+<figure id="fig-hist-8b-lr"><div class="frame"><svg xmlns:xlink="http://www.w3.org/1999/xlink" aria-labelledby="fig-hist-8b-lr-caption" role="img" style="width:min(100%, 547px)" viewBox="0 0 410.56 215.02664" xmlns="http://www.w3.org/2000/svg" version="1.1">
+
  <defs>
   <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
  </defs>
- <g id="figure_1">
-  <g id="patch_1">
-   <path d="M 0 215.02664 
-L 410.56 215.02664 
-L 410.56 0 
-L 0 0 
-L 0 215.02664 
+ <g id="fig-hist-8b-lr-figure_1">
+  <g id="fig-hist-8b-lr-patch_1">
+   <path d="M 0 215.02664
+L 410.56 215.02664
+L 410.56 0
+L 0 0
+L 0 215.02664
 z
 " style="fill: none"/>
   </g>
-  <g id="axes_1">
-   <g id="patch_2">
-    <path d="M 49.12 173.70664 
-L 406.24 173.70664 
-L 406.24 18.47464 
-L 49.12 18.47464 
-L 49.12 173.70664 
+  <g id="fig-hist-8b-lr-axes_1">
+   <g id="fig-hist-8b-lr-patch_2">
+    <path d="M 49.12 173.70664
+L 406.24 173.70664
+L 406.24 18.47464
+L 49.12 18.47464
+L 49.12 173.70664
 z
 " style="fill: none"/>
    </g>
-   <g id="line2d_1">
-    <path d="M 49.12 173.70664 
-L 49.12 18.47464 
-" clip-path="url(#p8e27cdbddf)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
+   <g id="fig-hist-8b-lr-line2d_1">
+    <path d="M 49.12 173.70664
+L 49.12 18.47464
+" clip-path="url(#fig-hist-8b-lr-p8e27cdbddf)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
    </g>
-   <g id="line2d_2">
-    <path d="M 125.04315 173.70664 
-L 125.04315 18.47464 
-" clip-path="url(#p8e27cdbddf)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
+   <g id="fig-hist-8b-lr-line2d_2">
+    <path d="M 125.04315 173.70664
+L 125.04315 18.47464
+" clip-path="url(#fig-hist-8b-lr-p8e27cdbddf)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
    </g>
-   <g id="line2d_3">
-    <path d="M 155.412409 173.70664 
-L 155.412409 18.47464 
-" clip-path="url(#p8e27cdbddf)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
+   <g id="fig-hist-8b-lr-line2d_3">
+    <path d="M 155.412409 173.70664
+L 155.412409 18.47464
+" clip-path="url(#fig-hist-8b-lr-p8e27cdbddf)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
    </g>
-   <g id="line2d_4">
-    <path d="M 183.532094 173.70664 
-L 183.532094 18.47464 
-" clip-path="url(#p8e27cdbddf)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
+   <g id="fig-hist-8b-lr-line2d_4">
+    <path d="M 183.532094 173.70664
+L 183.532094 18.47464
+" clip-path="url(#fig-hist-8b-lr-p8e27cdbddf)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
    </g>
-   <g id="line2d_5">
-    <path d="M 361.248504 173.70664 
-L 361.248504 18.47464 
-" clip-path="url(#p8e27cdbddf)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
+   <g id="fig-hist-8b-lr-line2d_5">
+    <path d="M 361.248504 173.70664
+L 361.248504 18.47464
+" clip-path="url(#fig-hist-8b-lr-p8e27cdbddf)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
    </g>
-   <g id="line2d_6">
-    <path d="M 397.804094 173.70664 
-L 397.804094 18.47464 
-" clip-path="url(#p8e27cdbddf)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
+   <g id="fig-hist-8b-lr-line2d_6">
+    <path d="M 397.804094 173.70664
+L 397.804094 18.47464
+" clip-path="url(#fig-hist-8b-lr-p8e27cdbddf)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
    </g>
-   <g id="matplotlib.axis_1">
-    <g id="xtick_1">
-     <g id="line2d_7">
+   <g id="fig-hist-8b-lr-matplotlib.axis_1">
+    <g id="fig-hist-8b-lr-xtick_1">
+     <g id="fig-hist-8b-lr-line2d_7">
       <defs>
-       <path id="mde37abea29" d="M 0 0 
-L 0 3.5 
+       <path id="fig-hist-8b-lr-mde37abea29" d="M 0 0
+L 0 3.5
 " style="stroke: #5a6876; stroke-width: 0.8"/>
       </defs>
       <g>
-       <use xlink:href="#mde37abea29" x="49.12" y="173.70664" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+       <use xlink:href="#fig-hist-8b-lr-mde37abea29" x="49.12" y="173.70664" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_1">
+     <g id="fig-hist-8b-lr-text_1">
       <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6876" x="49.12" y="190.95664" transform="rotate(-0 49.12 190.95664)">0</text>
      </g>
     </g>
-    <g id="xtick_2">
-     <g id="line2d_8">
+    <g id="fig-hist-8b-lr-xtick_2">
+     <g id="fig-hist-8b-lr-line2d_8">
       <g>
-       <use xlink:href="#mde37abea29" x="105.35937" y="173.70664" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+       <use xlink:href="#fig-hist-8b-lr-mde37abea29" x="105.35937" y="173.70664" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_2">
+     <g id="fig-hist-8b-lr-text_2">
       <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6876" x="105.35937" y="190.95664" transform="rotate(-0 105.35937 190.95664)">2</text>
      </g>
     </g>
-    <g id="xtick_3">
-     <g id="line2d_9">
+    <g id="fig-hist-8b-lr-xtick_3">
+     <g id="fig-hist-8b-lr-line2d_9">
       <g>
-       <use xlink:href="#mde37abea29" x="161.59874" y="173.70664" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+       <use xlink:href="#fig-hist-8b-lr-mde37abea29" x="161.59874" y="173.70664" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_3">
+     <g id="fig-hist-8b-lr-text_3">
       <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6876" x="161.59874" y="190.95664" transform="rotate(-0 161.59874 190.95664)">4</text>
      </g>
     </g>
-    <g id="xtick_4">
-     <g id="line2d_10">
+    <g id="fig-hist-8b-lr-xtick_4">
+     <g id="fig-hist-8b-lr-line2d_10">
       <g>
-       <use xlink:href="#mde37abea29" x="217.83811" y="173.70664" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+       <use xlink:href="#fig-hist-8b-lr-mde37abea29" x="217.83811" y="173.70664" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_4">
+     <g id="fig-hist-8b-lr-text_4">
       <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6876" x="217.83811" y="190.95664" transform="rotate(-0 217.83811 190.95664)">6</text>
      </g>
     </g>
-    <g id="xtick_5">
-     <g id="line2d_11">
+    <g id="fig-hist-8b-lr-xtick_5">
+     <g id="fig-hist-8b-lr-line2d_11">
       <g>
-       <use xlink:href="#mde37abea29" x="274.07748" y="173.70664" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+       <use xlink:href="#fig-hist-8b-lr-mde37abea29" x="274.07748" y="173.70664" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_5">
+     <g id="fig-hist-8b-lr-text_5">
       <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6876" x="274.07748" y="190.95664" transform="rotate(-0 274.07748 190.95664)">8</text>
      </g>
     </g>
-    <g id="xtick_6">
-     <g id="line2d_12">
+    <g id="fig-hist-8b-lr-xtick_6">
+     <g id="fig-hist-8b-lr-line2d_12">
       <g>
-       <use xlink:href="#mde37abea29" x="330.31685" y="173.70664" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+       <use xlink:href="#fig-hist-8b-lr-mde37abea29" x="330.31685" y="173.70664" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_6">
+     <g id="fig-hist-8b-lr-text_6">
       <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6876" x="330.31685" y="190.95664" transform="rotate(-0 330.31685 190.95664)">10</text>
      </g>
     </g>
-    <g id="xtick_7">
-     <g id="line2d_13">
+    <g id="fig-hist-8b-lr-xtick_7">
+     <g id="fig-hist-8b-lr-line2d_13">
       <g>
-       <use xlink:href="#mde37abea29" x="386.55622" y="173.70664" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+       <use xlink:href="#fig-hist-8b-lr-mde37abea29" x="386.55622" y="173.70664" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_7">
+     <g id="fig-hist-8b-lr-text_7">
       <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6876" x="386.55622" y="190.95664" transform="rotate(-0 386.55622 190.95664)">12</text>
      </g>
     </g>
-    <g id="text_8">
+    <g id="fig-hist-8b-lr-text_8">
      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6876" x="227.68" y="207.95664" transform="rotate(-0 227.68 207.95664)">training tokens (trillions)</text>
     </g>
    </g>
-   <g id="matplotlib.axis_2">
-    <g id="ytick_1">
-     <g id="line2d_14">
-      <path d="M 49.12 112.351116 
-L 406.24 112.351116 
-" clip-path="url(#p8e27cdbddf)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
+   <g id="fig-hist-8b-lr-matplotlib.axis_2">
+    <g id="fig-hist-8b-lr-ytick_1">
+     <g id="fig-hist-8b-lr-line2d_14">
+      <path d="M 49.12 112.351116
+L 406.24 112.351116
+" clip-path="url(#fig-hist-8b-lr-p8e27cdbddf)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
-     <g id="line2d_15">
+     <g id="fig-hist-8b-lr-line2d_15">
       <defs>
-       <path id="mfc96babb23" d="M 0 0 
-L -3.5 0 
+       <path id="fig-hist-8b-lr-mfc96babb23" d="M 0 0
+L -3.5 0
 " style="stroke: #1c2530; stroke-width: 0.8"/>
       </defs>
       <g>
-       <use xlink:href="#mfc96babb23" x="49.12" y="112.351116" style="fill: #1c2530; stroke: #1c2530; stroke-width: 0.8"/>
+       <use xlink:href="#fig-hist-8b-lr-mfc96babb23" x="49.12" y="112.351116" style="fill: #1c2530; stroke: #1c2530; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_9">
+     <g id="fig-hist-8b-lr-text_9">
       <!-- $\mathdefault{10^{-4}}$ -->
       <g style="fill: #1c2530" transform="translate(21.32 117.476116)">
        <text>
@@ -214,18 +214,18 @@ L -3.5 0
       </g>
      </g>
     </g>
-    <g id="ytick_2">
-     <g id="line2d_16">
-      <path d="M 49.12 41.791116 
-L 406.24 41.791116 
-" clip-path="url(#p8e27cdbddf)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
+    <g id="fig-hist-8b-lr-ytick_2">
+     <g id="fig-hist-8b-lr-line2d_16">
+      <path d="M 49.12 41.791116
+L 406.24 41.791116
+" clip-path="url(#fig-hist-8b-lr-p8e27cdbddf)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
-     <g id="line2d_17">
+     <g id="fig-hist-8b-lr-line2d_17">
       <g>
-       <use xlink:href="#mfc96babb23" x="49.12" y="41.791116" style="fill: #1c2530; stroke: #1c2530; stroke-width: 0.8"/>
+       <use xlink:href="#fig-hist-8b-lr-mfc96babb23" x="49.12" y="41.791116" style="fill: #1c2530; stroke: #1c2530; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_10">
+     <g id="fig-hist-8b-lr-text_10">
       <!-- $\mathdefault{10^{-3}}$ -->
       <g style="fill: #1c2530" transform="translate(21.32 46.916116)">
        <text>
@@ -237,180 +237,180 @@ L 406.24 41.791116
       </g>
      </g>
     </g>
-    <g id="ytick_3">
-     <g id="line2d_18">
+    <g id="fig-hist-8b-lr-ytick_3">
+     <g id="fig-hist-8b-lr-line2d_18">
       <defs>
-       <path id="m090beb8a39" d="M 0 0 
-L -2 0 
+       <path id="fig-hist-8b-lr-m090beb8a39" d="M 0 0
+L -2 0
 " style="stroke: #1c2530; stroke-width: 0.6"/>
       </defs>
       <g>
-       <use xlink:href="#m090beb8a39" x="49.12" y="161.670439" style="fill: #1c2530; stroke: #1c2530; stroke-width: 0.6"/>
+       <use xlink:href="#fig-hist-8b-lr-m090beb8a39" x="49.12" y="161.670439" style="fill: #1c2530; stroke: #1c2530; stroke-width: 0.6"/>
       </g>
      </g>
     </g>
-    <g id="ytick_4">
-     <g id="line2d_19">
+    <g id="fig-hist-8b-lr-ytick_4">
+     <g id="fig-hist-8b-lr-line2d_19">
       <g>
-       <use xlink:href="#m090beb8a39" x="49.12" y="149.24544" style="fill: #1c2530; stroke: #1c2530; stroke-width: 0.6"/>
+       <use xlink:href="#fig-hist-8b-lr-m090beb8a39" x="49.12" y="149.24544" style="fill: #1c2530; stroke: #1c2530; stroke-width: 0.6"/>
       </g>
      </g>
     </g>
-    <g id="ytick_5">
-     <g id="line2d_20">
+    <g id="fig-hist-8b-lr-ytick_5">
+     <g id="fig-hist-8b-lr-line2d_20">
       <g>
-       <use xlink:href="#m090beb8a39" x="49.12" y="140.429763" style="fill: #1c2530; stroke: #1c2530; stroke-width: 0.6"/>
+       <use xlink:href="#fig-hist-8b-lr-m090beb8a39" x="49.12" y="140.429763" style="fill: #1c2530; stroke: #1c2530; stroke-width: 0.6"/>
       </g>
      </g>
     </g>
-    <g id="ytick_6">
-     <g id="line2d_21">
+    <g id="fig-hist-8b-lr-ytick_6">
+     <g id="fig-hist-8b-lr-line2d_21">
       <g>
-       <use xlink:href="#m090beb8a39" x="49.12" y="133.591792" style="fill: #1c2530; stroke: #1c2530; stroke-width: 0.6"/>
+       <use xlink:href="#fig-hist-8b-lr-m090beb8a39" x="49.12" y="133.591792" style="fill: #1c2530; stroke: #1c2530; stroke-width: 0.6"/>
       </g>
      </g>
     </g>
-    <g id="ytick_7">
-     <g id="line2d_22">
+    <g id="fig-hist-8b-lr-ytick_7">
+     <g id="fig-hist-8b-lr-line2d_22">
       <g>
-       <use xlink:href="#m090beb8a39" x="49.12" y="128.004764" style="fill: #1c2530; stroke: #1c2530; stroke-width: 0.6"/>
+       <use xlink:href="#fig-hist-8b-lr-m090beb8a39" x="49.12" y="128.004764" style="fill: #1c2530; stroke: #1c2530; stroke-width: 0.6"/>
       </g>
      </g>
     </g>
-    <g id="ytick_8">
-     <g id="line2d_23">
+    <g id="fig-hist-8b-lr-ytick_8">
+     <g id="fig-hist-8b-lr-line2d_23">
       <g>
-       <use xlink:href="#m090beb8a39" x="49.12" y="123.280998" style="fill: #1c2530; stroke: #1c2530; stroke-width: 0.6"/>
+       <use xlink:href="#fig-hist-8b-lr-m090beb8a39" x="49.12" y="123.280998" style="fill: #1c2530; stroke: #1c2530; stroke-width: 0.6"/>
       </g>
      </g>
     </g>
-    <g id="ytick_9">
-     <g id="line2d_24">
+    <g id="fig-hist-8b-lr-ytick_9">
+     <g id="fig-hist-8b-lr-line2d_24">
       <g>
-       <use xlink:href="#m090beb8a39" x="49.12" y="119.189086" style="fill: #1c2530; stroke: #1c2530; stroke-width: 0.6"/>
+       <use xlink:href="#fig-hist-8b-lr-m090beb8a39" x="49.12" y="119.189086" style="fill: #1c2530; stroke: #1c2530; stroke-width: 0.6"/>
       </g>
      </g>
     </g>
-    <g id="ytick_10">
-     <g id="line2d_25">
+    <g id="fig-hist-8b-lr-ytick_10">
+     <g id="fig-hist-8b-lr-line2d_25">
       <g>
-       <use xlink:href="#m090beb8a39" x="49.12" y="115.579764" style="fill: #1c2530; stroke: #1c2530; stroke-width: 0.6"/>
+       <use xlink:href="#fig-hist-8b-lr-m090beb8a39" x="49.12" y="115.579764" style="fill: #1c2530; stroke: #1c2530; stroke-width: 0.6"/>
       </g>
      </g>
     </g>
-    <g id="ytick_11">
-     <g id="line2d_26">
+    <g id="fig-hist-8b-lr-ytick_11">
+     <g id="fig-hist-8b-lr-line2d_26">
       <g>
-       <use xlink:href="#m090beb8a39" x="49.12" y="91.110439" style="fill: #1c2530; stroke: #1c2530; stroke-width: 0.6"/>
+       <use xlink:href="#fig-hist-8b-lr-m090beb8a39" x="49.12" y="91.110439" style="fill: #1c2530; stroke: #1c2530; stroke-width: 0.6"/>
       </g>
      </g>
     </g>
-    <g id="ytick_12">
-     <g id="line2d_27">
+    <g id="fig-hist-8b-lr-ytick_12">
+     <g id="fig-hist-8b-lr-line2d_27">
       <g>
-       <use xlink:href="#m090beb8a39" x="49.12" y="78.68544" style="fill: #1c2530; stroke: #1c2530; stroke-width: 0.6"/>
+       <use xlink:href="#fig-hist-8b-lr-m090beb8a39" x="49.12" y="78.68544" style="fill: #1c2530; stroke: #1c2530; stroke-width: 0.6"/>
       </g>
      </g>
     </g>
-    <g id="ytick_13">
-     <g id="line2d_28">
+    <g id="fig-hist-8b-lr-ytick_13">
+     <g id="fig-hist-8b-lr-line2d_28">
       <g>
-       <use xlink:href="#m090beb8a39" x="49.12" y="69.869763" style="fill: #1c2530; stroke: #1c2530; stroke-width: 0.6"/>
+       <use xlink:href="#fig-hist-8b-lr-m090beb8a39" x="49.12" y="69.869763" style="fill: #1c2530; stroke: #1c2530; stroke-width: 0.6"/>
       </g>
      </g>
     </g>
-    <g id="ytick_14">
-     <g id="line2d_29">
+    <g id="fig-hist-8b-lr-ytick_14">
+     <g id="fig-hist-8b-lr-line2d_29">
       <g>
-       <use xlink:href="#m090beb8a39" x="49.12" y="63.031792" style="fill: #1c2530; stroke: #1c2530; stroke-width: 0.6"/>
+       <use xlink:href="#fig-hist-8b-lr-m090beb8a39" x="49.12" y="63.031792" style="fill: #1c2530; stroke: #1c2530; stroke-width: 0.6"/>
       </g>
      </g>
     </g>
-    <g id="ytick_15">
-     <g id="line2d_30">
+    <g id="fig-hist-8b-lr-ytick_15">
+     <g id="fig-hist-8b-lr-line2d_30">
       <g>
-       <use xlink:href="#m090beb8a39" x="49.12" y="57.444764" style="fill: #1c2530; stroke: #1c2530; stroke-width: 0.6"/>
+       <use xlink:href="#fig-hist-8b-lr-m090beb8a39" x="49.12" y="57.444764" style="fill: #1c2530; stroke: #1c2530; stroke-width: 0.6"/>
       </g>
      </g>
     </g>
-    <g id="ytick_16">
-     <g id="line2d_31">
+    <g id="fig-hist-8b-lr-ytick_16">
+     <g id="fig-hist-8b-lr-line2d_31">
       <g>
-       <use xlink:href="#m090beb8a39" x="49.12" y="52.720998" style="fill: #1c2530; stroke: #1c2530; stroke-width: 0.6"/>
+       <use xlink:href="#fig-hist-8b-lr-m090beb8a39" x="49.12" y="52.720998" style="fill: #1c2530; stroke: #1c2530; stroke-width: 0.6"/>
       </g>
      </g>
     </g>
-    <g id="ytick_17">
-     <g id="line2d_32">
+    <g id="fig-hist-8b-lr-ytick_17">
+     <g id="fig-hist-8b-lr-line2d_32">
       <g>
-       <use xlink:href="#m090beb8a39" x="49.12" y="48.629086" style="fill: #1c2530; stroke: #1c2530; stroke-width: 0.6"/>
+       <use xlink:href="#fig-hist-8b-lr-m090beb8a39" x="49.12" y="48.629086" style="fill: #1c2530; stroke: #1c2530; stroke-width: 0.6"/>
       </g>
      </g>
     </g>
-    <g id="ytick_18">
-     <g id="line2d_33">
+    <g id="fig-hist-8b-lr-ytick_18">
+     <g id="fig-hist-8b-lr-line2d_33">
       <g>
-       <use xlink:href="#m090beb8a39" x="49.12" y="45.019764" style="fill: #1c2530; stroke: #1c2530; stroke-width: 0.6"/>
+       <use xlink:href="#fig-hist-8b-lr-m090beb8a39" x="49.12" y="45.019764" style="fill: #1c2530; stroke: #1c2530; stroke-width: 0.6"/>
       </g>
      </g>
     </g>
-    <g id="ytick_19">
-     <g id="line2d_34">
+    <g id="fig-hist-8b-lr-ytick_19">
+     <g id="fig-hist-8b-lr-line2d_34">
       <g>
-       <use xlink:href="#m090beb8a39" x="49.12" y="20.550439" style="fill: #1c2530; stroke: #1c2530; stroke-width: 0.6"/>
+       <use xlink:href="#fig-hist-8b-lr-m090beb8a39" x="49.12" y="20.550439" style="fill: #1c2530; stroke: #1c2530; stroke-width: 0.6"/>
       </g>
      </g>
     </g>
-    <g id="text_11">
+    <g id="fig-hist-8b-lr-text_11">
      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6876" x="14.57" y="96.09064" transform="rotate(-90 14.57 96.09064)">peak learning rate</text>
     </g>
    </g>
-   <g id="line2d_35">
-    <path d="M 49.12 41.791116 
-L 125.04315 41.791116 
-L 125.04315 25.53064 
-L 155.412409 25.53064 
-L 183.532094 96.09064 
-L 184.235087 25.53064 
-L 361.248504 25.53064 
-L 397.804094 166.65064 
-L 406.24 166.65064 
-" clip-path="url(#p8e27cdbddf)" style="fill: none; stroke: #257de0; stroke-width: 2; stroke-linecap: square"/>
+   <g id="fig-hist-8b-lr-line2d_35">
+    <path d="M 49.12 41.791116
+L 125.04315 41.791116
+L 125.04315 25.53064
+L 155.412409 25.53064
+L 183.532094 96.09064
+L 184.235087 25.53064
+L 361.248504 25.53064
+L 397.804094 166.65064
+L 406.24 166.65064
+" clip-path="url(#fig-hist-8b-lr-p8e27cdbddf)" style="fill: none; stroke: #257de0; stroke-width: 2; stroke-linecap: square"/>
    </g>
-   <g id="patch_3">
-    <path d="M 49.12 173.70664 
-L 49.12 18.47464 
+   <g id="fig-hist-8b-lr-patch_3">
+    <path d="M 49.12 173.70664
+L 49.12 18.47464
 " style="fill: none; stroke: #9aa5b1; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="patch_4">
-    <path d="M 49.12 173.70664 
-L 406.24 173.70664 
+   <g id="fig-hist-8b-lr-patch_4">
+    <path d="M 49.12 173.70664
+L 406.24 173.70664
 " style="fill: none; stroke: #9aa5b1; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="text_12">
+   <g id="fig-hist-8b-lr-text_12">
     <text style="font-size: 8.5px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #1c2530" x="87.081575" y="13.0325" transform="rotate(-0 87.081575 13.0325)">Kestrel</text>
    </g>
-   <g id="text_13">
+   <g id="fig-hist-8b-lr-text_13">
     <text style="font-size: 8.5px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #1c2530" x="140.22778" y="13.0325" transform="rotate(-0 140.22778 13.0325)">Ocelot</text>
    </g>
-   <g id="text_14">
+   <g id="fig-hist-8b-lr-text_14">
     <text style="font-size: 8.5px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #1c2530" x="169.472252" y="13.0325" transform="rotate(-0 169.472252 13.0325)">Jellyfish</text>
    </g>
-   <g id="text_15">
+   <g id="fig-hist-8b-lr-text_15">
     <text style="font-size: 8.5px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #1c2530" x="272.390299" y="13.0325" transform="rotate(-0 272.390299 13.0325)">Phoenix</text>
    </g>
-   <g id="text_16">
+   <g id="fig-hist-8b-lr-text_16">
     <text style="font-size: 8.5px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #1c2530" x="379.526299" y="13.0325" transform="rotate(-0 379.526299 13.0325)">Starling</text>
    </g>
   </g>
  </g>
  <defs>
-  <clipPath id="p8e27cdbddf">
+  <clipPath id="fig-hist-8b-lr-p8e27cdbddf">
    <rect x="49.12" y="18.47464" width="357.12" height="155.232"/>
   </clipPath>
  </defs>
 </svg>
-</div><figcaption><b>Figure 2.2.</b> Marin 8B's learning rate over its 12.7T tokens. Kestrel's short WSD-S decays are left out; the unlabeled sliver at the end is Deeper Starling, the final base. Source: <a href="https://github.com/marin-community/marin/blob/95314059c737532a2116c7c09509b5c4d12e2014/docs/reports/marin-8b-retro.md">marin-8b-retro.md</a>.</figcaption></figure>
+</div><figcaption id="fig-hist-8b-lr-caption"><b>Figure 2.2.</b> Marin 8B's learning rate over its 12.7T tokens. Kestrel's short WSD-S decays are left out; the unlabeled sliver at the end is Deeper Starling, the final base. Source: <a href="https://github.com/marin-community/marin/blob/95314059c737532a2116c7c09509b5c4d12e2014/docs/reports/marin-8b-retro.md">marin-8b-retro.md</a>.</figcaption></figure>
 <div class="tablewrap"><table>
 <thead><tr>
 <th>Phase</th>
@@ -455,341 +455,341 @@ L 406.24 173.70664
 <td>v4-2048</td>
 </tr>
 </tbody></table></div>
-<p>All of it ran on Google's TPU Research Cloud with Levanter, and the named phases are still branches on the <a href="https://huggingface.co/marin-community/marin-8b-base">HF repo</a>. As a base model it averaged 66.6 on the retro's eval table against 65.3 for Llama 3.1 8B and 64.9 for OLMo 2 7B, winning 14 of 19 tasks. Nice!</p>
-<p>The retro is quite candid about what went wrong:</p>
+<p>All of it ran on Google's TPU Research Cloud with Levanter, and the named phases are still branches on the <a href="https://huggingface.co/marin-community/marin-8b-base">HF repo</a>. As a base model it averaged 66.6 on the retro's eval table against 65.3 for Llama 3.1 8B and 64.9 for OLMo 2 7B, winning 14 of 19 tasks.</p>
+<p>The team documented several problems in the 8B retrospective.</p>
 <ul><li>Their first move to 2.7T was voided because "our copy of DCLM in us-central2 was corrupted", so the run was already repeating data. They redid it in Europe as the "2.7T Redux".</li><li>Until Ocelot it still used Llama 2 rotary settings ("To my continued embarrassment"), and the EMA direction was wrong for a while.</li><li>Jellyfish left out Dolmino's synthetic math on suspicion of templating; "this was a mistake", and Starling put it back.</li><li>Cooled down, the model was hard to fine-tune, so they cooled it further (Raccoon, Spoonbill), and the training loss crept up at low learning rates. Tracking norms showed the lm_head norm blowing up, and z-loss fixed it: "Z-loss to the rescue". It's a default now.</li><li>After SFT it lost some base-model scores like MMLU. Their fix was mixing pretraining data and FLAN into SFT, which is still how Marin does SFT (as "replay").</li></ul>
 <h2 id="32b">Marin 32B (2025-05 to 2025-10)</h2>
 <p>The 32B was "largely a scale-up of the 8B recipe", launched "on a pile of preemptible v5p chips between reservations" (<a href="https://github.com/marin-community/marin/blob/95314059c737532a2116c7c09509b5c4d12e2014/docs/reports/marin-32b-retro.md">retro</a>). It had many more loss spikes than the 8B. Gradient clipping (1.0, then 0.2), update-norm clipping and skipping bad steps went in one after another, and then update clipping got switched off by accident around step 74K. At 80K came a spike it never recovered from. Oof. A "necromancy" restart from the last good checkpoint relapsed, and a mid-run switch to Muon first looked better and then didn't. What finally worked was moving to the Qwen3 architecture with QK-Norm, warm-started from the step-80K Llama weights. The spikes "disappeared entirely". QK-Norm had been skipped out of what the retro calls "hubris", since the 8B and a 70B trial had been stable without it.</p>
-<p>The cooldown went wrong twice:</p>
+<p>The team had to repeat the final phase of training, called the cooldown, twice.</p>
 <ul><li><strong>Bison</strong> scored 22 points below the weakest baseline on GSM8K. Dolmino's math bundle had GSM8K test items in it, and the fix landed after the data was already cached.</li><li>Near step 190K Bison's training loss shifted and never came back. Its shuffle was an affine permutation (cheap and stateless), and that gave correlated batches. Marin switched to a Feistel permutation everywhere (<a href="https://github.com/marin-community/marin/issues/1800">#1800</a>).</li></ul>
 <p><strong>Mantis</strong> redid the cooldown with MegaMath instead of Dolmino math and the Feistel shuffle. That's the released <code>marin-32b-base</code>:</p>
-<figure id="fig-hist-32b"><div class="frame"><svg xmlns:xlink="http://www.w3.org/1999/xlink" role="img" style="width:min(100%, 567px)" viewBox="0 0 425.412594 291.9088" xmlns="http://www.w3.org/2000/svg" version="1.1">
- 
+<figure id="fig-hist-32b"><div class="frame"><svg xmlns:xlink="http://www.w3.org/1999/xlink" aria-labelledby="fig-hist-32b-caption" role="img" style="width:min(100%, 567px)" viewBox="0 0 425.412594 291.9088" xmlns="http://www.w3.org/2000/svg" version="1.1">
+
  <defs>
   <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
  </defs>
- <g id="figure_1">
-  <g id="patch_1">
-   <path d="M 0 291.9088 
-L 425.412594 291.9088 
-L 425.412594 0 
-L 0 0 
-L 0 291.9088 
+ <g id="fig-hist-32b-figure_1">
+  <g id="fig-hist-32b-patch_1">
+   <path d="M 0 291.9088
+L 425.412594 291.9088
+L 425.412594 0
+L 0 0
+L 0 291.9088
 z
 " style="fill: none"/>
   </g>
-  <g id="axes_1">
-   <g id="patch_2">
-    <path d="M 59.040313 250.5888 
-L 416.160313 250.5888 
-L 416.160313 27.72 
-L 59.040313 27.72 
-L 59.040313 250.5888 
+  <g id="fig-hist-32b-axes_1">
+   <g id="fig-hist-32b-patch_2">
+    <path d="M 59.040313 250.5888
+L 416.160313 250.5888
+L 416.160313 27.72
+L 59.040313 27.72
+L 59.040313 250.5888
 z
 " style="fill: none"/>
    </g>
-   <g id="matplotlib.axis_1">
-    <g id="xtick_1">
-     <g id="line2d_1">
-      <path d="M 59.040313 250.5888 
-L 59.040313 27.72 
-" clip-path="url(#p18b2f51231)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
+   <g id="fig-hist-32b-matplotlib.axis_1">
+    <g id="fig-hist-32b-xtick_1">
+     <g id="fig-hist-32b-line2d_1">
+      <path d="M 59.040313 250.5888
+L 59.040313 27.72
+" clip-path="url(#fig-hist-32b-p18b2f51231)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
-     <g id="line2d_2">
+     <g id="fig-hist-32b-line2d_2">
       <defs>
-       <path id="me413f63d38" d="M 0 0 
-L 0 3.5 
+       <path id="fig-hist-32b-me413f63d38" d="M 0 0
+L 0 3.5
 " style="stroke: #5a6876; stroke-width: 0.8"/>
       </defs>
       <g>
-       <use xlink:href="#me413f63d38" x="59.040313" y="250.5888" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+       <use xlink:href="#fig-hist-32b-me413f63d38" x="59.040313" y="250.5888" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_1">
+     <g id="fig-hist-32b-text_1">
       <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6876" x="59.040313" y="267.8388" transform="rotate(-0 59.040313 267.8388)">0</text>
      </g>
     </g>
-    <g id="xtick_2">
-     <g id="line2d_3">
-      <path d="M 136.946072 250.5888 
-L 136.946072 27.72 
-" clip-path="url(#p18b2f51231)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
+    <g id="fig-hist-32b-xtick_2">
+     <g id="fig-hist-32b-line2d_3">
+      <path d="M 136.946072 250.5888
+L 136.946072 27.72
+" clip-path="url(#fig-hist-32b-p18b2f51231)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
-     <g id="line2d_4">
+     <g id="fig-hist-32b-line2d_4">
       <g>
-       <use xlink:href="#me413f63d38" x="136.946072" y="250.5888" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+       <use xlink:href="#fig-hist-32b-me413f63d38" x="136.946072" y="250.5888" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_2">
+     <g id="fig-hist-32b-text_2">
       <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6876" x="136.946072" y="267.8388" transform="rotate(-0 136.946072 267.8388)">20</text>
      </g>
     </g>
-    <g id="xtick_3">
-     <g id="line2d_5">
-      <path d="M 214.851831 250.5888 
-L 214.851831 27.72 
-" clip-path="url(#p18b2f51231)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
+    <g id="fig-hist-32b-xtick_3">
+     <g id="fig-hist-32b-line2d_5">
+      <path d="M 214.851831 250.5888
+L 214.851831 27.72
+" clip-path="url(#fig-hist-32b-p18b2f51231)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
-     <g id="line2d_6">
+     <g id="fig-hist-32b-line2d_6">
       <g>
-       <use xlink:href="#me413f63d38" x="214.851831" y="250.5888" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+       <use xlink:href="#fig-hist-32b-me413f63d38" x="214.851831" y="250.5888" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_3">
+     <g id="fig-hist-32b-text_3">
       <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6876" x="214.851831" y="267.8388" transform="rotate(-0 214.851831 267.8388)">40</text>
      </g>
     </g>
-    <g id="xtick_4">
-     <g id="line2d_7">
-      <path d="M 292.75759 250.5888 
-L 292.75759 27.72 
-" clip-path="url(#p18b2f51231)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
+    <g id="fig-hist-32b-xtick_4">
+     <g id="fig-hist-32b-line2d_7">
+      <path d="M 292.75759 250.5888
+L 292.75759 27.72
+" clip-path="url(#fig-hist-32b-p18b2f51231)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
-     <g id="line2d_8">
+     <g id="fig-hist-32b-line2d_8">
       <g>
-       <use xlink:href="#me413f63d38" x="292.75759" y="250.5888" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+       <use xlink:href="#fig-hist-32b-me413f63d38" x="292.75759" y="250.5888" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_4">
+     <g id="fig-hist-32b-text_4">
       <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6876" x="292.75759" y="267.8388" transform="rotate(-0 292.75759 267.8388)">60</text>
      </g>
     </g>
-    <g id="xtick_5">
-     <g id="line2d_9">
-      <path d="M 370.663349 250.5888 
-L 370.663349 27.72 
-" clip-path="url(#p18b2f51231)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
+    <g id="fig-hist-32b-xtick_5">
+     <g id="fig-hist-32b-line2d_9">
+      <path d="M 370.663349 250.5888
+L 370.663349 27.72
+" clip-path="url(#fig-hist-32b-p18b2f51231)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
-     <g id="line2d_10">
+     <g id="fig-hist-32b-line2d_10">
       <g>
-       <use xlink:href="#me413f63d38" x="370.663349" y="250.5888" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+       <use xlink:href="#fig-hist-32b-me413f63d38" x="370.663349" y="250.5888" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_5">
+     <g id="fig-hist-32b-text_5">
       <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6876" x="370.663349" y="267.8388" transform="rotate(-0 370.663349 267.8388)">80</text>
      </g>
     </g>
-    <g id="text_6">
+    <g id="fig-hist-32b-text_6">
      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6876" x="237.600313" y="284.8388" transform="rotate(-0 237.600313 284.8388)">score (%), LM Eval Harness defaults</text>
     </g>
    </g>
-   <g id="matplotlib.axis_2">
-    <g id="ytick_1">
-     <g id="line2d_11"/>
-     <g id="text_7">
+   <g id="fig-hist-32b-matplotlib.axis_2">
+    <g id="fig-hist-32b-ytick_1">
+     <g id="fig-hist-32b-line2d_11"/>
+     <g id="fig-hist-32b-text_7">
       <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #1c2530" x="55.540313" y="225.049776" transform="rotate(-0 55.540313 225.049776)">HumanEval</text>
      </g>
     </g>
-    <g id="ytick_2">
-     <g id="line2d_12"/>
-     <g id="text_8">
+    <g id="fig-hist-32b-ytick_2">
+     <g id="fig-hist-32b-line2d_12"/>
+     <g id="fig-hist-32b-text_8">
       <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #1c2530" x="55.540313" y="171.202859" transform="rotate(-0 55.540313 171.202859)">MATH</text>
      </g>
     </g>
-    <g id="ytick_3">
-     <g id="line2d_13"/>
-     <g id="text_9">
+    <g id="fig-hist-32b-ytick_3">
+     <g id="fig-hist-32b-line2d_13"/>
+     <g id="fig-hist-32b-text_9">
       <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #1c2530" x="55.540313" y="117.355941" transform="rotate(-0 55.540313 117.355941)">GSM8K</text>
      </g>
     </g>
-    <g id="ytick_4">
-     <g id="line2d_14"/>
-     <g id="text_10">
+    <g id="fig-hist-32b-ytick_4">
+     <g id="fig-hist-32b-line2d_14"/>
+     <g id="fig-hist-32b-text_10">
       <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #1c2530" x="55.540313" y="63.509024" transform="rotate(-0 55.540313 63.509024)">MMLU</text>
      </g>
     </g>
    </g>
-   <g id="m0_0" class="mark"><title>MMLU, Marin 32B Bison (abandoned): 72.9%</title>
-    <path d="M 59.040313 50.199293 
-L 343.006805 50.199293 
-L 343.006805 37.8504 
-L 59.040313 37.8504 
+   <g id="fig-hist-32b-m0_0" class="mark"><title>MMLU, Marin 32B Bison (abandoned): 72.9%</title>
+    <path d="M 59.040313 50.199293
+L 343.006805 50.199293
+L 343.006805 37.8504
+L 59.040313 37.8504
 z
-" clip-path="url(#p18b2f51231)" style="fill: #257de0"/>
+" clip-path="url(#fig-hist-32b-p18b2f51231)" style="fill: #257de0"/>
    </g>
-   <g id="m0_1" class="mark"><title>GSM8K, Marin 32B Bison (abandoned): 54.7%</title>
-    <path d="M 59.040313 104.04621 
-L 272.112564 104.04621 
-L 272.112564 91.697317 
-L 59.040313 91.697317 
+   <g id="fig-hist-32b-m0_1" class="mark"><title>GSM8K, Marin 32B Bison (abandoned): 54.7%</title>
+    <path d="M 59.040313 104.04621
+L 272.112564 104.04621
+L 272.112564 91.697317
+L 59.040313 91.697317
 z
-" clip-path="url(#p18b2f51231)" style="fill: #257de0"/>
+" clip-path="url(#fig-hist-32b-p18b2f51231)" style="fill: #257de0"/>
    </g>
-   <g id="m0_2" class="mark"><title>MATH, Marin 32B Bison (abandoned): 10.4%</title>
-    <path d="M 59.040313 157.893127 
-L 99.551307 157.893127 
-L 99.551307 145.544234 
-L 59.040313 145.544234 
+   <g id="fig-hist-32b-m0_2" class="mark"><title>MATH, Marin 32B Bison (abandoned): 10.4%</title>
+    <path d="M 59.040313 157.893127
+L 99.551307 157.893127
+L 99.551307 145.544234
+L 59.040313 145.544234
 z
-" clip-path="url(#p18b2f51231)" style="fill: #257de0"/>
+" clip-path="url(#fig-hist-32b-p18b2f51231)" style="fill: #257de0"/>
    </g>
-   <g id="m0_3" class="mark"><title>HumanEval, Marin 32B Bison (abandoned): 29.3%</title>
-    <path d="M 59.040313 211.740044 
-L 173.17225 211.740044 
-L 173.17225 199.391151 
-L 59.040313 199.391151 
+   <g id="fig-hist-32b-m0_3" class="mark"><title>HumanEval, Marin 32B Bison (abandoned): 29.3%</title>
+    <path d="M 59.040313 211.740044
+L 173.17225 211.740044
+L 173.17225 199.391151
+L 59.040313 199.391151
 z
-" clip-path="url(#p18b2f51231)" style="fill: #257de0"/>
+" clip-path="url(#fig-hist-32b-p18b2f51231)" style="fill: #257de0"/>
    </g>
-   <g id="m1_0" class="mark"><title>MMLU, Marin 32B Mantis (released): 74.7%</title>
-    <path d="M 59.040313 64.558471 
-L 350.018323 64.558471 
-L 350.018323 52.209578 
-L 59.040313 52.209578 
+   <g id="fig-hist-32b-m1_0" class="mark"><title>MMLU, Marin 32B Mantis (released): 74.7%</title>
+    <path d="M 59.040313 64.558471
+L 350.018323 64.558471
+L 350.018323 52.209578
+L 59.040313 52.209578
 z
-" clip-path="url(#p18b2f51231)" style="fill: #f47230"/>
+" clip-path="url(#fig-hist-32b-p18b2f51231)" style="fill: #f47230"/>
    </g>
-   <g id="m1_1" class="mark"><title>GSM8K, Marin 32B Mantis (released): 69.1%</title>
-    <path d="M 59.040313 118.405388 
-L 328.20471 118.405388 
-L 328.20471 106.056495 
-L 59.040313 106.056495 
+   <g id="fig-hist-32b-m1_1" class="mark"><title>GSM8K, Marin 32B Mantis (released): 69.1%</title>
+    <path d="M 59.040313 118.405388
+L 328.20471 118.405388
+L 328.20471 106.056495
+L 59.040313 106.056495
 z
-" clip-path="url(#p18b2f51231)" style="fill: #f47230"/>
+" clip-path="url(#fig-hist-32b-p18b2f51231)" style="fill: #f47230"/>
    </g>
-   <g id="m1_2" class="mark"><title>MATH, Marin 32B Mantis (released): 15.3%</title>
-    <path d="M 59.040313 172.252305 
-L 118.638218 172.252305 
-L 118.638218 159.903412 
-L 59.040313 159.903412 
+   <g id="fig-hist-32b-m1_2" class="mark"><title>MATH, Marin 32B Mantis (released): 15.3%</title>
+    <path d="M 59.040313 172.252305
+L 118.638218 172.252305
+L 118.638218 159.903412
+L 59.040313 159.903412
 z
-" clip-path="url(#p18b2f51231)" style="fill: #f47230"/>
+" clip-path="url(#fig-hist-32b-p18b2f51231)" style="fill: #f47230"/>
    </g>
-   <g id="m1_3" class="mark"><title>HumanEval, Marin 32B Mantis (released): 42.7%</title>
-    <path d="M 59.040313 226.099222 
-L 225.369108 226.099222 
-L 225.369108 213.750329 
-L 59.040313 213.750329 
+   <g id="fig-hist-32b-m1_3" class="mark"><title>HumanEval, Marin 32B Mantis (released): 42.7%</title>
+    <path d="M 59.040313 226.099222
+L 225.369108 226.099222
+L 225.369108 213.750329
+L 59.040313 213.750329
 z
-" clip-path="url(#p18b2f51231)" style="fill: #f47230"/>
+" clip-path="url(#fig-hist-32b-p18b2f51231)" style="fill: #f47230"/>
    </g>
-   <g id="m2_0" class="mark"><title>MMLU, OLMo 2 32B Base: 71.9%</title>
-    <path d="M 59.040313 78.917649 
-L 339.111517 78.917649 
-L 339.111517 66.568756 
-L 59.040313 66.568756 
+   <g id="fig-hist-32b-m2_0" class="mark"><title>MMLU, OLMo 2 32B Base: 71.9%</title>
+    <path d="M 59.040313 78.917649
+L 339.111517 78.917649
+L 339.111517 66.568756
+L 59.040313 66.568756
 z
-" clip-path="url(#p18b2f51231)" style="fill: #00b894"/>
+" clip-path="url(#fig-hist-32b-p18b2f51231)" style="fill: #00b894"/>
    </g>
-   <g id="m2_1" class="mark"><title>GSM8K, OLMo 2 32B Base: 76.4%</title>
-    <path d="M 59.040313 132.764566 
-L 356.640313 132.764566 
-L 356.640313 120.415673 
-L 59.040313 120.415673 
+   <g id="fig-hist-32b-m2_1" class="mark"><title>GSM8K, OLMo 2 32B Base: 76.4%</title>
+    <path d="M 59.040313 132.764566
+L 356.640313 132.764566
+L 356.640313 120.415673
+L 59.040313 120.415673
 z
-" clip-path="url(#p18b2f51231)" style="fill: #00b894"/>
+" clip-path="url(#fig-hist-32b-p18b2f51231)" style="fill: #00b894"/>
    </g>
-   <g id="m2_2" class="mark"><title>MATH, OLMo 2 32B Base: 12.7%</title>
-    <path d="M 59.040313 186.611483 
-L 108.51047 186.611483 
-L 108.51047 174.26259 
-L 59.040313 174.26259 
+   <g id="fig-hist-32b-m2_2" class="mark"><title>MATH, OLMo 2 32B Base: 12.7%</title>
+    <path d="M 59.040313 186.611483
+L 108.51047 186.611483
+L 108.51047 174.26259
+L 59.040313 174.26259
 z
-" clip-path="url(#p18b2f51231)" style="fill: #00b894"/>
+" clip-path="url(#fig-hist-32b-p18b2f51231)" style="fill: #00b894"/>
    </g>
-   <g id="m2_3" class="mark"><title>HumanEval, OLMo 2 32B Base: 23.8%</title>
-    <path d="M 59.040313 240.4584 
-L 151.748166 240.4584 
-L 151.748166 228.109507 
-L 59.040313 228.109507 
+   <g id="fig-hist-32b-m2_3" class="mark"><title>HumanEval, OLMo 2 32B Base: 23.8%</title>
+    <path d="M 59.040313 240.4584
+L 151.748166 240.4584
+L 151.748166 228.109507
+L 59.040313 228.109507
 z
-" clip-path="url(#p18b2f51231)" style="fill: #00b894"/>
+" clip-path="url(#fig-hist-32b-p18b2f51231)" style="fill: #00b894"/>
    </g>
-   <g id="patch_3">
-    <path d="M 59.040313 250.5888 
-L 416.160313 250.5888 
+   <g id="fig-hist-32b-patch_3">
+    <path d="M 59.040313 250.5888
+L 416.160313 250.5888
 " style="fill: none; stroke: #9aa5b1; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="text_11">
+   <g id="fig-hist-32b-text_11">
     <text style="font-size: 8.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1c2530" x="343.006805" y="47.212346" transform="rotate(-0 343.006805 47.212346)"> 72.9%</text>
    </g>
-   <g id="text_12">
+   <g id="fig-hist-32b-text_12">
     <text style="font-size: 8.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1c2530" x="272.112564" y="101.059264" transform="rotate(-0 272.112564 101.059264)"> 54.7%</text>
    </g>
-   <g id="text_13">
+   <g id="fig-hist-32b-text_13">
     <text style="font-size: 8.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1c2530" x="99.551307" y="154.906181" transform="rotate(-0 99.551307 154.906181)"> 10.4%</text>
    </g>
-   <g id="text_14">
+   <g id="fig-hist-32b-text_14">
     <text style="font-size: 8.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1c2530" x="173.17225" y="208.753098" transform="rotate(-0 173.17225 208.753098)"> 29.3%</text>
    </g>
-   <g id="text_15">
+   <g id="fig-hist-32b-text_15">
     <text style="font-size: 8.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1c2530" x="350.018323" y="61.571524" transform="rotate(-0 350.018323 61.571524)"> 74.7%</text>
    </g>
-   <g id="text_16">
+   <g id="fig-hist-32b-text_16">
     <text style="font-size: 8.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1c2530" x="328.20471" y="115.418441" transform="rotate(-0 328.20471 115.418441)"> 69.1%</text>
    </g>
-   <g id="text_17">
+   <g id="fig-hist-32b-text_17">
     <text style="font-size: 8.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1c2530" x="118.638218" y="169.265359" transform="rotate(-0 118.638218 169.265359)"> 15.3%</text>
    </g>
-   <g id="text_18">
+   <g id="fig-hist-32b-text_18">
     <text style="font-size: 8.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1c2530" x="225.369108" y="223.112276" transform="rotate(-0 225.369108 223.112276)"> 42.7%</text>
    </g>
-   <g id="text_19">
+   <g id="fig-hist-32b-text_19">
     <text style="font-size: 8.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1c2530" x="339.111517" y="75.930702" transform="rotate(-0 339.111517 75.930702)"> 71.9%</text>
    </g>
-   <g id="text_20">
+   <g id="fig-hist-32b-text_20">
     <text style="font-size: 8.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1c2530" x="356.640313" y="129.777619" transform="rotate(-0 356.640313 129.777619)"> 76.4%</text>
    </g>
-   <g id="text_21">
+   <g id="fig-hist-32b-text_21">
     <text style="font-size: 8.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1c2530" x="108.51047" y="183.624536" transform="rotate(-0 108.51047 183.624536)"> 12.7%</text>
    </g>
-   <g id="text_22">
+   <g id="fig-hist-32b-text_22">
     <text style="font-size: 8.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1c2530" x="151.748166" y="237.471454" transform="rotate(-0 151.748166 237.471454)"> 23.8%</text>
    </g>
-   <g id="legend_1">
-    <g id="patch_4">
-     <path d="M 21.996031 17.145 
-L 32.796031 17.145 
-L 32.796031 10.845 
-L 21.996031 10.845 
+   <g id="fig-hist-32b-legend_1">
+    <g id="fig-hist-32b-patch_4">
+     <path d="M 21.996031 17.145
+L 32.796031 17.145
+L 32.796031 10.845
+L 21.996031 10.845
 z
 " style="fill: #257de0"/>
     </g>
-    <g id="text_23">
+    <g id="fig-hist-32b-text_23">
      <text style="font-size: 9px; font-family: 'IBM Plex Sans'; text-anchor: start" x="39.996031" y="17.145" transform="rotate(-0 39.996031 17.145)">Marin 32B Bison (abandoned)</text>
     </g>
-    <g id="patch_5">
-     <path d="M 177.99275 17.145 
-L 188.79275 17.145 
-L 188.79275 10.845 
-L 177.99275 10.845 
+    <g id="fig-hist-32b-patch_5">
+     <path d="M 177.99275 17.145
+L 188.79275 17.145
+L 188.79275 10.845
+L 177.99275 10.845
 z
 " style="fill: #f47230"/>
     </g>
-    <g id="text_24">
+    <g id="fig-hist-32b-text_24">
      <text style="font-size: 9px; font-family: 'IBM Plex Sans'; text-anchor: start" x="195.99275" y="17.145" transform="rotate(-0 195.99275 17.145)">Marin 32B Mantis (released)</text>
     </g>
-    <g id="patch_6">
-     <path d="M 327.809 17.145 
-L 338.609 17.145 
-L 338.609 10.845 
-L 327.809 10.845 
+    <g id="fig-hist-32b-patch_6">
+     <path d="M 327.809 17.145
+L 338.609 17.145
+L 338.609 10.845
+L 327.809 10.845
 z
 " style="fill: #00b894"/>
     </g>
-    <g id="text_25">
+    <g id="fig-hist-32b-text_25">
      <text style="font-size: 9px; font-family: 'IBM Plex Sans'; text-anchor: start" x="345.809" y="17.145" transform="rotate(-0 345.809 17.145)">OLMo 2 32B Base</text>
     </g>
    </g>
   </g>
  </g>
  <defs>
-  <clipPath id="p18b2f51231">
+  <clipPath id="fig-hist-32b-p18b2f51231">
    <rect x="59.040313" y="27.72" width="357.12" height="222.8688"/>
   </clipPath>
  </defs>
 </svg>
-</div><figcaption><b>Figure 2.3.</b> Bison against Mantis, with OLMo 2 32B for reference. GSM8K rose from 54.7 to 69.1 once the contaminated math was gone. Source: <a href="https://github.com/marin-community/marin/blob/95314059c737532a2116c7c09509b5c4d12e2014/docs/reports/marin-32b-retro.md">marin-32b-retro.md</a>.</figcaption></figure>
-<p>David's launch note draws the organizational lesson: "one FTE is actually not enough to babysit a large training run on cobbled-together infrastructure on top of preemptible compute". Around the same time Jeff Hammerbacher offered to bring Marin into Open Athena, "to give it the resources to become a real lab, without giving up on our commitment to doing the work in the open" (<a href="https://marin.community/blog/2026/09/03/marin-535b-launch-note/">launch note</a>). By 2026-09-03 there were ten people full-time, and thirteen by 2026-11-17.</p>
+</div><figcaption id="fig-hist-32b-caption"><b>Figure 2.3.</b> Bison against Mantis, with OLMo 2 32B for reference. GSM8K rose from 54.7 to 69.1 once the contaminated math was gone. Source: <a href="https://github.com/marin-community/marin/blob/95314059c737532a2116c7c09509b5c4d12e2014/docs/reports/marin-32b-retro.md">marin-32b-retro.md</a>.</figcaption></figure>
+<p>David later wrote, "one FTE is actually not enough to babysit a large training run on cobbled-together infrastructure on top of preemptible compute". Around the same time Jeff Hammerbacher offered to bring Marin into Open Athena, "to give it the resources to become a real lab, without giving up on our commitment to doing the work in the open" (<a href="https://marin.community/blog/2026/09/03/marin-535b-launch-note/">launch note</a>). By 2026-09-03 there were ten people full-time, and thirteen by 2026-11-17.</p>
 <h2 id="rebuild">The big rebuild (2025-11 to 2026-07)</h2>
-<p>Most of today's stack dates from these eight months:</p>
+<p>Marin changed how it schedules jobs, processes data and runs training during this period.</p>
 <ul><li><strong>One monorepo.</strong> Levanter moved into <code>lib/levanter/</code> with its full history on 2025-11-04, and Haliax a week later.</li><li><strong>Ray, then Iris.</strong> Russell Power's <a href="https://marin.community/blog/2026/06/25/cluster-scheduling-with-iris/">Iris post</a> explains why. A shared Ray cluster per region forced people to "camp" on one, jobs ran without isolation and left TPUs stuck, logs vanished when workers were preempted, and at peak "we needed to reset busy clusters almost daily". Fray came first as an abstraction with both Ray and Iris backends, so the code could move over gradually. The last Ray code went on 2026-04-23. Concurrent TPU slices went from about 150 to 200 up to a plateau of 350 to 450.</li><li><strong>Grug.</strong> David Hall's "grug-simple JAX LM" landed on 2026-01-25, and <code>experiments/grug/base</code> became the template to copy and edit on 2026-02-28.</li><li><strong>Lazy artifacts.</strong> The old Executor built a content-addressed graph at import time, so "any code edit silently forked a new path". Since 2026-06-30, artifacts are addressed by <code>name@version</code> (<a href="https://github.com/marin-community/marin/blob/95314059c737532a2116c7c09509b5c4d12e2014/docs/explanations/lazy-artifacts.md">lazy-artifacts.md</a>).</li><li><strong>GPUs.</strong> 256 H100s on CoreWeave from 2026-06-10, 512 more from 2026-07-03, and 768 GB200s on 2026-07-15. CoreWeave "delivered the GPUs several weeks early".</li></ul>
 <h2 id="moe">Delphi, Snowball and Mochi (2026)</h2>
 <p><strong>Delphi</strong> (<a href="https://marin.community/blog/2026/05/11/delphi/">blog</a>, Will Held) is Marin's open scaling suite, "inspired by Pythia". Its first attempt looked clean on its grid, but missed the 1e22 forecast by 2.5% and diverged at 1e23. Why? The learning rate grew too large for long token horizons, and weight decay stayed fixed regardless of scale. So the second attempt moved to AdamH (Kaiyue Wen's norm-constrained optimizer, no weight decay) with a token-horizon term in the learning rate. That's the released suite, up to 25B parameters on 628B tokens.</p>
 <p><strong>Snowball</strong> started on 2026-06-24 on TPU v4, although the plan had been GPUs ("depends on CW working"). On the larger v4-2048 slice the 67M-token batch wouldn't train stably, and a d512 test diverged. It turned out to be a sharded Newton-Schulz step in Muon "silently dropping when num_matrices didn't evenly divide into num_chips", in resharding code an agent had written that nobody reviewed closely. The issue lists three recommendations: review code before production, replicate a small run on production hardware, and check the first 200 steps (<a href="https://github.com/marin-community/marin/issues/6044#issuecomment-4818874657">#6044</a>). v0.1's post-training story is on the <a href="rl.html#wrong">RL page</a>: a graph of 14 models with SFT, RL, online FTPO de-looping and model merging, picked from more than 100 post-trained Snowball models. One leftover worth knowing: v0.1 calls itself ChatGPT with thinking on and Nemotron with it off, which v0.1.1 fixes with identity data (<a href="https://github.com/marin-community/marin/issues/10695">#10695</a>).</p>
 <p><strong>Mochi</strong> ran from 2026-08-19 to 2026-11-18 on 11 GB200 racks and beat its forecast (1.982 against 2.039). The <a href="pretraining.html#hero">Pretraining page</a> has the whole run.</p>
-<h2 id="now">And now</h2>
-<p>Big Mochi is due 2026-12-21, and the next pretraining hero is "tentatively Q2 2027, with Belay the probable architecture". The <a href="now.html">Now</a> page has this week's state. Lean only shows up at the very end of this story, as <code>goedel</code>, the first Lean family in an RL recipe :)</p></div>
+<h2 id="now">Plans for December and beyond</h2>
+<p>Big Mochi is due 2026-12-21, and the next pretraining hero is "tentatively Q2 2027, with Belay the probable architecture". See the <a href="now.html">December update</a> for the launch checklist.</p></div>
 </main>
-<footer>An unofficial guide to Marin by Robert Joseph George, built 2026-12-14 from Marin main 95314059c7 (2026-12-13) and the public GitHub threads. Not an official Marin page. Corrections welcome.</footer>
+<footer>Updated December 2026</footer>
 </body></html>
