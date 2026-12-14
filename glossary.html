@@ -2,170 +2,170 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Glossary · Marin, end to end</title>
-<link rel="stylesheet" href="style.css"></head>
+<link rel="stylesheet" href="style.css"><script defer src="guide.js"></script></head>
 <body>
 <header class="site"><div class="bar"><a class="brand" href="index.html">Marin <span>end to end</span></a>
 <nav class="tabs"><a href="index.html">Overview</a><a href="history.html">History</a><a href="pretraining.html">Pretraining</a><a href="sft.html">SFT</a><a href="rl.html">RL</a><a href="evals.html">Evals</a><a href="data.html">Data and tasks</a><a href="now.html">Now</a><a href="glossary.html" class="on" aria-current="page">Glossary</a></nav></div></header>
 <main>
 <div class="prose-wide"><h1>Glossary</h1>
 
-<h2>Models and runs</h2>
+<h2 id="models-and-runs">Models and runs</h2>
 <div class="tablewrap"><table>
 <thead><tr>
 <th>Term</th>
 <th>Meaning</th>
 </tr></thead><tbody>
-<tr>
+<tr id="term-mochi">
 <td>Mochi</td>
 <td>The 535B-A23B mixture-of-experts hero model, pretrained on about 18T tokens (<a href="https://huggingface.co/open-athena/Marin-Mochi-535B-A23B">HF card</a>).</td>
 </tr>
-<tr>
+<tr id="term-big-mochi">
 <td>Big Mochi</td>
 <td>The planned RL run starting from Mochi SFT, with about 70,000 tasks (<a href="https://github.com/marin-community/marin/issues/12798">#12798</a>).</td>
 </tr>
-<tr>
+<tr id="term-snowball">
 <td>Snowball</td>
 <td>The 67B-A2B MoE family used as the post-training test bench (<a href="https://github.com/marin-community/marin/issues/11535">#11535</a>).</td>
 </tr>
-<tr>
+<tr id="term-snowflake">
 <td>Snowflake</td>
 <td>Small Snowball-shaped base models, d512 to d1024, used as a ladder (<a href="https://github.com/marin-community/marin/issues/11870">#11870</a>).</td>
 </tr>
-<tr>
+<tr id="term-belay">
 <td>Belay</td>
 <td>A search in which agents test training recipes on the grug <code>fast_track</code> ladder. Belay also refers to the resulting recipe (<a href="https://github.com/marin-community/marin/issues/9514">#9514</a>).</td>
 </tr>
-<tr>
+<tr id="term-data-belay">
 <td>Data Belay</td>
 <td>The same loop for testing whether one dataset helps (<a href="https://github.com/marin-community/marin/blob/95314059c737532a2116c7c09509b5c4d12e2014/experiments/data_belay/README.md">README</a>).</td>
 </tr>
-<tr>
+<tr id="term-delphi">
 <td>Delphi</td>
 <td>The open scaling suite, 3e18 to 1e23 FLOPs (<a href="https://github.com/marin-community/marin/blob/95314059c737532a2116c7c09509b5c4d12e2014/README.md">README</a>).</td>
 </tr>
-<tr>
+<tr id="term-hero">
 <td>hero</td>
 <td>The big production pretraining run (<a href="https://github.com/marin-community/marin/issues/8435">#8435</a>).</td>
 </tr>
-<tr>
+<tr id="term-ladder-rung">
 <td>ladder, rung</td>
 <td>The same recipe trained at several widths, and one width of it (<a href="https://github.com/marin-community/marin/issues/8435">#8435</a>).</td>
 </tr>
-<tr>
+<tr id="term-mix25">
 <td>Mix25</td>
 <td>A Mochi-recipe ladder that follows Mochi's data schedule and varies only width (<a href="https://github.com/marin-community/marin/issues/11870">#11870</a>).</td>
 </tr>
-<tr>
+<tr id="term-smartie">
 <td>Smartie</td>
 <td>The Snowball RL run series that produced Snowball v0.1 (<a href="https://github.com/marin-community/marin/blob/95314059c737532a2116c7c09509b5c4d12e2014/docs/references/snowball-family-tree.md">family tree doc</a>).</td>
 </tr>
-<tr>
+<tr id="term-iceball-micro">
 <td>Iceball-micro</td>
 <td>A Qwen3-0.6B-shaped smoke test from random init through SFT, GRPO and evals (<a href="https://github.com/marin-community/marin/blob/95314059c737532a2116c7c09509b5c4d12e2014/experiments/post_training/iceball_micro.py">iceball_micro.py</a>).</td>
 </tr>
-<tr>
+<tr id="term-ferry">
 <td>ferry</td>
 <td>A small scheduled run that checks the stack end to end, for example the daily Grug MoE accelerator canary on TPU v6e-4 or 8×H100 (<a href="https://github.com/marin-community/marin/blob/95314059c737532a2116c7c09509b5c4d12e2014/experiments/ferries/canary_ferry.py">canary_ferry.py</a>).</td>
 </tr>
 </tbody></table></div>
-<h2>Data</h2>
+<h2 id="data">Data</h2>
 <div class="tablewrap"><table>
 <thead><tr>
 <th>Term</th>
 <th>Meaning</th>
 </tr></thead><tbody>
-<tr>
+<tr id="term-harrier">
 <td>Harrier</td>
 <td>The 0.6B embedding model used to put pretraining documents into 40 topic buckets, and the name of the hero mixture (<a href="https://github.com/marin-community/marin/issues/8435#issuecomment-5336301526">#8435</a>).</td>
 </tr>
-<tr>
+<tr id="term-10-05-or-10-05">
 <td>10/05 or 10.05</td>
 <td>The full-AB SFT recipe and the Snowball SFT model trained on it (<a href="https://github.com/marin-community/marin/issues/12199">#12199</a>).</td>
 </tr>
-<tr>
+<tr id="term-v5-v10-3">
 <td>V5 ... V10.3</td>
 <td>Versions of the SFT data mix. V10.3 is still in progress (<a href="https://github.com/marin-community/marin/issues/12199">#12199</a>, <a href="https://github.com/marin-community/marin/issues/12847">#12847</a>).</td>
 </tr>
-<tr>
+<tr id="term-6164">
 <td>6164</td>
 <td>The 19 Nov SFT mix used as a control in the audits (<a href="https://github.com/marin-community/marin/issues/12677">#12677</a>).</td>
 </tr>
-<tr>
+<tr id="term-replay">
 <td>replay</td>
 <td>Pretraining text mixed into the SFT data, as a share of token positions (<a href="https://github.com/marin-community/marin/blob/95314059c737532a2116c7c09509b5c4d12e2014/docs/references/sft-mixes.md">sft-mixes.md</a>).</td>
 </tr>
-<tr>
+<tr id="term-taskspec">
 <td>TaskSpec</td>
 <td>The task format that curation writes and RL and evals read (<a href="https://github.com/marin-community/marin/blob/95314059c737532a2116c7c09509b5c4d12e2014/docs/references/task-curation.md">task-curation.md</a>).</td>
 </tr>
-<tr>
+<tr id="term-selection">
 <td>selection</td>
 <td>A versioned set of RL tasks built from a recipe, read by name as <code>NAME@VERSION</code> (<a href="https://github.com/marin-community/marin/blob/95314059c737532a2116c7c09509b5c4d12e2014/docs/references/task-curation.md">task-curation.md</a>).</td>
 </tr>
-<tr>
+<tr id="term-atlas">
 <td>Atlas</td>
 <td>The catalog of RL sources with their state, grader and evidence, at <a href="https://atlas.oa.dev">atlas.oa.dev</a> (<a href="https://github.com/marin-community/marin/blob/95314059c737532a2116c7c09509b5c4d12e2014/docs/references/rl-data-atlas.md">rl-data-atlas.md</a>).</td>
 </tr>
-<tr>
+<tr id="term-evallite">
 <td>EvalLite</td>
 <td>The held-out panel graded inside RL runs (<a href="https://github.com/marin-community/marin/blob/95314059c737532a2116c7c09509b5c4d12e2014/docs/references/task-curation.md">task-curation.md</a>).</td>
 </tr>
-<tr>
+<tr id="term-micro210">
 <td>Micro210</td>
 <td>A frozen 210-task suite for SFT ablation readouts (<a href="https://github.com/marin-community/marin/issues/12677#issuecomment-7398191711">#12677</a>).</td>
 </tr>
-<tr>
+<tr id="term-the-mini">
 <td>the mini</td>
 <td>The 23-eval, 784-item subset of the Nov 30 eval policy (<a href="https://github.com/marin-community/marin/issues/12667">#12667</a>).</td>
 </tr>
-<tr>
+<tr id="term-id-ood">
 <td>ID, OOD</td>
 <td>In- and out-of-distribution evals under the eval policy (<a href="https://github.com/marin-community/marin/issues/10197">#10197</a>).</td>
 </tr>
-<tr>
+<tr id="term-hinted-evals-h">
 <td>hinted evals, H</td>
 <td>Evals where a small model gets part of the answer as a hint; H is the hint level (<a href="https://github.com/marin-community/marin/issues/11870">#11870</a>).</td>
 </tr>
 </tbody></table></div>
-<h2>Training</h2>
+<h2 id="training">Training</h2>
 <div class="tablewrap"><table>
 <thead><tr>
 <th>Term</th>
 <th>Meaning</th>
 </tr></thead><tbody>
-<tr>
+<tr id="term-grug">
 <td>grug</td>
 <td>Marin's copy-and-edit model and training templates in <code>experiments/grug/</code> (<a href="https://github.com/marin-community/marin/blob/95314059c737532a2116c7c09509b5c4d12e2014/experiments/grug/README.md">README</a>).</td>
 </tr>
-<tr>
+<tr id="term-lce">
 <td>LCE</td>
 <td>Long-context extension, the context steps from 4K up to 262K (<a href="https://github.com/marin-community/marin/issues/11871">#11871</a>).</td>
 </tr>
-<tr>
+<tr id="term-muonh-adamh">
 <td>MuonH, AdamH</td>
 <td>The hyperball versions of Muon and Adam used for the hero (<a href="https://github.com/marin-community/marin/issues/8435#issuecomment-5335872267">#8435</a>).</td>
 </tr>
-<tr>
+<tr id="term-qb-routing">
 <td>QB routing</td>
 <td>Quantile-balancing MoE router (<a href="https://marin.community/blog/2026/04/10/quantile-balancing/">blog</a>).</td>
 </tr>
-<tr>
+<tr id="term-c150-o150">
 <td>C150, O150</td>
 <td>The Snowball SFT controls: MuonH (C) or Adam (O) for 150 updates (<a href="https://github.com/marin-community/marin/issues/11537">#11537</a>).</td>
 </tr>
-<tr>
+<tr id="term-arm-e">
 <td>arm E</td>
 <td>The Snowball SFT arm with the MoE expert banks on Adam (<a href="https://github.com/marin-community/marin/issues/11858">#11858</a>).</td>
 </tr>
-<tr>
+<tr id="term-long-loop-exp1-to-exp7">
 <td>long loop, Exp1 to Exp7</td>
 <td>Snowball rounds of SFT then RL, scored on <a href="https://github.com/marin-community/marin/issues/11337">#11337</a>.</td>
 </tr>
-<tr>
+<tr id="term-rlvr1-rlvr2">
 <td>RLVR1, RLVR2</td>
 <td>The two stages of the September mixed-domain RL campaign (<a href="https://github.com/marin-community/marin/issues/9359">#9359</a>).</td>
 </tr>
-<tr>
+<tr id="term-rloo-n">
 <td>RLOO-N</td>
 <td>Leave-one-out advantage over a group of N samples per prompt, the RL objective in the Snowball runs (<a href="https://github.com/marin-community/marin/issues/9359">#9359</a>).</td>
 </tr>

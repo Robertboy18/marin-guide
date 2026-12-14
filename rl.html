@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The RL loop · Marin, end to end</title>
-<link rel="stylesheet" href="style.css"></head>
+<link rel="stylesheet" href="style.css"><script defer src="guide.js"></script></head>
 <body>
 <header class="site"><div class="bar"><a class="brand" href="index.html">Marin <span>end to end</span></a>
 <nav class="tabs"><a href="index.html">Overview</a><a href="history.html">History</a><a href="pretraining.html">Pretraining</a><a href="sft.html">SFT</a><a href="rl.html" class="on" aria-current="page">RL</a><a href="evals.html">Evals</a><a href="data.html">Data and tasks</a><a href="now.html">Now</a><a href="glossary.html">Glossary</a></nav></div></header>
@@ -318,7 +318,7 @@
 </tr>
 <tr id="box-rej">
 <td>Admission rejections</td>
-<td>Drops or regenerates groups that can't be trained on</td>
+<td>Skips invalid groups, retries stale prompts or stops training on fatal errors</td>
 <td><code>AdmissionRejection</code> (<a href="https://github.com/marin-community/marin/blob/95314059c737532a2116c7c09509b5c4d12e2014/vendor/skyrl/skyrl-train/skyrl_train/group_admission.py#L130-L149">group_admission.py</a>)</td>
 <td>SkyRL</td>
 <td>driver node</td>
