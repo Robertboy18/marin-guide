@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marin, end to end · Marin, end to end</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="site"><div class="bar"><a class="brand" href="index.html">Marin <span>end to end</span></a>
+<nav class="tabs"><a href="index.html" class="on">Overview</a><a href="history.html">History</a><a href="pretraining.html">Pretraining</a><a href="sft.html">SFT</a><a href="rl.html">RL</a><a href="evals.html">Evals</a><a href="data.html">Data and tasks</a><a href="now.html">Now</a><a href="glossary.html">Glossary</a></nav></div></header>
+<main>
+<div class="prose-wide"><h1>Marin, end to end</h1>
+<p class="lede">I kept wanting one place that shows how a Marin model actually gets made: which data goes in, which code runs each stage, what it runs on, what broke along the way and what's going on this week. As far as I can tell that place doesn't exist yet (more on that at the bottom), so here it is.</p>
+<p>For anyone who hasn't been following Marin: it's an open lab for training large language models. David Hall and Percy Liang started it at Stanford in 2024, and these days Open Athena does most of the work, with plenty of outside contributors. "Open" means quite a lot here. The code, the weights, the sources of all the training data, the experiments that failed and the discussions behind each decision are all public (<a href="https://marin.community/">marin.community</a>). The current goal is a mixture-of-experts model that is actually useful to scientists.</p>
+<p class="meta">Everything below is read from Marin main as of 2026-12-13 and the GitHub threads as of 2026-12-14. Code links point at that exact commit.</p>
+<h2 id="life">What goes into a Marin model?</h2>
+<figure id="fig-overview-life"><div class="frame"><svg role="img" style="width:min(100%, 1176px)" data-w="882" data-h="193"
+ viewBox="0.00 0.00 882.10 192.60" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(10.8 181.8)">
+<g id="node1" class="node">
+<title>src</title>
+<g id="a_node1"><a xlink:href="#step-src" xlink:title="Pinned upstream datasets, rebuilt from each provider" target="_self">
+<path fill="#fdf4e3" stroke="#b7791f" stroke-width="1.3" d="M126.5,-171C126.5,-171 20.5,-171 20.5,-171 14.5,-171 8.5,-165 8.5,-159 8.5,-159 8.5,-132 8.5,-132 8.5,-126 14.5,-120 20.5,-120 20.5,-120 126.5,-120 126.5,-120 132.5,-120 138.5,-126 138.5,-132 138.5,-132 138.5,-159 138.5,-159 138.5,-165 132.5,-171 126.5,-171"/>
+<text text-anchor="start" x="51" y="-157.4" font-family="IBM Plex Sans Medium" font-size="12.00" fill="#1c2530">Sources</text>
+<text text-anchor="start" x="18.5" y="-147" font-family="IBM Plex Sans" font-size="10.00" fill="#5a6876">292 pretraining sources,</text>
+<text text-anchor="start" x="25.5" y="-137" font-family="IBM Plex Sans" font-size="10.00" fill="#5a6876">49 SFT sources (V10)</text>
+<text text-anchor="start" x="31" y="-127.8" font-family="JetBrains Mono" font-size="9.00" fill="#8a5a12">Datakit catalogs</text>
+</a>
+</g>
+</g>
+<g id="node2" class="node">
+<title>dk</title>
+<g id="a_node2"><a xlink:href="#step-dk" xlink:title="Zephyr pipelines on CPU workers, GPUs for embeddings and scoring" target="_self">
+<path fill="#fdf4e3" stroke="#b7791f" stroke-width="1.3" d="M350,-171C350,-171 257,-171 257,-171 251,-171 245,-165 245,-159 245,-159 245,-132 245,-132 245,-126 251,-120 257,-120 257,-120 350,-120 350,-120 356,-120 362,-126 362,-132 362,-132 362,-159 362,-159 362,-165 356,-171 350,-171"/>
+<text text-anchor="start" x="267" y="-157.4" font-family="IBM Plex Sans Medium" font-size="12.00" fill="#1c2530">Data pipeline</text>
+<text text-anchor="start" x="262.5" y="-147" font-family="IBM Plex Sans" font-size="10.00" fill="#5a6876">download, dedup,</text>
+<text text-anchor="start" x="255" y="-137" font-family="IBM Plex Sans" font-size="10.00" fill="#5a6876">decontaminate, label</text>
+<text text-anchor="start" x="258.5" y="-127.8" font-family="JetBrains Mono" font-size="9.00" fill="#8a5a12">Datakit on Zephyr</text>
+</a>
+</g>
+</g>
+<g id="edge1" class="edge">
+<title>src&#45;&gt;dk</title>
+<path fill="none" stroke="#7b8794" stroke-width="1.2" d="M138.79,-145.5C169.65,-145.5 206.43,-145.5 237.39,-145.5"/>
+<polygon fill="#7b8794" stroke="#7b8794" stroke-width="1.2" points="237.72,-147.95 244.72,-145.5 237.72,-143.05 237.72,-147.95"/>
+</g>
+<g id="node3" class="node">
+<title>pre</title>
+<g id="a_node3"><a xlink:href="#step-pre" xlink:title="Template&#45;first JAX and Equinox code with Levanter parts" target="_self">
+<path fill="#e9f1fb" stroke="#2b6cb0" stroke-width="1.3" d="M573,-171C573,-171 494,-171 494,-171 488,-171 482,-165 482,-159 482,-159 482,-132 482,-132 482,-126 488,-120 494,-120 494,-120 573,-120 573,-120 579,-120 585,-126 585,-132 585,-132 585,-159 585,-159 585,-165 579,-171 573,-171"/>
+<text text-anchor="start" x="503" y="-157.4" font-family="IBM Plex Sans Medium" font-size="12.00" fill="#1c2530">Pretraining</text>
+<text text-anchor="start" x="492" y="-147" font-family="IBM Plex Sans" font-size="10.00" fill="#5a6876">Mochi: 18T tokens</text>
+<text text-anchor="start" x="497" y="-137" font-family="IBM Plex Sans" font-size="10.00" fill="#5a6876">11 GB200 racks</text>
+<text text-anchor="start" x="504.5" y="-127.8" font-family="JetBrains Mono" font-size="9.00" fill="#1f4f84">grug on JAX</text>
+</a>
+</g>
+</g>
+<g id="edge2" class="edge">
+<title>dk&#45;&gt;pre</title>
+<path fill="none" stroke="#7b8794" stroke-width="1.2" d="M362.13,-145.5C396.55,-145.5 439.92,-145.5 474.42,-145.5"/>
+<polygon fill="#7b8794" stroke="#7b8794" stroke-width="1.2" points="474.64,-147.95 481.64,-145.5 474.64,-143.05 474.64,-147.95"/>
+<text text-anchor="start" x="393.89" y="-148.3" font-family="IBM Plex Sans" font-size="9.00" fill="#5a6876">tokens</text>
+</g>
+<g id="node5" class="node">
+<title>sft</title>
+<g id="a_node5"><a xlink:href="#step-sft" xlink:title="Supervised fine&#45;tuning on sealed mixes" target="_self">
+<path fill="#f2edfb" stroke="#6b46c1" stroke-width="1.3" d="M848.5,-51C848.5,-51 678.5,-51 678.5,-51 672.5,-51 666.5,-45 666.5,-39 666.5,-39 666.5,-12 666.5,-12 666.5,-6 672.5,0 678.5,0 678.5,0 848.5,0 848.5,0 854.5,0 860.5,-6 860.5,-12 860.5,-12 860.5,-39 860.5,-39 860.5,-45 854.5,-51 848.5,-51"/>
+<text text-anchor="start" x="752.5" y="-37.4" font-family="IBM Plex Sans Medium" font-size="12.00" fill="#1c2530">SFT</text>
+<text text-anchor="start" x="731" y="-27" font-family="IBM Plex Sans" font-size="10.00" fill="#5a6876">chat data plus</text>
+<text text-anchor="start" x="711.5" y="-17" font-family="IBM Plex Sans" font-size="10.00" fill="#5a6876">10% pretraining replay</text>
+<text text-anchor="start" x="676.5" y="-7.8" font-family="JetBrains Mono" font-size="9.00" fill="#553399">grug (Mochi), Levanter (Snowball)</text>
+</a>
+</g>
+</g>
+<g id="edge8" class="edge">
+<title>dk&#45;&gt;sft</title>
+<path fill="none" stroke="#7b8794" stroke-width="1.2" stroke-dasharray="5,2" d="M362.23,-130.18C437.01,-110.67 567.54,-76.62 659.37,-52.66"/>
+<polygon fill="#7b8794" stroke="#7b8794" stroke-width="1.2" points="660.04,-55.02 666.19,-50.88 658.8,-50.28 660.04,-55.02"/>
+<text text-anchor="start" x="477.14" y="-93.35" font-family="IBM Plex Sans" font-size="9.00" fill="#5a6876">chat data</text>
+</g>
+<g id="node4" class="node">
+<title>lc</title>
+<g id="a_node4"><a xlink:href="#step-lc" xlink:title="Context grows in steps inside the hero run" target="_self">
+<path fill="#e9f1fb" stroke="#2b6cb0" stroke-width="1.3" d="M799.5,-171C799.5,-171 727.5,-171 727.5,-171 721.5,-171 715.5,-165 715.5,-159 715.5,-159 715.5,-132 715.5,-132 715.5,-126 721.5,-120 727.5,-120 727.5,-120 799.5,-120 799.5,-120 805.5,-120 811.5,-126 811.5,-132 811.5,-132 811.5,-159 811.5,-159 811.5,-165 805.5,-171 799.5,-171"/>
+<text text-anchor="start" x="728" y="-157.4" font-family="IBM Plex Sans Medium" font-size="12.00" fill="#1c2530">Long context</text>
+<text text-anchor="start" x="725.5" y="-147" font-family="IBM Plex Sans" font-size="10.00" fill="#5a6876">4K to 16K to 65K</text>
+<text text-anchor="start" x="745.5" y="-137" font-family="IBM Plex Sans" font-size="10.00" fill="#5a6876">to 262K</text>
+<text text-anchor="start" x="726.5" y="-127.8" font-family="JetBrains Mono" font-size="9.00" fill="#1f4f84">grug, same run</text>
+</a>
+</g>
+</g>
+<g id="edge3" class="edge">
+<title>pre&#45;&gt;lc</title>
+<path fill="none" stroke="#7b8794" stroke-width="1.2" d="M585.12,-145.5C621.62,-145.5 670.52,-145.5 707.89,-145.5"/>
+<polygon fill="#7b8794" stroke="#7b8794" stroke-width="1.2" points="708.2,-147.95 715.2,-145.5 708.2,-143.05 708.2,-147.95"/>
+</g>
+<g id="edge4" class="edge">
+<title>lc&#45;&gt;sft</title>
+<path fill="none" stroke="#7b8794" stroke-width="1.2" d="M763.5,-119.76C763.5,-101.8 763.5,-77.7 763.5,-58.36"/>
+<polygon fill="#7b8794" stroke="#7b8794" stroke-width="1.2" points="765.95,-58.2 763.5,-51.2 761.05,-58.2 765.95,-58.2"/>
+<text text-anchor="start" x="708.5" y="-87.86" font-family="IBM Plex Sans" font-size="9.00" fill="#5a6876">step 393,491</text>
+</g>
+<g id="node6" class="node">
+<title>rl</title>
+<g id="a_node6"><a xlink:href="#step-rl" xlink:title="Reinforcement learning on verified tasks" target="_self">
+<path fill="#e5f4f2" stroke="#0f6e6a" stroke-width="1.3" d="M595,-51C595,-51 472,-51 472,-51 466,-51 460,-45 460,-39 460,-39 460,-12 460,-12 460,-6 466,0 472,0 472,0 595,0 595,0 601,0 607,-6 607,-12 607,-12 607,-39 607,-39 607,-45 601,-51 595,-51"/>
+<text text-anchor="start" x="526.5" y="-37.4" font-family="IBM Plex Sans Medium" font-size="12.00" fill="#1c2530">RL</text>
+<text text-anchor="start" x="503" y="-27" font-family="IBM Plex Sans" font-size="10.00" fill="#5a6876">graded tasks,</text>
+<text text-anchor="start" x="501" y="-17" font-family="IBM Plex Sans" font-size="10.00" fill="#5a6876">async RLOO&#45;N</text>
+<text text-anchor="start" x="470" y="-7.8" font-family="JetBrains Mono" font-size="9.00" fill="#0b5753">SkyRL on Megatron + vLLM</text>
+</a>
+</g>
+</g>
+<g id="edge5" class="edge">
+<title>sft&#45;&gt;rl</title>
+<path fill="none" stroke="#7b8794" stroke-width="1.2" d="M666.29,-25.5C649.02,-25.5 631.2,-25.5 614.44,-25.5"/>
+<polygon fill="#7b8794" stroke="#7b8794" stroke-width="1.2" points="614.33,-23.05 607.33,-25.5 614.33,-27.95 614.33,-23.05"/>
+<text text-anchor="start" x="609.01" y="-18.3" font-family="IBM Plex Sans" font-size="9.00" fill="#5a6876">step 400,407</text>
+</g>
+<g id="node7" class="node">
+<title>ev</title>
+<g id="a_node7"><a xlink:href="#step-ev" xlink:title="Curated evaluations scored from raw attempts" target="_self">
+<path fill="#fcecf0" stroke="#b83258" stroke-width="1.3" d="M370,-51C370,-51 237,-51 237,-51 231,-51 225,-45 225,-39 225,-39 225,-12 225,-12 225,-6 231,0 237,0 237,0 370,0 370,0 376,0 382,-6 382,-12 382,-12 382,-39 382,-39 382,-45 376,-51 370,-51"/>
+<text text-anchor="start" x="288.5" y="-37.4" font-family="IBM Plex Sans Medium" font-size="12.00" fill="#1c2530">Evals</text>
+<text text-anchor="start" x="266" y="-27" font-family="IBM Plex Sans" font-size="10.00" fill="#5a6876">eval policy, mini,</text>
+<text text-anchor="start" x="261.5" y="-17" font-family="IBM Plex Sans" font-size="10.00" fill="#5a6876">Micro210, EvalLite</text>
+<text text-anchor="start" x="235" y="-7.8" font-family="JetBrains Mono" font-size="9.00" fill="#8f2443">TaskSpec corpora, Evaldash</text>
+</a>
+</g>
+</g>
+<g id="edge6" class="edge">
+<title>rl&#45;&gt;ev</title>
+<path fill="none" stroke="#7b8794" stroke-width="1.2" d="M459.78,-25.5C437.39,-25.5 412.6,-25.5 389.48,-25.5"/>
+<polygon fill="#7b8794" stroke="#7b8794" stroke-width="1.2" points="389.36,-23.05 382.36,-25.5 389.36,-27.95 389.36,-23.05"/>
+<text text-anchor="start" x="408.5" y="-18.3" font-family="IBM Plex Sans" font-size="9.00" fill="#5a6876">checkpoints</text>
+</g>
+<g id="node8" class="node">
+<title>rel</title>
+<g id="a_node8"><a xlink:href="#step-rel" xlink:title="Weights, model cards and provenance on Hugging Face" target="_self">
+<path fill="#fcecf0" stroke="#b83258" stroke-width="1.3" d="M135,-46C135,-46 12,-46 12,-46 6,-46 0,-40 0,-34 0,-34 0,-17 0,-17 0,-11 6,-5 12,-5 12,-5 135,-5 135,-5 141,-5 147,-11 147,-17 147,-17 147,-34 147,-34 147,-40 141,-46 135,-46"/>
+<text text-anchor="start" x="51" y="-32.4" font-family="IBM Plex Sans Medium" font-size="12.00" fill="#1c2530">Release</text>
+<text text-anchor="start" x="32.5" y="-22" font-family="IBM Plex Sans" font-size="10.00" fill="#5a6876">weights and cards</text>
+<text text-anchor="start" x="10" y="-12.8" font-family="JetBrains Mono" font-size="9.00" fill="#8f2443">Hugging Face open&#45;athena</text>
+</a>
+</g>
+</g>
+<g id="edge7" class="edge">
+<title>ev&#45;&gt;rel</title>
+<path fill="none" stroke="#7b8794" stroke-width="1.2" d="M224.99,-25.5C202.11,-25.5 177.08,-25.5 154.08,-25.5"/>
+<polygon fill="#7b8794" stroke="#7b8794" stroke-width="1.2" points="154.01,-23.05 147.01,-25.5 154.01,-27.95 154.01,-23.05"/>
+</g>
+</g>
+</svg>
+</div><figcaption><b>Figure 1.1.</b> The life of a Marin model, with Mochi as the example: the stage, what it did for Mochi, and the code that runs it. Pretraining hands step 393,491 to SFT, and SFT hands step 400,407 to RL. The dashed edge is chat data, which goes through the same Datakit pipeline as the pretraining text. Hover a box to see what it does, or click it to jump to its row below.</figcaption></figure>
+<div class="tablewrap"><table>
+<thead><tr>
+<th>Stage</th>
+<th>What happens</th>
+<th>Code that runs it</th>
+<th>Hardware</th>
+<th>Page</th>
+</tr></thead><tbody>
+<tr id="step-src">
+<td>Sources</td>
+<td>292 pinned pretraining sources and the SFT chat sources; Marin publishes recipes to rebuild them from each provider</td>
+<td><code>DatakitSource</code>, <code>DatakitChatSource</code></td>
+<td>none</td>
+<td><a href="pretraining.html#data">Data pipeline</a></td>
+</tr>
+<tr id="step-dk">
+<td>Data pipeline</td>
+<td>Download, normalize, embed, label, dedup, decontaminate, tokenize</td>
+<td>Datakit steps on Zephyr</td>
+<td>CPU workers, H100 for embeddings and scoring</td>
+<td><a href="pretraining.html#data">Pretraining</a></td>
+</tr>
+<tr id="step-pre">
+<td>Pretraining</td>
+<td>Mochi, 535B parameters with 23B active, 18T tokens</td>
+<td>grug templates on JAX, with Levanter parts</td>
+<td>11 GB200 NVL72 racks (704 GPUs)</td>
+<td><a href="pretraining.html#hero">Pretraining</a></td>
+</tr>
+<tr id="step-lc">
+<td>Long context</td>
+<td>4K, then 16K, 65K and 262K inside the same run</td>
+<td>the same grug run</td>
+<td>same</td>
+<td><a href="pretraining.html#hero">Pretraining</a></td>
+</tr>
+<tr id="step-sft">
+<td>SFT</td>
+<td>Chat and agent data plus 10% pretraining replay</td>
+<td>grug for Mochi, Levanter <code>train_lm</code> for Snowball</td>
+<td>704 GB200s, or 32 to 256 H100s</td>
+<td><a href="sft.html">SFT</a></td>
+</tr>
+<tr id="step-rl">
+<td>RL</td>
+<td>Graded tasks, async RLOO-N with leases and admission</td>
+<td>SkyRL on Megatron, Marin vLLM fork, Shellbox</td>
+<td>GB200 (Mochi), H100 (Snowball)</td>
+<td><a href="rl.html">RL</a></td>
+</tr>
+<tr id="step-ev">
+<td>Evals</td>
+<td>Pinned eval policy, the 23-eval mini, Micro210, EvalLite inside RL</td>
+<td>TaskSpec corpora, eval CLI, evalrecords, Evaldash</td>
+<td>H100 or GB200 serving, CPU graders</td>
+<td><a href="evals.html">Evals</a></td>
+</tr>
+<tr id="step-rel">
+<td>Release</td>
+<td>Weights, model cards and data provenance</td>
+<td><code>upload_hf</code>, Hugging Face <code>open-athena</code></td>
+<td>CPU</td>
+<td><a href="history.html">History</a></td>
+</tr>
+</tbody></table></div>
+<h2 id="stack">Who does what (the software)</h2>
+<p>There are a lot of names in Marin. Most of them are small libraries in one monorepo, and each does one job:</p>
+<figure id="fig-stack"><div class="frame"><div class="stack">
+<div class="layer watch"><div class="name">Watching</div><div class="chips">
+<a class="chip" href="https://wandb.ai/marin-community">W&amp;B<small>runs, marin-community</small></a>
+<a class="chip off" href="https://github.com/marin-community/marin/blob/95314059c737532a2116c7c09509b5c4d12e2014/infra/grafana/README.md">Grafana<small>turned down after the move</small></a>
+<a class="chip" href="https://github.com/marin-community/marin/tree/95314059c737532a2116c7c09509b5c4d12e2014/infra/marina/apps">Marina apps<small>Evaldash, Hublot, Atlas, Zephyr</small></a>
+<a class="chip" href="https://github.com/marin-community/marin/tree/95314059c737532a2116c7c09509b5c4d12e2014/infra/loom">Loom<small>the loom-oa-dev agent bot</small></a>
+</div></div>
+<div class="layer eval"><div class="name">Evaluation</div><div class="chips">
+<a class="chip" href="https://github.com/marin-community/marin/tree/95314059c737532a2116c7c09509b5c4d12e2014/experiments/evaluation">eval CLI and policies<small>experiments/evaluation</small></a>
+<a class="chip" href="https://github.com/marin-community/marin/tree/95314059c737532a2116c7c09509b5c4d12e2014/lib/evalrecords">evalrecords<small>records and scores</small></a>
+<a class="chip" href="https://github.com/marin-community/marin/tree/95314059c737532a2116c7c09509b5c4d12e2014/infra/marina/apps/evaldash">Evaldash<small>cohorts, releases</small></a>
+<a class="chip" href="https://github.com/marin-community/marin/blob/95314059c737532a2116c7c09509b5c4d12e2014/experiments/evaluation/configs/evaluations.yaml">judges<small>Together, Fireworks via OpenRouter</small></a>
+</div></div>
+<div class="layer tasks"><div class="name">Tasks</div><div class="chips">
+<a class="chip" href="https://github.com/marin-community/marin/tree/95314059c737532a2116c7c09509b5c4d12e2014/lib/taskcompendium">TaskCompendium<small>TaskSpec, curation, graders</small></a>
+<a class="chip" href="https://github.com/marin-community/marin/tree/95314059c737532a2116c7c09509b5c4d12e2014/lib/verifyit">verifyit<small>grading modes</small></a>
+<a class="chip" href="https://github.com/marin-community/marin/tree/95314059c737532a2116c7c09509b5c4d12e2014/lib/taskforge">TaskForge<small>generates verified tasks</small></a>
+<a class="chip" href="https://atlas.oa.dev">Atlas<small>catalog of RL sources</small></a>
+</div></div>
+<div class="layer post"><div class="name">Post-training</div><div class="chips">
+<a class="chip" href="https://github.com/marin-community/marin/tree/95314059c737532a2116c7c09509b5c4d12e2014/vendor/skyrl">SkyRL (marinskyrl)<small>vendored RL runtime</small></a>
+<a class="chip" href="https://github.com/marin-community/marin/tree/95314059c737532a2116c7c09509b5c4d12e2014/lib/skyrlrecipe">skyrlrecipe<small>typed recipes</small></a>
+<a class="chip" href="https://github.com/marin-community/marin/tree/95314059c737532a2116c7c09509b5c4d12e2014/lib/rolloutengine">rolloutengine<small>one attempt, exact tokens</small></a>
+<a class="chip" href="https://github.com/marin-community/marin/tree/95314059c737532a2116c7c09509b5c4d12e2014/lib/shellbox">Shellbox<small>task machines</small></a>
+<a class="chip" href="https://github.com/marin-community/marin/tree/95314059c737532a2116c7c09509b5c4d12e2014/lib/shellbox/src/shellbox/backends">Daytona<small>remote sandboxes</small></a>
+<a class="chip" href="https://github.com/marin-community/marin/tree/95314059c737532a2116c7c09509b5c4d12e2014/vendor/harbor">Harbor<small>vendored agent harness</small></a>
+</div></div>
+<div class="layer serve"><div class="name">Serving</div><div class="chips">
+<a class="chip" href="https://github.com/marin-community/vllm">Marin vLLM fork<small>GPU wheels, config/external</small></a>
+<a class="chip off" href="https://github.com/marin-community/tpu-inference">tpu-inference fork<small>TPU serving, TPUs offline</small></a>
+<a class="chip" href="https://github.com/marin-community/marin/tree/95314059c737532a2116c7c09509b5c4d12e2014/lib/marin/src/marin/inference">marin.inference<small>broker, router, Levanter backend</small></a>
+</div></div>
+<div class="layer train"><div class="name">Training</div><div class="chips">
+<a class="chip" href="https://github.com/marin-community/marin/tree/95314059c737532a2116c7c09509b5c4d12e2014/experiments/grug">grug<small>JAX + Equinox templates</small></a>
+<a class="chip" href="https://github.com/marin-community/marin/tree/95314059c737532a2116c7c09509b5c4d12e2014/lib/levanter">Levanter<small>config, data, checkpoints, train_lm</small></a>
+<a class="chip" href="https://github.com/marin-community/marin/tree/95314059c737532a2116c7c09509b5c4d12e2014/lib/haliax">Haliax<small>named-tensor helpers</small></a>
+<a class="chip" href="https://github.com/marin-community/marin/blob/95314059c737532a2116c7c09509b5c4d12e2014/vendor/skyrl/pyproject.toml">Megatron<small>PyTorch RL trainer, via SkyRL</small></a>
+</div></div>
+<div class="layer data"><div class="name">Data</div><div class="chips">
+<a class="chip" href="https://github.com/marin-community/marin/tree/95314059c737532a2116c7c09509b5c4d12e2014/lib/zephyr">Zephyr<small>dataset pipelines</small></a>
+<a class="chip" href="https://github.com/marin-community/marin/tree/95314059c737532a2116c7c09509b5c4d12e2014/lib/marin/src/marin/datakit">Datakit<small>sources, normalize, decontam</small></a>
+<a class="chip" href="https://github.com/marin-community/marin/tree/95314059c737532a2116c7c09509b5c4d12e2014/lib/dupekit">dupekit<small>Rust dedup kernels</small></a>
+<a class="chip" href="https://github.com/marin-community/marin/tree/95314059c737532a2116c7c09509b5c4d12e2014/lib/finestore">FineStore<small>Parquet records</small></a>
+<a class="chip" href="https://github.com/marin-community/marin/tree/95314059c737532a2116c7c09509b5c4d12e2014/lib/finelog">Finelog<small>logs and telemetry</small></a>
+<a class="chip" href="https://github.com/marin-community/marin/tree/95314059c737532a2116c7c09509b5c4d12e2014/lib/ducky">Ducky<small>SQL over Parquet</small></a>
+</div></div>
+<div class="layer orch"><div class="name">Orchestration</div><div class="chips">
+<a class="chip" href="https://github.com/marin-community/marin/tree/95314059c737532a2116c7c09509b5c4d12e2014/lib/iris">Iris<small>jobs, federation hub</small></a>
+<a class="chip" href="https://github.com/marin-community/marin/tree/95314059c737532a2116c7c09509b5c4d12e2014/lib/fray">Fray<small>JobRequest, actors</small></a>
+<a class="chip" href="https://github.com/marin-community/marin/tree/95314059c737532a2116c7c09509b5c4d12e2014/lib/marin/src/marin/execution">lazy artifacts<small>StepRunner, name@version</small></a>
+<a class="chip" href="https://github.com/marin-community/marin/tree/95314059c737532a2116c7c09509b5c4d12e2014/lib/rigging">rigging<small>paths, secrets, telemetry</small></a>
+<a class="chip" href="https://github.com/marin-community/marin/tree/95314059c737532a2116c7c09509b5c4d12e2014/infra/openbao-config">OpenBao<small>secrets, S3 credentials</small></a>
+</div></div>
+<div class="layer hw"><div class="name">Hardware</div><div class="chips">
+<a class="chip" href="https://github.com/marin-community/marin/blob/95314059c737532a2116c7c09509b5c4d12e2014/lib/iris/config/cw-us-east-08a.yaml">GB200 NVL72<small>cw-us-east-08a, 936 GPUs</small></a>
+<a class="chip" href="https://github.com/marin-community/marin/blob/95314059c737532a2116c7c09509b5c4d12e2014/lib/iris/config/cw-rno2a.yaml">H100<small>cw-rno2a 512, cw-us-east-02a 256</small></a>
+<a class="chip off" href="https://github.com/marin-community/marin/blob/95314059c737532a2116c7c09509b5c4d12e2014/docs/ops/coreweave-user-migration.md">GCP TPUs (TRC)<small>offline since the 12-07 move</small></a>
+</div></div>
+</div>
+</div><figcaption><b>Figure 1.2.</b> Marin's software, from the hardware up. Every chip links to its code. Dashed chips are offline or turned down: the GCP TPUs since the control plane moved to CoreWeave on 2026-12-07 (<a href="https://github.com/marin-community/marin/issues/13022">#13022</a>), and Grafana since <a href="https://github.com/marin-community/marin/issues/13226">#13226</a>. All of <code>lib/</code> lives in the one Marin monorepo. SkyRL and Harbor are vendored forks, and the vLLM forks are pinned under <code>config/external/</code>.</figcaption></figure>
+<p>A few things that are easy to get wrong:</p>
+<ul><li><strong>There are two training stacks, not one.</strong> Pretraining and SFT run on JAX. Grug is Marin's copy-and-edit template. It borrows Levanter's configs, data loader and checkpointer but runs its own training loop (<a href="https://github.com/marin-community/marin/blob/95314059c737532a2116c7c09509b5c4d12e2014/experiments/grug/README.md">grug README</a>). RL runs on PyTorch, since SkyRL only accepts the Megatron strategy (<a href="https://github.com/marin-community/marin/blob/95314059c737532a2116c7c09509b5c4d12e2014/vendor/skyrl/skyrl-train/skyrl_train/config/validation.py#L119-L121">validation.py</a>).</li><li><strong>Evals don't run Evalchemy or lm-eval-harness anymore.</strong> Both get compiled into fixed task corpora once, and the eval driver runs those (<a href="https://github.com/marin-community/marin/blob/95314059c737532a2116c7c09509b5c4d12e2014/docs/explanations/evaluation.md">evaluation.md</a>).</li><li><strong>Everything runs on CoreWeave now.</strong> The Iris hub has no capacity of its own and sends every job to a CoreWeave cluster (<a href="https://github.com/marin-community/marin/blob/95314059c737532a2116c7c09509b5c4d12e2014/lib/iris/config/marin.yaml">marin.yaml</a>). The TPUs that trained the 2025 models are offline for the moment.</li></ul>
+<h2 id="models">The models, briefly</h2>
+<div class="tablewrap"><table>
+<thead><tr>
+<th>Name</th>
+<th>What it is</th>
+<th>Size</th>
+<th>Status on 2026-12-14</th>
+</tr></thead><tbody>
+<tr>
+<td>Mochi</td>
+<td>The 2026 hero, a mixture-of-experts model</td>
+<td>535.5B stored, 22.76B active; 48 layers, 384 routed experts (top 8) plus 2 shared (<a href="https://huggingface.co/open-athena/Marin-Mochi-535B-A23B">HF</a>)</td>
+<td>Base model on HF. SFT step 400407 is internal and is the start for Big Mochi RL</td>
+</tr>
+<tr>
+<td>Snowball</td>
+<td>67B-A2B MoE trained on 10T tokens; the post-training test bench</td>
+<td>67.08B total, about 2B active; 256 experts (top 4) plus 1 shared</td>
+<td><a href="https://huggingface.co/open-athena/Marin-Snowball-67B-A2B-v0.1">v0.1</a> on 2026-10-19, many research checkpoints since</td>
+</tr>
+<tr>
+<td>Belay</td>
+<td>The recipe from the Belay experiment loop on a small ladder</td>
+<td>not fixed</td>
+<td>Probable architecture for the next hero, "tentatively Q2 2027" (<a href="https://github.com/marin-community/marin/issues/12440">#12440</a>)</td>
+</tr>
+<tr>
+<td>Delphi</td>
+<td>Open scaling suite, 3e18 to 1e23 FLOPs</td>
+<td>157M to 25B</td>
+<td>Released (<a href="https://huggingface.co/collections/marin-community/delphi-69f93cbd09845c03b070bae9">collection</a>)</td>
+</tr>
+<tr>
+<td>Marin 8B, 32B</td>
+<td>The 2025 dense models</td>
+<td>8B, 32B</td>
+<td>Released in 2025; see <a href="history.html">History</a></td>
+</tr>
+<tr>
+<td>Ladders</td>
+<td>Snowflake (Snowball-shaped), the Mochi recipe ladder, and "Mochiko" H100 rungs that go through every stage of Mochi's recipe</td>
+<td>d512 to d2048</td>
+<td>On HF; Mochiko merged 2026-12-12 (<a href="https://github.com/marin-community/marin/issues/13190">#13190</a>)</td>
+</tr>
+</tbody></table></div>
+<h2 id="where">Isn't there a website for this already?</h2>
+<p>Sort of, in pieces. Nothing I found covers the stages, the frameworks and the current state together, but these are all worth knowing:</p>
+<ul><li><a href="https://marin.community/">marin.community</a> for what Marin is, released models, the blog and research notes. Three posts have useful figures: <a href="https://marin.community/blog/2026/05/21/async-rl-from-scratch/">Async RL from Scratch on TPUs</a> (2026-05-21, an RL diagram of the older TPU stack), <a href="https://marin.community/blog/2026/09/11/marin-data-pipeline-overview/">Curating 25 Trillion Tokens</a> (2026-09-11, the Datakit pipeline) and <a href="https://marin.community/blog/2026/10/29/post-training-in-the-open/">Post-Training in the Open</a> (2026-10-29, Snowball's lineage).</li><li><a href="https://marin.readthedocs.io/en/latest/">marin.readthedocs.io</a> for the repo's <code>docs/</code>. Four pages (<a href="https://github.com/marin-community/marin/blob/95314059c737532a2116c7c09509b5c4d12e2014/docs/references/task-rollouts.md">task rollouts</a>, <a href="https://github.com/marin-community/marin/blob/95314059c737532a2116c7c09509b5c4d12e2014/docs/references/rl-data-atlas.md">RL Data Atlas</a>, <a href="https://github.com/marin-community/marin/blob/95314059c737532a2116c7c09509b5c4d12e2014/docs/references/task-curation.md">task curation</a>, <a href="https://github.com/marin-community/marin/blob/95314059c737532a2116c7c09509b5c4d12e2014/docs/explanations/evaluation.md">evaluation</a>) contain flowcharts that draw on GitHub but show as plain code on readthedocs, because <code>mkdocs.yml</code> has no Mermaid fence.</li><li><a href="https://atlas.oa.dev">atlas.oa.dev</a> for every RL source with its state, grader and evidence.</li><li><a href="https://github.com/marin-community/marin/issues">GitHub issues</a> for the live state: the <a href="https://github.com/marin-community/marin/milestone/16">Big Mochi milestone</a> and the weekly standups.</li><li><a href="https://huggingface.co/open-athena">Hugging Face open-athena</a> and <a href="https://huggingface.co/marin-community">marin-community</a> for weights and cards.</li><li><a href="https://wandb.ai/marin-community">W&B marin-community</a> for training curves.</li><li>Romain Yon's "[Marin] Intro to RL Infra" talk has the loop slide that the <a href="rl.html">RL figure</a> follows. I couldn't find a public copy, unfortunately.</li></ul>
+<p>If something here is wrong or out of date, it's my mistake, and I'd love to hear about it :)</p></div>
+</main>
+<footer>An unofficial guide to Marin by Robert Joseph George, built 2026-12-14 from Marin main 95314059c7 (2026-12-13) and the public GitHub threads. Not an official Marin page. Corrections welcome.</footer>
+</body></html>

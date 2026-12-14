@@ -1,0 +1,915 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What&#x27;s happening right now? · Marin, end to end</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="site"><div class="bar"><a class="brand" href="index.html">Marin <span>end to end</span></a>
+<nav class="tabs"><a href="index.html">Overview</a><a href="history.html">History</a><a href="pretraining.html">Pretraining</a><a href="sft.html">SFT</a><a href="rl.html">RL</a><a href="evals.html">Evals</a><a href="data.html">Data and tasks</a><a href="now.html" class="on">Now</a><a href="glossary.html">Glossary</a></nav></div></header>
+<main>
+<div class="prose-wide"><h1>What's happening right now?</h1>
+<p class="lede">Short version: almost everyone is working toward Big Mochi, an RL run on the Mochi SFT model over about 70,000 tasks, due 2026-12-21. It hasn't launched yet, and a good part of this page is about why. Read on 2026-12-14 at about 02:30 UTC.</p>
+<p class="meta">From the Big Mochi milestone (83 open, 30 closed), the go/no-go issues, the newest standup (<a href="https://github.com/marin-community/marin/issues/13246">#13246</a>, week ending 2026-12-04) and the 153 PRs merged since 2026-12-05.</p>
+<h2 id="bigmochi">Big Mochi (not launched yet)</h2>
+<p>David Hall (dlwh) took over coordination in the week of Nov 30 (<a href="https://github.com/marin-community/marin/issues/13246">#13246</a>). The plan lives in <a href="https://github.com/marin-community/marin/issues/12798">#12798</a>: start from the production Mochi SFT checkpoint, step 400407, and train on a locked task set. On 2026-12-08 dlwh wrote that the new V10.3 SFT base "won't land in time", so the start stays at step 400407 (<a href="https://github.com/marin-community/marin/issues/12798#issuecomment-7527320790">comment</a>).</p>
+<figure id="fig-bigmochi-mix"><div class="frame"><svg xmlns:xlink="http://www.w3.org/1999/xlink" role="img" style="width:min(100%, 701px)" viewBox="0 0 526.019375 205.3072" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ 
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M -0 205.3072 
+L 526.019375 205.3072 
+L 526.019375 0 
+L -0 0 
+L -0 205.3072 
+z
+" style="fill: none"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 164.579375 163.9872 
+L 521.699375 163.9872 
+L 521.699375 4.32 
+L 164.579375 4.32 
+L 164.579375 163.9872 
+z
+" style="fill: none"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 164.579375 163.9872 
+L 164.579375 4.32 
+" clip-path="url(#pc649263bd0)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2">
+      <defs>
+       <path id="m7fccb6bc8d" d="M 0 0 
+L 0 3.5 
+" style="stroke: #5a6876; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m7fccb6bc8d" x="164.579375" y="163.9872" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6876" x="164.579375" y="181.2372" transform="rotate(-0 164.579375 181.2372)">0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 227.295735 163.9872 
+L 227.295735 4.32 
+" clip-path="url(#pc649263bd0)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m7fccb6bc8d" x="227.295735" y="163.9872" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6876" x="227.295735" y="181.2372" transform="rotate(-0 227.295735 181.2372)">10000</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 290.012095 163.9872 
+L 290.012095 4.32 
+" clip-path="url(#pc649263bd0)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m7fccb6bc8d" x="290.012095" y="163.9872" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6876" x="290.012095" y="181.2372" transform="rotate(-0 290.012095 181.2372)">20000</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 352.728456 163.9872 
+L 352.728456 4.32 
+" clip-path="url(#pc649263bd0)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#m7fccb6bc8d" x="352.728456" y="163.9872" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6876" x="352.728456" y="181.2372" transform="rotate(-0 352.728456 181.2372)">30000</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_9">
+      <path d="M 415.444816 163.9872 
+L 415.444816 4.32 
+" clip-path="url(#pc649263bd0)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#m7fccb6bc8d" x="415.444816" y="163.9872" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6876" x="415.444816" y="181.2372" transform="rotate(-0 415.444816 181.2372)">40000</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_11">
+      <path d="M 478.161176 163.9872 
+L 478.161176 4.32 
+" clip-path="url(#pc649263bd0)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#m7fccb6bc8d" x="478.161176" y="163.9872" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6876" x="478.161176" y="181.2372" transform="rotate(-0 478.161176 181.2372)">50000</text>
+     </g>
+    </g>
+    <g id="text_7">
+     <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6876" x="343.139375" y="198.2372" transform="rotate(-0 343.139375 198.2372)">tasks</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_13"/>
+     <g id="text_8">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #1c2530" x="161.079375" y="155.057452" transform="rotate(-0 161.079375 155.057452)">goedel (Lean proofs)</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_14"/>
+     <g id="text_9">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #1c2530" x="161.079375" y="133.131168" transform="rotate(-0 161.079375 133.131168)">calibforge (agentic)</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_15"/>
+     <g id="text_10">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #1c2530" x="161.079375" y="111.204884" transform="rotate(-0 161.079375 111.204884)">reasoning_gym (puzzles)</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_16"/>
+     <g id="text_11">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #1c2530" x="161.079375" y="89.2786" transform="rotate(-0 161.079375 89.2786)">stem_mcqa_rima (multiple choice)</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_17"/>
+     <g id="text_12">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #1c2530" x="161.079375" y="67.352316" transform="rotate(-0 161.079375 67.352316)">if_calendar (calendar)</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_18"/>
+     <g id="text_13">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #1c2530" x="161.079375" y="45.426032" transform="rotate(-0 161.079375 45.426032)">ifeval (instruction following)</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_19"/>
+     <g id="text_14">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #1c2530" x="161.079375" y="23.499748" transform="rotate(-0 161.079375 23.499748)">polaris (math)</text>
+     </g>
+    </g>
+   </g>
+   <g id="m0" class="mark"><title>polaris (math): 48,256</title>
+    <path d="M 164.579375 25.171896 
+L 467.223443 25.171896 
+L 467.223443 11.5776 
+L 164.579375 11.5776 
+z
+" clip-path="url(#pc649263bd0)" style="fill: #257de0"/>
+   </g>
+   <g id="m1" class="mark"><title>ifeval (instruction following): 11,788</title>
+    <path d="M 164.579375 47.09818 
+L 238.50942 47.09818 
+L 238.50942 33.503884 
+L 164.579375 33.503884 
+z
+" clip-path="url(#pc649263bd0)" style="fill: #257de0"/>
+   </g>
+   <g id="m2" class="mark"><title>if_calendar (calendar): 5,672</title>
+    <path d="M 164.579375 69.024464 
+L 200.152095 69.024464 
+L 200.152095 55.430168 
+L 164.579375 55.430168 
+z
+" clip-path="url(#pc649263bd0)" style="fill: #257de0"/>
+   </g>
+   <g id="m3" class="mark"><title>stem_mcqa_rima (multiple choice): 2,061</title>
+    <path d="M 164.579375 90.950748 
+L 177.505217 90.950748 
+L 177.505217 77.356452 
+L 164.579375 77.356452 
+z
+" clip-path="url(#pc649263bd0)" style="fill: #257de0"/>
+   </g>
+   <g id="m4" class="mark"><title>reasoning_gym (puzzles): 1,838</title>
+    <path d="M 164.579375 112.877032 
+L 176.106642 112.877032 
+L 176.106642 99.282736 
+L 164.579375 99.282736 
+z
+" clip-path="url(#pc649263bd0)" style="fill: #257de0"/>
+   </g>
+   <g id="m5" class="mark"><title>calibforge (agentic): 1,283</title>
+    <path d="M 164.579375 134.803316 
+L 172.625884 134.803316 
+L 172.625884 121.20902 
+L 164.579375 121.20902 
+z
+" clip-path="url(#pc649263bd0)" style="fill: #257de0"/>
+   </g>
+   <g id="m6" class="mark"><title>goedel (Lean proofs): 940</title>
+    <path d="M 164.579375 156.7296 
+L 170.474713 156.7296 
+L 170.474713 143.135304 
+L 164.579375 143.135304 
+z
+" clip-path="url(#pc649263bd0)" style="fill: #257de0"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 164.579375 163.9872 
+L 521.699375 163.9872 
+" style="fill: none; stroke: #9aa5b1; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1c2530" x="472.223443" y="21.937248" transform="rotate(-0 472.223443 21.937248)">48,256</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1c2530" x="243.50942" y="43.863532" transform="rotate(-0 243.50942 43.863532)">11,788</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1c2530" x="205.152095" y="65.789816" transform="rotate(-0 205.152095 65.789816)">5,672</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1c2530" x="182.505217" y="87.7161" transform="rotate(-0 182.505217 87.7161)">2,061</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1c2530" x="181.106642" y="109.642384" transform="rotate(-0 181.106642 109.642384)">1,838</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1c2530" x="177.625884" y="131.568668" transform="rotate(-0 177.625884 131.568668)">1,283</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1c2530" x="175.474713" y="153.494952" transform="rotate(-0 175.474713 153.494952)">940</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pc649263bd0">
+   <rect x="164.579375" y="4.32" width="357.12" height="159.6672"/>
+  </clipPath>
+ </defs>
+</svg>
+</div><figcaption><b>Figure 8.1.</b> The Big Mochi task mix as of 2026-12-10: 71,838 tasks in 7 families, below the 80k target. 20,581 tasks fall outside math, code and multiple choice, above the 10k target. The launch PR <a href="https://github.com/marin-community/marin/issues/13199">#13199</a> locks a 69,786-row full set and a 2,000-row pilot. Source: <a href="https://github.com/marin-community/marin/issues/12852#issuecomment-7603298496">#12852 comment</a>.</figcaption></figure>
+<p>The mix is mostly math (polaris). Per update the preset takes 32 prompt groups, and it gives the small families more than their share: calibforge 6, polaris 6, goedel 5, reasoning_gym 4, ifeval 4, if_calendar 4, stem_mcqa_rima 3 (<a href="https://github.com/marin-community/marin/issues/12852#issuecomment-7603298496">same comment</a>, preset <a href="https://github.com/marin-community/marin/issues/13165">#13165</a>). <code>goedel</code> is the first Lean family in a checked-in RL recipe: 940 Goedel-Prover-V3 statements graded by the Lean kernel-replay grader (<a href="https://github.com/marin-community/marin/blob/95314059c737532a2116c7c09509b5c4d12e2014/experiments/post_training/task_curation/recipes/big-mochi.json">recipe</a>).</p>
+<p><strong>So where's the launch?</strong> All six go/no-go boxes on #12798 are still unchecked, and only smoke runs have trained (<a href="https://github.com/marin-community/marin/issues/13050#issuecomment-7655443393">#13050</a>):</p>
+<ul><li>Romain Yon's "1+9" layout (one trainer part, nine inference parts, 36 inference engines, 128 prompt groups per update) had all 160 of its Iris tasks running on 2026-12-12. It needs 640 GB200s, and the cluster showed 204 of 876 free. His 2+8 layout completed six steps.</li><li>Ahmad's 3-rack smoke reached two updates, a weight sync, a checkpoint and an export.</li><li>None of these included CalibForge. Still to show: CalibForge scored next to the other families on the 2,000-task pilot, then a durable checkpoint, a restart and another update.</li></ul>
+<p><strong>What broke this week, and why.</strong> Quite a lot, but each one has a cause and most have a fix:</p>
+<div class="tablewrap"><table>
+<thead><tr>
+<th>Problem</th>
+<th>Cause</th>
+<th>Fix</th>
+</tr></thead><tbody>
+<tr>
+<td>Resume from step 5 failed (2026-12-13)</td>
+<td>Partial step-10 shards were left behind and blocked the resume</td>
+<td>Draft <a href="https://github.com/marin-community/marin/issues/13369">#13369</a> (<a href="https://github.com/marin-community/marin/issues/13050#issuecomment-7680957757">comment</a>)</td>
+</tr>
+<tr>
+<td>A coordinator eviction lost ten RL updates</td>
+<td>Kueue preempted the CPU coordinator of a 192-GPU run for a 38-second regrade job, while the first checkpoint was being published; the retry restarted from step 0</td>
+<td>Closed 2026-12-13 (<a href="https://github.com/marin-community/marin/issues/13362">#13362</a>)</td>
+</tr>
+<tr>
+<td>Weight-sync NCCL warmup ran out of GPU memory</td>
+<td>vLLM first takes 94% of GPU memory for weights and KV cache, then the expert-block sync groups need more</td>
+<td>Open, <a href="https://github.com/marin-community/marin/issues/13233">#13233</a></td>
+</tr>
+<tr>
+<td>Both "launch12" arms died before the first update</td>
+<td>S3 errors that carry checksums crashed FineStore archive commits</td>
+<td>Open, <a href="https://github.com/marin-community/marin/issues/13195">#13195</a></td>
+</tr>
+<tr>
+<td>Graders scored correct work as 0</td>
+<td>Answers inside <code>\(…\)</code>, a pytest import path lost after <code>chdir</code>, calendar names with Unicode dashes, files at a doubled path, a shell limit the model was never told</td>
+<td>Five fix PRs, each confirmed in a rerun; on 2026-12-13 all 13 agentic families start, run and grade (<a href="https://github.com/marin-community/marin/issues/13028#issuecomment-7676701764">#13028</a>)</td>
+</tr>
+<tr>
+<td>Agents could fetch the published fix from the internet</td>
+<td>Task machines had full internet. In Daytona, <code>network_block_all</code> broke DNS but let outbound TCP through</td>
+<td>Setup runs online, solving offline (<a href="https://github.com/marin-community/marin/issues/13274">#13274</a>); an allow-list for Daytona (<a href="https://github.com/marin-community/marin/issues/13236">#13236</a>)</td>
+</tr>
+<tr>
+<td>Mochi trainer throughput on GB200</td>
+<td>Measured on the Megatron trainer in <a href="https://github.com/marin-community/marin/issues/13252">#13252</a> and <a href="https://github.com/marin-community/marin/issues/13256">#13256</a></td>
+<td>So far: keep pipeline 16 by context 4, and one rollout per call</td>
+</tr>
+</tbody></table></div>
+<h2 id="sft">Has anything beaten the current SFT? (Not yet.)</h2>
+<p>Nothing new has beaten step 400407 so far. The 2026-12-08 bundles were tested on the mini eval suite (<a href="https://github.com/marin-community/marin/issues/13158">#13158</a>):</p>
+<ul><li>Bundle 1 (1,500 updates on cleaned 10/05 stores, 13.47% replay) trails full-epoch step 400407 by −4.4 ± 1.3 points (<a href="https://github.com/marin-community/marin/issues/13158#issuecomment-7612266646">comment</a>).</li><li>Bundle 2 scores 2.6 ± 1.9 points below Bundle 1 (<a href="https://github.com/marin-community/marin/issues/13158#issuecomment-7661877024">comment</a>).</li></ul>
+<figure id="fig-sft-bridge"><div class="frame"><svg xmlns:xlink="http://www.w3.org/1999/xlink" role="img" style="width:min(100%, 838px)" viewBox="0 0 628.952244 172.4726" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ 
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 172.4726 
+L 628.952244 172.4726 
+L 628.952244 0 
+L 0 0 
+L 0 172.4726 
+z
+" style="fill: none"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 210.818438 131.1526 
+L 567.938437 131.1526 
+L 567.938437 4.7494 
+L 210.818438 4.7494 
+L 210.818438 131.1526 
+z
+" style="fill: none"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 234.188253 131.1526 
+L 234.188253 4.7494 
+" clip-path="url(#pf9a3b63973)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2">
+      <defs>
+       <path id="m2a4bb7fbbe" d="M 0 0 
+L 0 3.5 
+" style="stroke: #5a6876; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m2a4bb7fbbe" x="234.188253" y="131.1526" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6876" x="234.188253" y="148.4026" transform="rotate(-0 234.188253 148.4026)">−40</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 307.218928 131.1526 
+L 307.218928 4.7494 
+" clip-path="url(#pf9a3b63973)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m2a4bb7fbbe" x="307.218928" y="131.1526" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6876" x="307.218928" y="148.4026" transform="rotate(-0 307.218928 148.4026)">−30</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 380.249603 131.1526 
+L 380.249603 4.7494 
+" clip-path="url(#pf9a3b63973)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m2a4bb7fbbe" x="380.249603" y="131.1526" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6876" x="380.249603" y="148.4026" transform="rotate(-0 380.249603 148.4026)">−20</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 453.280278 131.1526 
+L 453.280278 4.7494 
+" clip-path="url(#pf9a3b63973)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#m2a4bb7fbbe" x="453.280278" y="131.1526" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6876" x="453.280278" y="148.4026" transform="rotate(-0 453.280278 148.4026)">−10</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_9">
+      <path d="M 526.310953 131.1526 
+L 526.310953 4.7494 
+" clip-path="url(#pf9a3b63973)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#m2a4bb7fbbe" x="526.310953" y="131.1526" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6876" x="526.310953" y="148.4026" transform="rotate(-0 526.310953 148.4026)">0</text>
+     </g>
+    </g>
+    <g id="text_6">
+     <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6876" x="389.378438" y="165.4026" transform="rotate(-0 389.378438 165.4026)">paired change, percentage points (dot filled when at least 2 SE from zero)</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_11"/>
+     <g id="text_7">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #1c2530" x="207.318438" y="130.532" transform="rotate(-0 207.318438 130.532)">Drop science_v2/vendor, GPQA Diamond only</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_12"/>
+     <g id="text_8">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #1c2530" x="207.318438" y="92.228" transform="rotate(-0 207.318438 92.228)">Decontaminate</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_13"/>
+     <g id="text_9">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #1c2530" x="207.318438" y="53.924" transform="rotate(-0 207.318438 53.924)">Drop science_v2/vendor</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_14"/>
+     <g id="text_10">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #1c2530" x="207.318438" y="15.62" transform="rotate(-0 207.318438 15.62)">Add filtered Harrier replay</text>
+     </g>
+    </g>
+   </g>
+   <g id="line2d_15">
+    <path d="M 526.310953 131.1526 
+L 526.310953 4.7494 
+" clip-path="url(#pf9a3b63973)" style="fill: none; stroke: #9aa5b1; stroke-linecap: square"/>
+   </g>
+   <g id="w0">
+    <path d="M 500.01991 10.495 
+L 552.601996 10.495 
+" clip-path="url(#pf9a3b63973)" style="fill: none; stroke: #b6d5f8; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_16">
+    <path d="M 513.165431 10.495 
+L 539.456474 10.495 
+" clip-path="url(#pf9a3b63973)" style="fill: none; stroke: #257de0; stroke-width: 2.4; stroke-linecap: round"/>
+   </g>
+   <g id="m0" class="mark"><title>Add filtered Harrier replay: 0.0 ± 1.8</title>
+    <defs>
+     <path id="m5042bfe73e" d="M 0 4 
+C 1.060812 4 2.078319 3.578535 2.828427 2.828427 
+C 3.578535 2.078319 4 1.060812 4 0 
+C 4 -1.060812 3.578535 -2.078319 2.828427 -2.828427 
+C 2.078319 -3.578535 1.060812 -4 0 -4 
+C -1.060812 -4 -2.078319 -3.578535 -2.828427 -2.828427 
+C -3.578535 -2.078319 -4 -1.060812 -4 0 
+C -4 1.060812 -3.578535 2.078319 -2.828427 2.828427 
+C -2.078319 3.578535 -1.060812 4 0 4 
+z
+" style="stroke: #257de0; stroke-width: 2"/>
+    </defs>
+    <g clip-path="url(#pf9a3b63973)">
+     <use xlink:href="#m5042bfe73e" x="526.310953" y="10.495" style="fill: #ffffff; stroke: #257de0; stroke-width: 2"/>
+    </g>
+   </g>
+   <g id="w1">
+    <path d="M 478.110707 48.799 
+L 533.61402 48.799 
+" clip-path="url(#pf9a3b63973)" style="fill: none; stroke: #b6d5f8; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_17">
+    <path d="M 491.986536 48.799 
+L 519.738192 48.799 
+" clip-path="url(#pf9a3b63973)" style="fill: none; stroke: #257de0; stroke-width: 2.4; stroke-linecap: round"/>
+   </g>
+   <g id="m1" class="mark"><title>Drop science_v2/vendor: −2.8 ± 1.9</title>
+    <g clip-path="url(#pf9a3b63973)">
+     <use xlink:href="#m5042bfe73e" x="505.862364" y="48.799" style="fill: #ffffff; stroke: #257de0; stroke-width: 2"/>
+    </g>
+   </g>
+   <g id="w2">
+    <path d="M 498.559296 87.103 
+L 556.983836 87.103 
+" clip-path="url(#pf9a3b63973)" style="fill: none; stroke: #b6d5f8; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_18">
+    <path d="M 513.165431 87.103 
+L 542.377701 87.103 
+" clip-path="url(#pf9a3b63973)" style="fill: none; stroke: #257de0; stroke-width: 2.4; stroke-linecap: round"/>
+   </g>
+   <g id="m2" class="mark"><title>Decontaminate: +0.2 ± 2.0</title>
+    <g clip-path="url(#pf9a3b63973)">
+     <use xlink:href="#m5042bfe73e" x="527.771566" y="87.103" style="fill: #ffffff; stroke: #257de0; stroke-width: 2"/>
+    </g>
+   </g>
+   <g id="w3">
+    <path d="M 221.773039 125.407 
+L 490.525922 125.407 
+" clip-path="url(#pf9a3b63973)" style="fill: none; stroke: #b6d5f8; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_19">
+    <path d="M 288.96126 125.407 
+L 423.337701 125.407 
+" clip-path="url(#pf9a3b63973)" style="fill: none; stroke: #257de0; stroke-width: 2.4; stroke-linecap: round"/>
+   </g>
+   <g id="m3" class="mark"><title>Drop science_v2/vendor, GPQA Diamond only: −23.3 ± 9.2</title>
+    <defs>
+     <path id="m8f162e8c00" d="M 0 4 
+C 1.060812 4 2.078319 3.578535 2.828427 2.828427 
+C 3.578535 2.078319 4 1.060812 4 0 
+C 4 -1.060812 3.578535 -2.078319 2.828427 -2.828427 
+C 2.078319 -3.578535 1.060812 -4 0 -4 
+C -1.060812 -4 -2.078319 -3.578535 -2.828427 -2.828427 
+C -3.578535 -2.078319 -4 -1.060812 -4 0 
+C -4 1.060812 -3.578535 2.078319 -2.828427 2.828427 
+C -2.078319 3.578535 -1.060812 4 0 4 
+z
+" style="stroke: #257de0; stroke-width: 2"/>
+    </defs>
+    <g clip-path="url(#pf9a3b63973)">
+     <use xlink:href="#m8f162e8c00" x="356.14948" y="125.407" style="fill: #257de0; stroke: #257de0; stroke-width: 2"/>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 210.818437 131.1526 
+L 567.938437 131.1526 
+" style="fill: none; stroke: #9aa5b1; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1c2530" x="575.080837" y="14.0575" transform="rotate(-0 575.080837 14.0575)">0.0 ± 1.8</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1c2530" x="575.080837" y="52.3615" transform="rotate(-0 575.080837 52.3615)">−2.8 ± 1.9</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1c2530" x="575.080837" y="90.6655" transform="rotate(-0 575.080837 90.6655)">+0.2 ± 2.0</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1c2530" x="575.080837" y="128.9695" transform="rotate(-0 575.080837 128.9695)">−23.3 ± 9.2</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pf9a3b63973">
+   <rect x="210.818438" y="4.7494" width="357.12" height="126.4032"/>
+  </clipPath>
+ </defs>
+</svg>
+</div><figcaption><b>Figure 8.2.</b> Why Bundle 2 lost: the "bridge" ablation adds Bundle 2's changes one at a time. The drop comes from removing the <code>science_v2/vendor</code> source, not from the new replay or the decontamination. Values are paired differences on the mini chat evals (17 evals, or GPQA Diamond alone); the thick line is ±1 SE, the thin line ±2 SE. These are single runs on small n. Source: <a href="https://github.com/marin-community/marin/issues/13158#issuecomment-7679808458">#13158 comment</a>.</figcaption></figure>
+<p>The one recipe change that merged: 10% pretraining replay is now the canonical Mochi SFT recipe, down from the 20.35% production used (<a href="https://github.com/marin-community/marin/issues/13055">#13055</a>). Other SFT data fixes since 2026-12-05:</p>
+<ul><li>failed Lean proof attempts dropped from Nemotron Math-Proofs (<a href="https://github.com/marin-community/marin/issues/13018">#13018</a>),</li><li>a tool-converter splice that the audit found in 7.7% of rows fixed (<a href="https://github.com/marin-community/marin/issues/12863">#12863</a>),</li><li>the decontamination bloom filter replaced by rarest-key scanning plus encoder scoring (<a href="https://github.com/marin-community/marin/issues/11993">#11993</a>).</li></ul>
+<p>V10.3 is still not sealed (<a href="https://github.com/marin-community/marin/issues/12738">#12738</a>).</p>
+<h2 id="evals">Evals</h2>
+<ul><li>The machinery for the new eval policy merged: commit-pinned policies in <code>experiments/evaluation/policy/</code>, releases as manifests plus a git tag, and public docs in <code>docs/evaluations/</code> (<a href="https://github.com/marin-community/marin/issues/12896">#12896</a>, <a href="https://github.com/marin-community/marin/issues/12897">#12897</a>, <a href="https://github.com/marin-community/marin/issues/12898">#12898</a>, <a href="https://github.com/marin-community/marin/issues/13163">#13163</a>). The policy itself, <code>marin-2026-12-10</code>, is still called "upcoming" (<a href="https://github.com/marin-community/marin/issues/13214">#13214</a>).</li><li>Karan Sagar's trace audit of the mini suite found scores that are invalid for every model (<a href="https://github.com/marin-community/marin/issues/13183">#13183</a>, 29 comments): ot-tblite tasks with empty inputs, two tb2 tasks that cannot be graded, and a judge (gpt-oss-120b) that is no longer served. The mini moved to the Muse judge (<a href="https://github.com/marin-community/marin/issues/13214">#13214</a>).</li><li>Hint-assisted evals closed as done on 2026-12-12 (<a href="https://github.com/marin-community/marin/issues/9541#issuecomment-7639768265">#9541</a>). Hints on small rungs detect SFT data-recipe changes that unhinted accuracy misses, and forecasts of that change carry across scale. Forecasts of the big model's absolute score do not.</li><li>The long loop's Exp7 rerun (V10.1 mix, SFT then 100 RL updates) moved EvalLite from 0.63 to 0.77 and the mini chat suite from 0.275 to 0.302 (<a href="https://github.com/marin-community/marin/issues/11337#issuecomment-7640660081">#11337</a>).</li></ul>
+<h2 id="data">RL data</h2>
+<ul><li>Atlas v2 (<a href="https://github.com/marin-community/marin/issues/12948">#12948</a>) is still a draft, last pushed 2026-12-10. Atlas moved from Ben Feuer to Zack Nichols (<a href="https://github.com/marin-community/marin/issues/13246">#13246</a>). One open problem: Xiaoyuan Wang measured that the default 8-gram decontamination flags 2,883 of 17,398 DAPO-Math prompts. About 1,320 of them hold an eval problem; the other 1,563 only share a stock phrase such as "relatively prime positive integers" (<a href="https://github.com/marin-community/marin/issues/12948#issuecomment-7543946779">comment</a>).</li><li>RL task sets are now a checked-in definition plus a lock under <a href="https://github.com/marin-community/marin/tree/95314059c737532a2116c7c09509b5c4d12e2014/experiments/post_training/task_sets"><code>task_sets/</code></a> (<a href="https://github.com/marin-community/marin/issues/13040">#13040</a>), and the Snowball and Mochi presets read their train and held-out sets from these locks (<a href="https://github.com/marin-community/marin/issues/13041">#13041</a>).</li><li>New sources: sealed SWE-rebench-V2.1 (7,207 graded rows, <a href="https://github.com/marin-community/marin/issues/13097">#13097</a>), about 26,000 TaskForge tasks (<a href="https://github.com/marin-community/marin/issues/13035">#13035</a>), and CalibForge script graders on the agent's machine (<a href="https://github.com/marin-community/marin/issues/13155">#13155</a>). One SWE-rebench task exposed its reference fix in its Git history (<a href="https://github.com/marin-community/marin/issues/13065">#13065</a>).</li></ul>
+<h2 id="infra">Everything moved to CoreWeave</h2>
+<ul><li>On 2026-12-08 the control plane moved from GCP to CoreWeave US-EAST-02A: Iris, Finelog, OpenBao and Grafana (<a href="https://github.com/marin-community/marin/issues/13022">#13022</a>). The TPU CI runner was removed because it "doesn't work anymore" (<a href="https://github.com/marin-community/marin/issues/13064">#13064</a>), and Loom and Belay are not deployed on CoreWeave yet (<a href="https://github.com/marin-community/marin/issues/13180">#13180</a>).</li><li>Security work came with the move: secrets in OpenBao, Iris rejects credentials in job environment variables, and images are scanned on push (<a href="https://github.com/marin-community/marin/issues/13087">#13087</a>, <a href="https://github.com/marin-community/marin/issues/13063">#13063</a>).</li></ul>
+<figure id="fig-merged-prs"><div class="frame"><svg xmlns:xlink="http://www.w3.org/1999/xlink" role="img" style="width:min(100%, 593px)" viewBox="0 0 445.200144 205.3072" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ 
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 205.3072 
+L 445.200144 205.3072 
+L 445.200144 0 
+L 0 0 
+L 0 205.3072 
+z
+" style="fill: none"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 82.968437 163.9872 
+L 440.088437 163.9872 
+L 440.088437 4.32 
+L 82.968437 4.32 
+L 82.968437 163.9872 
+z
+" style="fill: none"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 82.968437 163.9872 
+L 82.968437 4.32 
+" clip-path="url(#p1e1dc481c1)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2">
+      <defs>
+       <path id="mbd56ab7dca" d="M 0 0 
+L 0 3.5 
+" style="stroke: #5a6876; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#mbd56ab7dca" x="82.968437" y="163.9872" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6876" x="82.968437" y="181.2372" transform="rotate(-0 82.968437 181.2372)">0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 153.350779 163.9872 
+L 153.350779 4.32 
+" clip-path="url(#p1e1dc481c1)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#mbd56ab7dca" x="153.350779" y="163.9872" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6876" x="153.350779" y="181.2372" transform="rotate(-0 153.350779 181.2372)">10</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 223.73312 163.9872 
+L 223.73312 4.32 
+" clip-path="url(#p1e1dc481c1)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#mbd56ab7dca" x="223.73312" y="163.9872" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6876" x="223.73312" y="181.2372" transform="rotate(-0 223.73312 181.2372)">20</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 294.115462 163.9872 
+L 294.115462 4.32 
+" clip-path="url(#p1e1dc481c1)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#mbd56ab7dca" x="294.115462" y="163.9872" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6876" x="294.115462" y="181.2372" transform="rotate(-0 294.115462 181.2372)">30</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_9">
+      <path d="M 364.497803 163.9872 
+L 364.497803 4.32 
+" clip-path="url(#p1e1dc481c1)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#mbd56ab7dca" x="364.497803" y="163.9872" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6876" x="364.497803" y="181.2372" transform="rotate(-0 364.497803 181.2372)">40</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_11">
+      <path d="M 434.880144 163.9872 
+L 434.880144 4.32 
+" clip-path="url(#p1e1dc481c1)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#mbd56ab7dca" x="434.880144" y="163.9872" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6876" x="434.880144" y="181.2372" transform="rotate(-0 434.880144 181.2372)">50</text>
+     </g>
+    </g>
+    <g id="text_7">
+     <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6876" x="261.528437" y="198.2372" transform="rotate(-0 261.528437 198.2372)">merged pull requests, 2026-12-05 to 2026-12-14</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_13"/>
+     <g id="text_8">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #1c2530" x="79.468437" y="155.057452" transform="rotate(-0 79.468437 155.057452)">Docs</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_14"/>
+     <g id="text_9">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #1c2530" x="79.468437" y="133.131168" transform="rotate(-0 79.468437 133.131168)">Pretraining</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_15"/>
+     <g id="text_10">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #1c2530" x="79.468437" y="111.204884" transform="rotate(-0 79.468437 111.204884)">SFT data</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_16"/>
+     <g id="text_11">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #1c2530" x="79.468437" y="89.2786" transform="rotate(-0 79.468437 89.2786)">Evals</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_17"/>
+     <g id="text_12">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #1c2530" x="79.468437" y="67.352316" transform="rotate(-0 79.468437 67.352316)">RL task data</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_18"/>
+     <g id="text_13">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #1c2530" x="79.468437" y="45.426032" transform="rotate(-0 79.468437 45.426032)">RL infrastructure</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_19"/>
+     <g id="text_14">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #1c2530" x="79.468437" y="23.499748" transform="rotate(-0 79.468437 23.499748)">Infra and ops</text>
+     </g>
+    </g>
+   </g>
+   <g id="m0" class="mark"><title>Infra and ops: 43</title>
+    <path d="M 82.968437 25.171896 
+L 385.612505 25.171896 
+L 385.612505 11.5776 
+L 82.968437 11.5776 
+z
+" clip-path="url(#p1e1dc481c1)" style="fill: #257de0"/>
+   </g>
+   <g id="m1" class="mark"><title>RL infrastructure: 35</title>
+    <path d="M 82.968437 47.09818 
+L 329.306632 47.09818 
+L 329.306632 33.503884 
+L 82.968437 33.503884 
+z
+" clip-path="url(#p1e1dc481c1)" style="fill: #257de0"/>
+   </g>
+   <g id="m2" class="mark"><title>RL task data: 35</title>
+    <path d="M 82.968437 69.024464 
+L 329.306632 69.024464 
+L 329.306632 55.430168 
+L 82.968437 55.430168 
+z
+" clip-path="url(#p1e1dc481c1)" style="fill: #257de0"/>
+   </g>
+   <g id="m3" class="mark"><title>Evals: 21</title>
+    <path d="M 82.968437 90.950748 
+L 230.771354 90.950748 
+L 230.771354 77.356452 
+L 82.968437 77.356452 
+z
+" clip-path="url(#p1e1dc481c1)" style="fill: #257de0"/>
+   </g>
+   <g id="m4" class="mark"><title>SFT data: 11</title>
+    <path d="M 82.968437 112.877032 
+L 160.389013 112.877032 
+L 160.389013 99.282736 
+L 82.968437 99.282736 
+z
+" clip-path="url(#p1e1dc481c1)" style="fill: #257de0"/>
+   </g>
+   <g id="m5" class="mark"><title>Pretraining: 5</title>
+    <path d="M 82.968437 134.803316 
+L 118.159608 134.803316 
+L 118.159608 121.20902 
+L 82.968437 121.20902 
+z
+" clip-path="url(#p1e1dc481c1)" style="fill: #257de0"/>
+   </g>
+   <g id="m6" class="mark"><title>Docs: 3</title>
+    <path d="M 82.968437 156.7296 
+L 104.08314 156.7296 
+L 104.08314 143.135304 
+L 82.968437 143.135304 
+z
+" clip-path="url(#p1e1dc481c1)" style="fill: #257de0"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 82.968437 163.9872 
+L 440.088438 163.9872 
+" style="fill: none; stroke: #9aa5b1; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1c2530" x="390.612505" y="21.937248" transform="rotate(-0 390.612505 21.937248)">43</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1c2530" x="334.306632" y="43.863532" transform="rotate(-0 334.306632 43.863532)">35</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1c2530" x="334.306632" y="65.789816" transform="rotate(-0 334.306632 65.789816)">35</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1c2530" x="235.771354" y="87.7161" transform="rotate(-0 235.771354 87.7161)">21</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1c2530" x="165.389013" y="109.642384" transform="rotate(-0 165.389013 109.642384)">11</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1c2530" x="123.159608" y="131.568668" transform="rotate(-0 123.159608 131.568668)">5</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1c2530" x="109.08314" y="153.494952" transform="rotate(-0 109.08314 153.494952)">3</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p1e1dc481c1">
+   <rect x="82.968437" y="4.32" width="357.12" height="159.6672"/>
+  </clipPath>
+ </defs>
+</svg>
+</div><figcaption><b>Figure 8.3.</b> Where the work went: the 153 PRs merged from 2026-12-05 to 2026-12-14, each put in one area by hand. Five merged into feature branches, not main. Source: <code>gh pr list --state merged</code>.</figcaption></figure>
+<h2 id="people">Who's doing what?</h2>
+<p>From the newest standup, week ending 2026-12-04 (<a href="https://github.com/marin-community/marin/issues/13246">#13246</a>).</p>
+<div class="tablewrap"><table>
+<thead><tr>
+<th>Person</th>
+<th>Did</th>
+<th>Plan</th>
+</tr></thead><tbody>
+<tr>
+<td>David Hall (dlwh)</td>
+<td>Marin talk at SOFAIR London; Common Crawl workshop; took over Big Mochi coordination</td>
+<td>Shepherd Big Mochi</td>
+</tr>
+<tr>
+<td>Amy Sartran (asartran)</td>
+<td>Started the pass over Atlas for ~250k Big Mochi candidates; tested judges</td>
+<td>The candidate list (<a href="https://github.com/marin-community/marin/issues/12852">#12852</a>); Trainium op fusion</td>
+</tr>
+<tr>
+<td>Ben Feuer (penfever)</td>
+<td>Mochi RL experiments; Atlas ETL</td>
+<td>Hand Atlas ETL over</td>
+</tr>
+<tr>
+<td>Zack Nichols (znichols)</td>
+<td>~12k BixBench-style task proposals (~2k became TaskSpecs); took over Atlas</td>
+<td>Atlas design doc; finish the BixBench catalog</td>
+</tr>
+<tr>
+<td>Chris McConnell (chrismc91)</td>
+<td>Merged the mini policy and eval polish; EvalDash viewer</td>
+<td>Land policy management and the full policy; OOD evals</td>
+</tr>
+<tr>
+<td>Betsy Cannon (forklady42)</td>
+<td>Task repair about 5× faster; fixed an Iris sandbox timeout</td>
+<td>Run repair on 2,500 tasks</td>
+</tr>
+<tr>
+<td>Mark Muchane (muchanem)</td>
+<td>Re-architected the TaskForge PR stack; task repair merged</td>
+<td>Get all TaskForge tasks into Atlas</td>
+</tr>
+<tr>
+<td>David Lundgren (davidlundgren)</td>
+<td>Hinted scaling laws; SFT data ablations; Muon vs Adam expert-bank A/B</td>
+<td>Write up findings</td>
+</tr>
+<tr>
+<td>Gonzalo Benegas (gonzalobenegas)</td>
+<td>FineDNA and SWE-rebench-V2-PRs into Atlas</td>
+<td>Finish them</td>
+</tr>
+<tr>
+<td>Tim O'Donnell (timodonnell)</td>
+<td>Mochi SFT on SWE-Bench Science and BixBench: tool calls inside reasoning in about half the traces</td>
+<td>MarinFold blog post; new envs into Atlas</td>
+</tr>
+<tr>
+<td>Russell Power (rjpower)</td>
+<td>PR review burndown; new CoreWeave security model</td>
+<td>Roll out CoreWeave-native infra</td>
+</tr>
+</tbody></table></div>
+<p>The week before (<a href="https://github.com/marin-community/marin/issues/12803">#12803</a>) adds Romain Yon (inference "perfmax" RFC, the Hublot RL app, an RL glossary), Matt Wittmann (Kata sandboxes on CoreWeave, dropless expert parallelism for Mochi SFT), Rafal Wojdyla (FineRollout, Daytona v2), Karan Sagar (long-loop search, replay experiments) and Louisa Huang (compute usage in Finelog, Grafana fleet views).</p>
+<h2 id="lean">And Lean?</h2>
+<ul><li><code>goedel</code>, 940 Goedel-Prover-V3 statements, is in the Big Mochi mix. It is the first Lean source in a checked-in RL recipe (<a href="https://github.com/marin-community/marin/blob/95314059c737532a2116c7c09509b5c4d12e2014/experiments/post_training/task_curation/recipes/big-mochi.json">recipe</a>).</li><li>In the 2026-12-13 agentic probe with GLM-5.3, goedel passed 0 of 10: the model ran out of tokens before writing a proof (<a href="https://github.com/marin-community/marin/issues/13028#issuecomment-7676701764">#13028</a>).</li><li>The grader now scores a verify timeout as 0 rather than an infra error (<a href="https://github.com/marin-community/marin/issues/13113">#13113</a>, merged 2026-12-11). Namespace and module support is approved and waiting to merge (<a href="https://github.com/marin-community/marin/issues/13054">#13054</a>).</li><li>NuminaMath-LEAN dropped 29 tasks with contradictory hypotheses and the ones two judges flagged as vacuous or answer-leaking (<a href="https://github.com/marin-community/marin/issues/12266">#12266</a>, merged 2026-12-12).</li><li>The Goedel-Prover-V3 converter is in open PR <a href="https://github.com/marin-community/marin/issues/12971">#12971</a>, after #13054.</li></ul></div>
+</main>
+<footer>An unofficial guide to Marin by Robert Joseph George, built 2026-12-14 from Marin main 95314059c7 (2026-12-13) and the public GitHub threads. Not an official Marin page. Corrections welcome.</footer>
+</body></html>

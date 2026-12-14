@@ -1,0 +1,1330 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SFT · Marin, end to end</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="site"><div class="bar"><a class="brand" href="index.html">Marin <span>end to end</span></a>
+<nav class="tabs"><a href="index.html">Overview</a><a href="history.html">History</a><a href="pretraining.html">Pretraining</a><a href="sft.html" class="on">SFT</a><a href="rl.html">RL</a><a href="evals.html">Evals</a><a href="data.html">Data and tasks</a><a href="now.html">Now</a><a href="glossary.html">Glossary</a></nav></div></header>
+<main>
+<div class="prose-wide"><h1>SFT</h1>
+<p class="lede">Supervised fine-tuning turns the base model into something that can chat, reason and use tools. It's also where most of Marin's data arguments happen right now: the mix keeps changing, and nothing new has beaten the September recipe yet.</p>
+<h2 id="flow">What does an SFT run look like?</h2>
+<figure id="fig-sft-flow"><div class="frame"><svg role="img" style="width:min(100%, 1118px)" data-w="839" data-h="194"
+ viewBox="0.00 0.00 839.10 193.91" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(10.8 176.8)">
+<g id="node1" class="node">
+<title>csrc</title>
+<g id="a_node1"><a xlink:href="#step-csrc" xlink:title="Pinned chat datasets, one per source" target="_self">
+<path fill="#fdf4e3" stroke="#b7791f" stroke-width="1.3" d="M132,-166C132,-166 12,-166 12,-166 6,-166 0,-160 0,-154 0,-154 0,-127 0,-127 0,-121 6,-115 12,-115 12,-115 132,-115 132,-115 138,-115 144,-121 144,-127 144,-127 144,-154 144,-154 144,-160 138,-166 132,-166"/>
+<text text-anchor="start" x="36" y="-152.4" font-family="IBM Plex Sans Medium" font-size="12.00" fill="#1c2530">Chat sources</text>
+<text text-anchor="start" x="10" y="-142" font-family="IBM Plex Sans" font-size="10.00" fill="#5a6876">Nemotron SFT, SWE traces,</text>
+<text text-anchor="start" x="12" y="-132" font-family="IBM Plex Sans" font-size="10.00" fill="#5a6876">NuminaMath, agent traces</text>
+<text text-anchor="start" x="27" y="-122.8" font-family="JetBrains Mono" font-size="9.00" fill="#8a5a12">DatakitChatSource</text>
+</a>
+</g>
+</g>
+<g id="node2" class="node">
+<title>cnorm</title>
+<g id="a_node2"><a xlink:href="#step-cnorm" xlink:title="Validates messages and tools; drops repeated tool&#45;call loops" target="_self">
+<path fill="#fdf4e3" stroke="#b7791f" stroke-width="1.3" d="M345,-161C345,-161 249,-161 249,-161 243,-161 237,-155 237,-149 237,-149 237,-132 237,-132 237,-126 243,-120 249,-120 249,-120 345,-120 345,-120 351,-120 357,-126 357,-132 357,-132 357,-149 357,-149 357,-155 351,-161 345,-161"/>
+<text text-anchor="start" x="268.5" y="-147.4" font-family="IBM Plex Sans Medium" font-size="12.00" fill="#1c2530">Normalize</text>
+<text text-anchor="start" x="253.5" y="-137" font-family="IBM Plex Sans" font-size="10.00" fill="#5a6876">Harmony messages</text>
+<text text-anchor="start" x="247" y="-127.8" font-family="JetBrains Mono" font-size="9.00" fill="#8a5a12">normalize_chat_step</text>
+</a>
+</g>
+</g>
+<g id="edge1" class="edge">
+<title>csrc&#45;&gt;cnorm</title>
+<path fill="none" stroke="#7b8794" stroke-width="1.2" d="M144.12,-140.5C171.61,-140.5 202.81,-140.5 229.83,-140.5"/>
+<polygon fill="#7b8794" stroke="#7b8794" stroke-width="1.2" points="229.97,-142.95 236.97,-140.5 229.97,-138.05 229.97,-142.95"/>
+</g>
+<g id="node3" class="node">
+<title>rend</title>
+<g id="a_node3"><a xlink:href="#step-rend" xlink:title="Thinking spans as start_think and end_think markers" target="_self">
+<path fill="#fdf4e3" stroke="#b7791f" stroke-width="1.3" d="M562.5,-161C562.5,-161 481.5,-161 481.5,-161 475.5,-161 469.5,-155 469.5,-149 469.5,-149 469.5,-132 469.5,-132 469.5,-126 475.5,-120 481.5,-120 481.5,-120 562.5,-120 562.5,-120 568.5,-120 574.5,-126 574.5,-132 574.5,-132 574.5,-149 574.5,-149 574.5,-155 568.5,-161 562.5,-161"/>
+<text text-anchor="start" x="502" y="-147.4" font-family="IBM Plex Sans Medium" font-size="12.00" fill="#1c2530">Render</text>
+<text text-anchor="start" x="479.5" y="-137" font-family="IBM Plex Sans" font-size="10.00" fill="#5a6876">marin&#45;v3 template</text>
+<text text-anchor="start" x="479.5" y="-127.8" font-family="JetBrains Mono" font-size="9.00" fill="#8a5a12">render_chat_step</text>
+</a>
+</g>
+</g>
+<g id="edge2" class="edge">
+<title>cnorm&#45;&gt;rend</title>
+<path fill="none" stroke="#7b8794" stroke-width="1.2" d="M357,-140.5C389.56,-140.5 429.68,-140.5 462.2,-140.5"/>
+<polygon fill="#7b8794" stroke="#7b8794" stroke-width="1.2" points="462.44,-142.95 469.44,-140.5 462.44,-138.05 462.44,-142.95"/>
+</g>
+<g id="node4" class="node">
+<title>reg</title>
+<g id="a_node4"><a xlink:href="#step-reg" xlink:title="Key scan plus encoder scorer; exact token&#45;and&#45;mask dedup; writes a receipt" target="_self">
+<path fill="#fdf4e3" stroke="#b7791f" stroke-width="1.3" d="M787.5,-166C787.5,-166 706.5,-166 706.5,-166 700.5,-166 694.5,-160 694.5,-154 694.5,-154 694.5,-127 694.5,-127 694.5,-121 700.5,-115 706.5,-115 706.5,-115 787.5,-115 787.5,-115 793.5,-115 799.5,-121 799.5,-127 799.5,-127 799.5,-154 799.5,-154 799.5,-160 793.5,-166 787.5,-166"/>
+<text text-anchor="start" x="704.5" y="-152.4" font-family="IBM Plex Sans Medium" font-size="12.00" fill="#1c2530">Decontaminate</text>
+<text text-anchor="start" x="710.5" y="-142" font-family="IBM Plex Sans" font-size="10.00" fill="#5a6876">same item table</text>
+<text text-anchor="start" x="716" y="-132" font-family="IBM Plex Sans" font-size="10.00" fill="#5a6876">as pretraining</text>
+<text text-anchor="start" x="715" y="-122.8" font-family="JetBrains Mono" font-size="9.00" fill="#8a5a12">register_sft</text>
+</a>
+</g>
+</g>
+<g id="edge3" class="edge">
+<title>rend&#45;&gt;reg</title>
+<path fill="none" stroke="#7b8794" stroke-width="1.2" d="M574.75,-140.5C608.34,-140.5 651.94,-140.5 686.87,-140.5"/>
+<polygon fill="#7b8794" stroke="#7b8794" stroke-width="1.2" points="687.19,-142.95 694.19,-140.5 687.19,-138.05 687.19,-142.95"/>
+</g>
+<g id="node5" class="node">
+<title>mixs</title>
+<g id="a_node5"><a xlink:href="#step-mixs" xlink:title="Weights per source; pretraining replay from the hero&#39;s 262K mix" target="_self">
+<path fill="#f2edfb" stroke="#6b46c1" stroke-width="1.3" d="M805.5,-51C805.5,-51 688.5,-51 688.5,-51 682.5,-51 676.5,-45 676.5,-39 676.5,-39 676.5,-12 676.5,-12 676.5,-6 682.5,0 688.5,0 688.5,0 805.5,0 805.5,0 811.5,0 817.5,-6 817.5,-12 817.5,-12 817.5,-39 817.5,-39 817.5,-45 811.5,-51 805.5,-51"/>
+<text text-anchor="start" x="726" y="-37.4" font-family="IBM Plex Sans Medium" font-size="12.00" fill="#1c2530">Mixture</text>
+<text text-anchor="start" x="703" y="-27" font-family="IBM Plex Sans" font-size="10.00" fill="#5a6876">sealed V5 ... V10.1,</text>
+<text text-anchor="start" x="721" y="-17" font-family="IBM Plex Sans" font-size="10.00" fill="#5a6876">10% replay</text>
+<text text-anchor="start" x="686.5" y="-7.8" font-family="JetBrains Mono" font-size="9.00" fill="#553399">mixture(), PreparedData</text>
+</a>
+</g>
+</g>
+<g id="edge4" class="edge">
+<title>reg&#45;&gt;mixs</title>
+<path fill="none" stroke="#7b8794" stroke-width="1.2" d="M747,-114.98C747,-98.42 747,-76.67 747,-58.76"/>
+<polygon fill="#7b8794" stroke="#7b8794" stroke-width="1.2" points="749.45,-58.35 747,-51.35 744.55,-58.35 749.45,-58.35"/>
+</g>
+<g id="node6" class="node">
+<title>mtr</title>
+<g id="a_node6"><a xlink:href="#step-mtr" xlink:title="Production run to step 400,407; expert placement balances capacity" target="_self">
+<path fill="#f2edfb" stroke="#6b46c1" stroke-width="1.3" d="M562.5,-51C562.5,-51 481.5,-51 481.5,-51 475.5,-51 469.5,-45 469.5,-39 469.5,-39 469.5,-12 469.5,-12 469.5,-6 475.5,0 481.5,0 481.5,0 562.5,0 562.5,0 568.5,0 574.5,-6 574.5,-12 574.5,-12 574.5,-39 574.5,-39 574.5,-45 568.5,-51 562.5,-51"/>
+<text text-anchor="start" x="493.5" y="-37.4" font-family="IBM Plex Sans Medium" font-size="12.00" fill="#1c2530">Mochi SFT</text>
+<text text-anchor="start" x="494.5" y="-27" font-family="IBM Plex Sans" font-size="10.00" fill="#5a6876">704 GB200,</text>
+<text text-anchor="start" x="479.5" y="-17" font-family="IBM Plex Sans" font-size="10.00" fill="#5a6876">from step 393,491</text>
+<text text-anchor="start" x="482.5" y="-7.8" font-family="JetBrains Mono" font-size="9.00" fill="#553399">grug (MochiSFT)</text>
+</a>
+</g>
+</g>
+<g id="edge5" class="edge">
+<title>mixs&#45;&gt;mtr</title>
+<path fill="none" stroke="#7b8794" stroke-width="1.2" d="M676.43,-25.5C646.13,-25.5 611.1,-25.5 582.07,-25.5"/>
+<polygon fill="#7b8794" stroke="#7b8794" stroke-width="1.2" points="581.82,-23.05 574.82,-25.5 581.82,-27.95 581.82,-23.05"/>
+</g>
+<g id="node7" class="node">
+<title>str</title>
+<g id="a_node7"><a xlink:href="#step-str" xlink:title="The test bench: one change per experiment against a control" target="_self">
+<path fill="#f2edfb" stroke="#6b46c1" stroke-width="1.3" d="M340,-46C340,-46 254,-46 254,-46 248,-46 242,-40 242,-34 242,-34 242,-17 242,-17 242,-11 248,-5 254,-5 254,-5 340,-5 340,-5 346,-5 352,-11 352,-17 352,-17 352,-34 352,-34 352,-40 346,-46 340,-46"/>
+<text text-anchor="start" x="259" y="-32.4" font-family="IBM Plex Sans Medium" font-size="12.00" fill="#1c2530">Snowball SFT</text>
+<text text-anchor="start" x="261.5" y="-22" font-family="IBM Plex Sans" font-size="10.00" fill="#5a6876">32 or 256 H100</text>
+<text text-anchor="start" x="252" y="-12.8" font-family="JetBrains Mono" font-size="9.00" fill="#553399">Levanter train_lm</text>
+</a>
+</g>
+</g>
+<g id="edge6" class="edge">
+<title>mixs&#45;&gt;str</title>
+<path fill="none" stroke="#7b8794" stroke-width="1.2" d="M676.5,-10.83C646.23,-5.24 610.38,0.45 577.7,3.2 528.36,7.35 515.64,7.35 466.3,3.2 430.67,0.2 391.27,-6.29 359.45,-12.34"/>
+<polygon fill="#7b8794" stroke="#7b8794" stroke-width="1.2" points="358.78,-9.97 352.36,-13.7 359.7,-14.78 358.78,-9.97"/>
+</g>
+<g id="node8" class="node">
+<title>sev</title>
+<g id="a_node8"><a xlink:href="#step-sev" xlink:title="SFT candidates are compared on the mini suite and Micro210" target="_self">
+<path fill="#fcecf0" stroke="#b83258" stroke-width="1.3" d="M104.5,-46C104.5,-46 39.5,-46 39.5,-46 33.5,-46 27.5,-40 27.5,-34 27.5,-34 27.5,-17 27.5,-17 27.5,-11 33.5,-5 39.5,-5 39.5,-5 104.5,-5 104.5,-5 110.5,-5 116.5,-11 116.5,-17 116.5,-17 116.5,-34 116.5,-34 116.5,-40 110.5,-46 104.5,-46"/>
+<text text-anchor="start" x="49" y="-32.4" font-family="IBM Plex Sans Medium" font-size="12.00" fill="#1c2530">Readout</text>
+<text text-anchor="start" x="38" y="-22" font-family="IBM Plex Sans" font-size="10.00" fill="#5a6876">mini, Micro210</text>
+<text text-anchor="start" x="37.5" y="-12.8" font-family="JetBrains Mono" font-size="9.00" fill="#8f2443">eval launcher</text>
+</a>
+</g>
+</g>
+<g id="edge7" class="edge">
+<title>mtr&#45;&gt;sev</title>
+<path fill="none" stroke="#7b8794" stroke-width="1.2" stroke-dasharray="5,2" d="M469.24,-16.06C436.53,-10.69 393.57,-4.51 355.2,-1.8 303.6,1.85 290.4,1.85 238.8,-1.8 200.15,-4.53 156.83,-10.78 124.03,-16.18"/>
+<polygon fill="#7b8794" stroke="#7b8794" stroke-width="1.2" points="123.27,-13.82 116.77,-17.39 124.08,-18.66 123.27,-13.82"/>
+</g>
+<g id="edge8" class="edge">
+<title>str&#45;&gt;sev</title>
+<path fill="none" stroke="#7b8794" stroke-width="1.2" d="M241.96,-25.5C206.01,-25.5 159.35,-25.5 124.02,-25.5"/>
+<polygon fill="#7b8794" stroke="#7b8794" stroke-width="1.2" points="123.66,-23.05 116.66,-25.5 123.66,-27.95 123.66,-23.05"/>
+</g>
+</g>
+</svg>
+</div><figcaption><b>Figure 4.1.</b> The SFT path. Chat sources go through the same Datakit machinery as pretraining text, get rendered with Marin's chat template, decontaminated and tokenized, then mixed with 10% pretraining replay. Mochi trains on grug; Snowball trains on Levanter.</figcaption></figure>
+<div class="tablewrap"><table>
+<thead><tr>
+<th>Step</th>
+<th>What it does</th>
+<th>Code</th>
+</tr></thead><tbody>
+<tr id="step-csrc">
+<td>Chat sources</td>
+<td>One <code>DatakitChatSource</code> per dataset: Nemotron SFT v3, SWE traces, NuminaMath, agent traces and so on (<a href="https://github.com/marin-community/marin/blob/95314059c737532a2116c7c09509b5c4d12e2014/lib/marin/src/marin/datakit/sft_sources.py">sft_sources.py</a>)</td>
+<td><code>all_sft_sources()</code></td>
+</tr>
+<tr id="step-cnorm">
+<td>Normalize</td>
+<td>Validates Harmony messages and tools. A tool call repeated after two identical replies raises <code>RepeatedToolCallError</code>, and a source fails if more than 5% of its records are rejected (<a href="https://github.com/marin-community/marin/blob/95314059c737532a2116c7c09509b5c4d12e2014/lib/marin/src/marin/datakit/chat_normalize.py">chat_normalize.py</a>)</td>
+<td><code>normalize_chat_step</code> on Zephyr</td>
+</tr>
+<tr id="step-rend">
+<td>Render</td>
+<td>The <code>marin-v3</code> chat template, with thinking between `<\</td>
+<td>start_think\</td>
+</tr>
+<tr id="step-reg">
+<td>Decontaminate</td>
+<td>The same key scan and encoder scorer as pretraining, against the same item table, plus exact token-and-mask dedup; writes a receipt (<a href="https://github.com/marin-community/marin/blob/95314059c737532a2116c7c09509b5c4d12e2014/experiments/datakit/README.md">README</a>)</td>
+<td><code>experiments.datakit.register_sft</code></td>
+</tr>
+<tr id="step-mixs">
+<td>Mixture</td>
+<td>Per-source weights in a sealed release; the current one in code is V10.1 (<a href="https://github.com/marin-community/marin/blob/95314059c737532a2116c7c09509b5c4d12e2014/experiments/post_training/sft_mixes.py">sft_mixes.py</a>)</td>
+<td><code>mixture()</code>, <code>PreparedData</code></td>
+</tr>
+<tr id="step-mtr">
+<td>Mochi SFT</td>
+<td>From pretraining step 393,491, MuonH/AdamH at lr 3.29e-5, frozen router bias, capacity 1.625, on 704 GB200s (<a href="https://github.com/marin-community/marin/blob/95314059c737532a2116c7c09509b5c4d12e2014/experiments/post_training/mochi_sft.py">mochi_sft.py</a>)</td>
+<td><code>MochiSFT</code> → <code>run_grug</code></td>
+</tr>
+<tr id="step-str">
+<td>Snowball SFT</td>
+<td>Levanter's <code>train_lm</code> on 32 or 256 H100s, Adam at 5e-5 (<a href="https://github.com/marin-community/marin/blob/95314059c737532a2116c7c09509b5c4d12e2014/experiments/post_training/snowball_sft.py">snowball_sft.py</a>)</td>
+<td><code>SFTSpec</code> → <code>train_job</code></td>
+</tr>
+<tr id="step-sev">
+<td>Readout</td>
+<td>Candidates are compared on the mini eval suite and Micro210</td>
+<td>eval launcher</td>
+</tr>
+</tbody></table></div>
+<p>The production run is <code>hero-sft-fullab-step393k-v2</code>: step 393,491 to step 400,407 on 11 racks, on the "10.05" full-AB stores with a 20.35% replay share (<a href="https://github.com/marin-community/marin/blob/95314059c737532a2116c7c09509b5c4d12e2014/experiments/post_training/mochi_sft.py">mochi_sft.py</a>). Since 2026-12-10, 10% replay is the canonical recipe (<a href="https://github.com/marin-community/marin/issues/13055">#13055</a>). There's a small MoE problem in SFT too. With the router bias frozen, SFT data loads a few experts at 15 to 35 times the mean, and the first smoke run dropped 5.0% of routed assignments. Renumbering experts so the capacity blocks balance (greedy LPT) brought it to 0.71%, and six "shadow" experts take it to 0.053% for 4.3% more step time (<a href="https://github.com/marin-community/marin/blob/95314059c737532a2116c7c09509b5c4d12e2014/experiments/grug/moe_hero_ep/README.md#L715-L747">hero README</a>).</p>
+<figure id="fig-micro210"><div class="frame"><svg xmlns:xlink="http://www.w3.org/1999/xlink" role="img" style="width:min(100%, 668px)" viewBox="0 0 500.946591 261.856" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ 
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 261.856 
+L 500.946591 261.856 
+L 500.946591 0 
+L 0 0 
+L 0 261.856 
+z
+" style="fill: none"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 134.585625 220.536 
+L 491.705625 220.536 
+L 491.705625 4.32 
+L 134.585625 4.32 
+L 134.585625 220.536 
+z
+" style="fill: none"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 134.585625 220.536 
+L 134.585625 4.32 
+" clip-path="url(#pca70f3cbcd)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2">
+      <defs>
+       <path id="m0f353e0e61" d="M 0 0 
+L 0 3.5 
+" style="stroke: #5a6876; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m0f353e0e61" x="134.585625" y="220.536" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6876" x="134.585625" y="237.786" transform="rotate(-0 134.585625 237.786)">0.0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 185.254312 220.536 
+L 185.254312 4.32 
+" clip-path="url(#pca70f3cbcd)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m0f353e0e61" x="185.254312" y="220.536" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6876" x="185.254312" y="237.786" transform="rotate(-0 185.254312 237.786)">0.1</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 235.922999 220.536 
+L 235.922999 4.32 
+" clip-path="url(#pca70f3cbcd)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m0f353e0e61" x="235.922999" y="220.536" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6876" x="235.922999" y="237.786" transform="rotate(-0 235.922999 237.786)">0.2</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 286.591686 220.536 
+L 286.591686 4.32 
+" clip-path="url(#pca70f3cbcd)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#m0f353e0e61" x="286.591686" y="220.536" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6876" x="286.591686" y="237.786" transform="rotate(-0 286.591686 237.786)">0.3</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_9">
+      <path d="M 337.260373 220.536 
+L 337.260373 4.32 
+" clip-path="url(#pca70f3cbcd)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#m0f353e0e61" x="337.260373" y="220.536" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6876" x="337.260373" y="237.786" transform="rotate(-0 337.260373 237.786)">0.4</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_11">
+      <path d="M 387.92906 220.536 
+L 387.92906 4.32 
+" clip-path="url(#pca70f3cbcd)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#m0f353e0e61" x="387.92906" y="220.536" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6876" x="387.92906" y="237.786" transform="rotate(-0 387.92906 237.786)">0.5</text>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_13">
+      <path d="M 438.597747 220.536 
+L 438.597747 4.32 
+" clip-path="url(#pca70f3cbcd)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_14">
+      <g>
+       <use xlink:href="#m0f353e0e61" x="438.597747" y="220.536" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6876" x="438.597747" y="237.786" transform="rotate(-0 438.597747 237.786)">0.6</text>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_15">
+      <path d="M 489.266434 220.536 
+L 489.266434 4.32 
+" clip-path="url(#pca70f3cbcd)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_16">
+      <g>
+       <use xlink:href="#m0f353e0e61" x="489.266434" y="220.536" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6876" x="489.266434" y="237.786" transform="rotate(-0 489.266434 237.786)">0.7</text>
+     </g>
+    </g>
+    <g id="text_9">
+     <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6876" x="313.145625" y="254.786" transform="rotate(-0 313.145625 254.786)">Micro210 mean reward over scored attempts (0 to 1)</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_17"/>
+     <g id="text_10">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #1c2530" x="131.085625" y="209.498946" transform="rotate(-0 131.085625 209.498946)">Snowball 262K base</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_18"/>
+     <g id="text_11">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #1c2530" x="131.085625" y="189.066514" transform="rotate(-0 131.085625 189.066514)">Mochi base (step 393491)</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_19"/>
+     <g id="text_12">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #1c2530" x="131.085625" y="168.634081" transform="rotate(-0 131.085625 168.634081)">Exp4 (SFT + RL)</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_20"/>
+     <g id="text_13">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #1c2530" x="131.085625" y="148.201649" transform="rotate(-0 131.085625 148.201649)">round 1, SFT only</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_21"/>
+     <g id="text_14">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #1c2530" x="131.085625" y="127.769216" transform="rotate(-0 131.085625 127.769216)">long loop round 2</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_22"/>
+     <g id="text_15">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #1c2530" x="131.085625" y="107.336784" transform="rotate(-0 131.085625 107.336784)">10/05 Snowball SFT</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_23"/>
+     <g id="text_16">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #1c2530" x="131.085625" y="86.904351" transform="rotate(-0 131.085625 86.904351)">Exp5 (SFT + RL)</text>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_24"/>
+     <g id="text_17">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #1c2530" x="131.085625" y="66.471919" transform="rotate(-0 131.085625 66.471919)">long loop round 1 (SFT + RL)</text>
+     </g>
+    </g>
+    <g id="ytick_9">
+     <g id="line2d_25"/>
+     <g id="text_18">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #1c2530" x="131.085625" y="46.039486" transform="rotate(-0 131.085625 46.039486)">Snowball v0.1</text>
+     </g>
+    </g>
+    <g id="ytick_10">
+     <g id="line2d_26"/>
+     <g id="text_19">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #1c2530" x="131.085625" y="25.607054" transform="rotate(-0 131.085625 25.607054)">Mochi SFT (step 400407)</text>
+     </g>
+    </g>
+   </g>
+   <g id="m0" class="mark"><title>Mochi SFT (step 400407): 0.597</title>
+    <path d="M 134.585625 26.816108 
+L 437.229693 26.816108 
+L 437.229693 14.148 
+L 134.585625 14.148 
+z
+" clip-path="url(#pca70f3cbcd)" style="fill: #257de0"/>
+   </g>
+   <g id="m1" class="mark"><title>Snowball v0.1: 0.484</title>
+    <path d="M 134.585625 47.248541 
+L 380.024745 47.248541 
+L 380.024745 34.580432 
+L 134.585625 34.580432 
+z
+" clip-path="url(#pca70f3cbcd)" style="fill: #257de0"/>
+   </g>
+   <g id="m2" class="mark"><title>long loop round 1 (SFT + RL): 0.453</title>
+    <path d="M 134.585625 67.680973 
+L 363.912103 67.680973 
+L 363.912103 55.012865 
+L 134.585625 55.012865 
+z
+" clip-path="url(#pca70f3cbcd)" style="fill: #257de0"/>
+   </g>
+   <g id="m3" class="mark"><title>Exp5 (SFT + RL): 0.432</title>
+    <path d="M 134.585625 88.113405 
+L 353.474353 88.113405 
+L 353.474353 75.445297 
+L 134.585625 75.445297 
+z
+" clip-path="url(#pca70f3cbcd)" style="fill: #257de0"/>
+   </g>
+   <g id="m4" class="mark"><title>10/05 Snowball SFT: 0.414</title>
+    <path d="M 134.585625 108.545838 
+L 344.556664 108.545838 
+L 344.556664 95.87773 
+L 134.585625 95.87773 
+z
+" clip-path="url(#pca70f3cbcd)" style="fill: #257de0"/>
+   </g>
+   <g id="m5" class="mark"><title>long loop round 2: 0.405</title>
+    <path d="M 134.585625 128.97827 
+L 339.69247 128.97827 
+L 339.69247 116.310162 
+L 134.585625 116.310162 
+z
+" clip-path="url(#pca70f3cbcd)" style="fill: #257de0"/>
+   </g>
+   <g id="m6" class="mark"><title>round 1, SFT only: 0.402</title>
+    <path d="M 134.585625 149.410703 
+L 338.425753 149.410703 
+L 338.425753 136.742595 
+L 134.585625 136.742595 
+z
+" clip-path="url(#pca70f3cbcd)" style="fill: #257de0"/>
+   </g>
+   <g id="m7" class="mark"><title>Exp4 (SFT + RL): 0.397</title>
+    <path d="M 134.585625 169.843135 
+L 335.537638 169.843135 
+L 335.537638 157.175027 
+L 134.585625 157.175027 
+z
+" clip-path="url(#pca70f3cbcd)" style="fill: #257de0"/>
+   </g>
+   <g id="m8" class="mark"><title>Mochi base (step 393491): 0.248</title>
+    <path d="M 134.585625 190.275568 
+L 260.091963 190.275568 
+L 260.091963 177.607459 
+L 134.585625 177.607459 
+z
+" clip-path="url(#pca70f3cbcd)" style="fill: #257de0"/>
+   </g>
+   <g id="m9" class="mark"><title>Snowball 262K base: 0.133</title>
+    <path d="M 134.585625 210.708 
+L 202.126985 210.708 
+L 202.126985 198.039892 
+L 134.585625 198.039892 
+z
+" clip-path="url(#pca70f3cbcd)" style="fill: #257de0"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 134.585625 220.536 
+L 491.705625 220.536 
+" style="fill: none; stroke: #9aa5b1; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1c2530" x="442.229693" y="24.044554" transform="rotate(-0 442.229693 24.044554)">0.597</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1c2530" x="385.024745" y="44.476986" transform="rotate(-0 385.024745 44.476986)">0.484</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1c2530" x="368.912103" y="64.909419" transform="rotate(-0 368.912103 64.909419)">0.453</text>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1c2530" x="358.474353" y="85.341851" transform="rotate(-0 358.474353 85.341851)">0.432</text>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1c2530" x="349.556664" y="105.774284" transform="rotate(-0 349.556664 105.774284)">0.414</text>
+   </g>
+   <g id="text_25">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1c2530" x="344.69247" y="126.206716" transform="rotate(-0 344.69247 126.206716)">0.405</text>
+   </g>
+   <g id="text_26">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1c2530" x="343.425753" y="146.639149" transform="rotate(-0 343.425753 146.639149)">0.402</text>
+   </g>
+   <g id="text_27">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1c2530" x="340.537638" y="167.071581" transform="rotate(-0 340.537638 167.071581)">0.397</text>
+   </g>
+   <g id="text_28">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1c2530" x="265.091963" y="187.504014" transform="rotate(-0 265.091963 187.504014)">0.248</text>
+   </g>
+   <g id="text_29">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1c2530" x="207.126985" y="207.936446" transform="rotate(-0 207.126985 207.936446)">0.133</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pca70f3cbcd">
+   <rect x="134.585625" y="4.32" width="357.12" height="216.216"/>
+  </clipPath>
+ </defs>
+</svg>
+</div><figcaption><b>Figure 4.2.</b> What SFT buys, on Micro210 (200 tasks from 20 sources, 440 assignments). Mochi goes from 0.248 as a base model to 0.597 after SFT. Nice! Most of the other rows are Snowball recipes from the long loop. Exp5 was scored under a different judge policy, so take that row with a grain of salt. Source: <a href="https://github.com/marin-community/marin/issues/11337">#11337</a>.</figcaption></figure>
+<h2 id="bench">Snowball is the test bench</h2>
+<p>Snowball goes first, since it's a lot cheaper to train than Mochi. It "is a smaller Grug MoE with the same post-training stack as Mochi". Each experiment changes one SFT or RL setting against a matched control, and ideas that look good are then checked on Mochi (<a href="https://github.com/marin-community/marin/issues/11535">#11535</a>). The rounds of SFT-then-RL on Snowball are the "long loop", Exp1 to Exp7, scored on <a href="https://github.com/marin-community/marin/issues/11337">#11337</a>, with every mix indexed on <a href="https://github.com/marin-community/marin/issues/12199">#12199</a>. The latest, an Exp7 rerun on main's presets (V10.1, 1,680 SFT updates on 32 nodes, then 100 RL updates), moved EvalLite from 0.63 to 0.77 (<a href="https://github.com/marin-community/marin/issues/11337#issuecomment-7640660081">comment</a>).</p>
+<h2 id="mixes">How the mix changed</h2>
+<div class="tablewrap"><table>
+<thead><tr>
+<th>Mix</th>
+<th>Sealed</th>
+<th class="num">Sources</th>
+<th class="num">Rows</th>
+<th class="num">Store tokens</th>
+<th>Trained by</th>
+</tr></thead><tbody>
+<tr>
+<td>10.05 full-AB</td>
+<td>Sept/Oct</td>
+<td class="num">216</td>
+<td class="num">21.2M</td>
+<td class="num">234.4B</td>
+<td>Mochi production SFT, the 10/05 Snowball</td>
+</tr>
+<tr>
+<td>V5</td>
+<td>2026-11-16</td>
+<td class="num">434</td>
+<td class="num">45.0M</td>
+<td class="num">142.9B</td>
+<td>Exp3</td>
+</tr>
+<tr>
+<td>V6</td>
+<td>2026-11-17</td>
+<td class="num">434</td>
+<td class="num">45.0M</td>
+<td class="num">142.9B</td>
+<td>never</td>
+</tr>
+<tr>
+<td>V7</td>
+<td>2026-11-19</td>
+<td class="num">434</td>
+<td class="num">45.1M</td>
+<td class="num">145.5B</td>
+<td>Exp4, Exp5</td>
+</tr>
+<tr>
+<td>V8</td>
+<td>2026-11-21</td>
+<td class="num">434</td>
+<td class="num">45.1M</td>
+<td class="num">145.4B</td>
+<td>never</td>
+</tr>
+<tr>
+<td>V9</td>
+<td>2026-11-22</td>
+<td class="num">433</td>
+<td class="num">44.7M</td>
+<td class="num">134.1B</td>
+<td>Exp6</td>
+</tr>
+<tr>
+<td>V10</td>
+<td>2026-11-23</td>
+<td class="num">433</td>
+<td class="num">44.7M</td>
+<td class="num">133.9B</td>
+<td>Exp7</td>
+</tr>
+<tr>
+<td>V10.1</td>
+<td>2026-11-26</td>
+<td class="num"></td>
+<td class="num"></td>
+<td class="num"></td>
+<td>Snowball and Mochi presets on main</td>
+</tr>
+</tbody></table></div>
+<p>Source counts from V5 on include 384 pretraining replay sources (<a href="https://github.com/marin-community/marin/issues/12199">#12199</a>).</p>
+<figure id="fig-sft-shift"><div class="frame"><svg xmlns:xlink="http://www.w3.org/1999/xlink" role="img" style="width:min(100%, 649px)" viewBox="0 0 486.842644 335.152" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ 
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 335.152 
+L 486.842644 335.152 
+L 486.842644 0 
+L 0 0 
+L 0 335.152 
+z
+" style="fill: none"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 123.985625 293.832 
+L 481.105625 293.832 
+L 481.105625 27.72 
+L 123.985625 27.72 
+L 123.985625 293.832 
+z
+" style="fill: none"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 123.985625 293.832 
+L 123.985625 27.72 
+" clip-path="url(#p2017f74f27)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2">
+      <defs>
+       <path id="m09415fde92" d="M 0 0 
+L 0 3.5 
+" style="stroke: #5a6876; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m09415fde92" x="123.985625" y="293.832" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6876" x="123.985625" y="311.082" transform="rotate(-0 123.985625 311.082)">0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 182.741795 293.832 
+L 182.741795 27.72 
+" clip-path="url(#p2017f74f27)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m09415fde92" x="182.741795" y="293.832" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6876" x="182.741795" y="311.082" transform="rotate(-0 182.741795 311.082)">10</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 241.497965 293.832 
+L 241.497965 27.72 
+" clip-path="url(#p2017f74f27)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m09415fde92" x="241.497965" y="293.832" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6876" x="241.497965" y="311.082" transform="rotate(-0 241.497965 311.082)">20</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 300.254134 293.832 
+L 300.254134 27.72 
+" clip-path="url(#p2017f74f27)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#m09415fde92" x="300.254134" y="293.832" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6876" x="300.254134" y="311.082" transform="rotate(-0 300.254134 311.082)">30</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_9">
+      <path d="M 359.010304 293.832 
+L 359.010304 27.72 
+" clip-path="url(#p2017f74f27)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#m09415fde92" x="359.010304" y="293.832" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6876" x="359.010304" y="311.082" transform="rotate(-0 359.010304 311.082)">40</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_11">
+      <path d="M 417.766474 293.832 
+L 417.766474 27.72 
+" clip-path="url(#p2017f74f27)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#m09415fde92" x="417.766474" y="293.832" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6876" x="417.766474" y="311.082" transform="rotate(-0 417.766474 311.082)">50</text>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_13">
+      <path d="M 476.522644 293.832 
+L 476.522644 27.72 
+" clip-path="url(#p2017f74f27)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_14">
+      <g>
+       <use xlink:href="#m09415fde92" x="476.522644" y="293.832" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6876" x="476.522644" y="311.082" transform="rotate(-0 476.522644 311.082)">60</text>
+     </g>
+    </g>
+    <g id="text_8">
+     <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6876" x="302.545625" y="328.082" transform="rotate(-0 302.545625 328.082)">share of store tokens (%)</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_15"/>
+     <g id="text_9">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #1c2530" x="120.485625" y="267.491146" transform="rotate(-0 120.485625 267.491146)">instruction following, chat</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_16"/>
+     <g id="text_10">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #1c2530" x="120.485625" y="216.696073" transform="rotate(-0 120.485625 216.696073)">science</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_17"/>
+     <g id="text_11">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #1c2530" x="120.485625" y="165.901" transform="rotate(-0 120.485625 165.901)">competitive programming</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_18"/>
+     <g id="text_12">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #1c2530" x="120.485625" y="115.105927" transform="rotate(-0 120.485625 115.105927)">agentic SWE</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_19"/>
+     <g id="text_13">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #1c2530" x="120.485625" y="64.310854" transform="rotate(-0 120.485625 64.310854)">math</text>
+     </g>
+    </g>
+   </g>
+   <g id="m0_0" class="mark"><title>math, 10.05 (Mochi production): 46.27%</title>
+    <path d="M 123.985625 51.465003 
+L 395.850423 51.465003 
+L 395.850423 39.816 
+L 123.985625 39.816 
+z
+" clip-path="url(#p2017f74f27)" style="fill: #257de0"/>
+   </g>
+   <g id="m0_1" class="mark"><title>agentic SWE, 10.05 (Mochi production): 21.16%</title>
+    <path d="M 123.985625 102.260076 
+L 248.31368 102.260076 
+L 248.31368 90.611073 
+L 123.985625 90.611073 
+z
+" clip-path="url(#p2017f74f27)" style="fill: #257de0"/>
+   </g>
+   <g id="m0_2" class="mark"><title>competitive programming, 10.05 (Mochi production): 18.19%</title>
+    <path d="M 123.985625 153.055149 
+L 230.863098 153.055149 
+L 230.863098 141.406146 
+L 123.985625 141.406146 
+z
+" clip-path="url(#p2017f74f27)" style="fill: #257de0"/>
+   </g>
+   <g id="m0_3" class="mark"><title>science, 10.05 (Mochi production): 6.69%</title>
+    <path d="M 123.985625 203.850222 
+L 163.293503 203.850222 
+L 163.293503 192.201218 
+L 123.985625 192.201218 
+z
+" clip-path="url(#p2017f74f27)" style="fill: #257de0"/>
+   </g>
+   <g id="m0_4" class="mark"><title>instruction following, chat, 10.05 (Mochi production): 3.6%</title>
+    <path d="M 123.985625 254.645295 
+L 145.137846 254.645295 
+L 145.137846 242.996291 
+L 123.985625 242.996291 
+z
+" clip-path="url(#p2017f74f27)" style="fill: #257de0"/>
+   </g>
+   <g id="m1_0" class="mark"><title>math, V7: 46.65%</title>
+    <path d="M 123.985625 65.010356 
+L 398.083157 65.010356 
+L 398.083157 53.361353 
+L 123.985625 53.361353 
+z
+" clip-path="url(#p2017f74f27)" style="fill: #f47230"/>
+   </g>
+   <g id="m1_1" class="mark"><title>agentic SWE, V7: 7.56%</title>
+    <path d="M 123.985625 115.805429 
+L 168.405289 115.805429 
+L 168.405289 104.156426 
+L 123.985625 104.156426 
+z
+" clip-path="url(#p2017f74f27)" style="fill: #f47230"/>
+   </g>
+   <g id="m1_2" class="mark"><title>competitive programming, V7: 8.67%</title>
+    <path d="M 123.985625 166.600502 
+L 174.927224 166.600502 
+L 174.927224 154.951498 
+L 123.985625 154.951498 
+z
+" clip-path="url(#p2017f74f27)" style="fill: #f47230"/>
+   </g>
+   <g id="m1_3" class="mark"><title>science, V7: 1.37%</title>
+    <path d="M 123.985625 217.395574 
+L 132.03522 217.395574 
+L 132.03522 205.746571 
+L 123.985625 205.746571 
+z
+" clip-path="url(#p2017f74f27)" style="fill: #f47230"/>
+   </g>
+   <g id="m1_4" class="mark"><title>instruction following, chat, V7: 5.79%</title>
+    <path d="M 123.985625 268.190647 
+L 158.005447 268.190647 
+L 158.005447 256.541644 
+L 123.985625 256.541644 
+z
+" clip-path="url(#p2017f74f27)" style="fill: #f47230"/>
+   </g>
+   <g id="m2_0" class="mark"><title>math, V10: 50.65%</title>
+    <path d="M 123.985625 78.555709 
+L 421.585625 78.555709 
+L 421.585625 66.906705 
+L 123.985625 66.906705 
+z
+" clip-path="url(#p2017f74f27)" style="fill: #00b894"/>
+   </g>
+   <g id="m2_1" class="mark"><title>agentic SWE, V10: 8.07%</title>
+    <path d="M 123.985625 129.350782 
+L 171.401854 129.350782 
+L 171.401854 117.701778 
+L 123.985625 117.701778 
+z
+" clip-path="url(#p2017f74f27)" style="fill: #00b894"/>
+   </g>
+   <g id="m2_2" class="mark"><title>competitive programming, V10: 0.99%</title>
+    <path d="M 123.985625 180.145854 
+L 129.802486 180.145854 
+L 129.802486 168.496851 
+L 123.985625 168.496851 
+z
+" clip-path="url(#p2017f74f27)" style="fill: #00b894"/>
+   </g>
+   <g id="m2_3" class="mark"><title>science, V10: 1.49%</title>
+    <path d="M 123.985625 230.940927 
+L 132.740294 230.940927 
+L 132.740294 219.291924 
+L 123.985625 219.291924 
+z
+" clip-path="url(#p2017f74f27)" style="fill: #00b894"/>
+   </g>
+   <g id="m2_4" class="mark"><title>instruction following, chat, V10: 6.28%</title>
+    <path d="M 123.985625 281.736 
+L 160.8845 281.736 
+L 160.8845 270.086997 
+L 123.985625 270.086997 
+z
+" clip-path="url(#p2017f74f27)" style="fill: #00b894"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 123.985625 293.832 
+L 481.105625 293.832 
+" style="fill: none; stroke: #9aa5b1; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 8.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1c2530" x="395.850423" y="48.828002" transform="rotate(-0 395.850423 48.828002)"> 46.27%</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 8.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1c2530" x="248.31368" y="99.623074" transform="rotate(-0 248.31368 99.623074)"> 21.16%</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 8.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1c2530" x="230.863098" y="150.418147" transform="rotate(-0 230.863098 150.418147)"> 18.19%</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 8.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1c2530" x="163.293503" y="201.21322" transform="rotate(-0 163.293503 201.21322)"> 6.69%</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 8.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1c2530" x="145.137846" y="252.008293" transform="rotate(-0 145.137846 252.008293)"> 3.6%</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 8.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1c2530" x="398.083157" y="62.373354" transform="rotate(-0 398.083157 62.373354)"> 46.65%</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 8.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1c2530" x="168.405289" y="113.168427" transform="rotate(-0 168.405289 113.168427)"> 7.56%</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 8.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1c2530" x="174.927224" y="163.9635" transform="rotate(-0 174.927224 163.9635)"> 8.67%</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 8.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1c2530" x="132.03522" y="214.758573" transform="rotate(-0 132.03522 214.758573)"> 1.37%</text>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 8.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1c2530" x="158.005447" y="265.553646" transform="rotate(-0 158.005447 265.553646)"> 5.79%</text>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 8.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1c2530" x="421.585625" y="75.918707" transform="rotate(-0 421.585625 75.918707)"> 50.65%</text>
+   </g>
+   <g id="text_25">
+    <text style="font-size: 8.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1c2530" x="171.401854" y="126.71378" transform="rotate(-0 171.401854 126.71378)"> 8.07%</text>
+   </g>
+   <g id="text_26">
+    <text style="font-size: 8.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1c2530" x="129.802486" y="177.508853" transform="rotate(-0 129.802486 177.508853)"> 0.99%</text>
+   </g>
+   <g id="text_27">
+    <text style="font-size: 8.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1c2530" x="132.740294" y="228.303926" transform="rotate(-0 132.740294 228.303926)"> 1.49%</text>
+   </g>
+   <g id="text_28">
+    <text style="font-size: 8.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1c2530" x="160.8845" y="279.098998" transform="rotate(-0 160.8845 279.098998)"> 6.28%</text>
+   </g>
+   <g id="legend_1">
+    <g id="patch_4">
+     <path d="M 174.858687 17.145 
+L 185.658687 17.145 
+L 185.658687 10.845 
+L 174.858687 10.845 
+z
+" style="fill: #257de0"/>
+    </g>
+    <g id="text_29">
+     <text style="font-size: 9px; font-family: 'IBM Plex Sans'; text-anchor: start" x="192.858687" y="17.145" transform="rotate(-0 192.858687 17.145)">10.05 (Mochi production)</text>
+    </g>
+    <g id="patch_5">
+     <path d="M 313.357437 17.145 
+L 324.157437 17.145 
+L 324.157437 10.845 
+L 313.357437 10.845 
+z
+" style="fill: #f47230"/>
+    </g>
+    <g id="text_30">
+     <text style="font-size: 9px; font-family: 'IBM Plex Sans'; text-anchor: start" x="331.357437" y="17.145" transform="rotate(-0 331.357437 17.145)">V7</text>
+    </g>
+    <g id="patch_6">
+     <path d="M 360.239 17.145 
+L 371.039 17.145 
+L 371.039 10.845 
+L 360.239 10.845 
+z
+" style="fill: #00b894"/>
+    </g>
+    <g id="text_31">
+     <text style="font-size: 9px; font-family: 'IBM Plex Sans'; text-anchor: start" x="378.239" y="17.145" transform="rotate(-0 378.239 17.145)">V10</text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p2017f74f27">
+   <rect x="123.985625" y="27.72" width="357.12" height="266.112"/>
+  </clipPath>
+ </defs>
+</svg>
+</div><figcaption><b>Figure 4.3.</b> How the families moved from 10.05 to V10, as shares of store tokens. Competitive programming fell from 18.2% to 1.0%, agentic SWE from 21.2% to 8.1% and science from 6.7% to 1.5%, while math grew to half the mix. Replay (25% of V10) is left out of this chart. Source: <a href="https://github.com/marin-community/marin/issues/12199">#12199</a>.</figcaption></figure>
+<figure id="fig-sft-v10"><div class="frame"><svg xmlns:xlink="http://www.w3.org/1999/xlink" role="img" style="width:min(100%, 647px)" viewBox="0 0 485.425625 224.1568" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ 
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 224.1568 
+L 485.425625 224.1568 
+L 485.425625 0 
+L 0 0 
+L 0 224.1568 
+z
+" style="fill: none"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 123.985625 182.8368 
+L 481.105625 182.8368 
+L 481.105625 4.32 
+L 123.985625 4.32 
+L 123.985625 182.8368 
+z
+" style="fill: none"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 123.985625 182.8368 
+L 123.985625 4.32 
+" clip-path="url(#pf779938225)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2">
+      <defs>
+       <path id="m3beefa5712" d="M 0 0 
+L 0 3.5 
+" style="stroke: #5a6876; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m3beefa5712" x="123.985625" y="182.8368" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6876" x="123.985625" y="200.0868" transform="rotate(-0 123.985625 200.0868)">0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 183.737662 182.8368 
+L 183.737662 4.32 
+" clip-path="url(#pf779938225)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m3beefa5712" x="183.737662" y="182.8368" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6876" x="183.737662" y="200.0868" transform="rotate(-0 183.737662 200.0868)">10</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 243.489699 182.8368 
+L 243.489699 4.32 
+" clip-path="url(#pf779938225)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m3beefa5712" x="243.489699" y="182.8368" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6876" x="243.489699" y="200.0868" transform="rotate(-0 243.489699 200.0868)">20</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 303.241736 182.8368 
+L 303.241736 4.32 
+" clip-path="url(#pf779938225)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#m3beefa5712" x="303.241736" y="182.8368" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6876" x="303.241736" y="200.0868" transform="rotate(-0 303.241736 200.0868)">30</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_9">
+      <path d="M 362.993773 182.8368 
+L 362.993773 4.32 
+" clip-path="url(#pf779938225)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#m3beefa5712" x="362.993773" y="182.8368" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6876" x="362.993773" y="200.0868" transform="rotate(-0 362.993773 200.0868)">40</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_11">
+      <path d="M 422.74581 182.8368 
+L 422.74581 4.32 
+" clip-path="url(#pf779938225)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#m3beefa5712" x="422.74581" y="182.8368" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6876" x="422.74581" y="200.0868" transform="rotate(-0 422.74581 200.0868)">50</text>
+     </g>
+    </g>
+    <g id="text_7">
+     <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6876" x="302.545625" y="217.0868" transform="rotate(-0 302.545625 217.0868)">share of store tokens in V10 (%)</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_13"/>
+     <g id="text_8">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #1c2530" x="120.485625" y="173.245132" transform="rotate(-0 120.485625 173.245132)">safety</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_14"/>
+     <g id="text_9">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #1c2530" x="120.485625" y="151.947494" transform="rotate(-0 120.485625 151.947494)">competitive programming</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_15"/>
+     <g id="text_10">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #1c2530" x="120.485625" y="130.649857" transform="rotate(-0 120.485625 130.649857)">science</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_16"/>
+     <g id="text_11">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #1c2530" x="120.485625" y="109.352219" transform="rotate(-0 120.485625 109.352219)">instruction following, chat</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_17"/>
+     <g id="text_12">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #1c2530" x="120.485625" y="88.054581" transform="rotate(-0 120.485625 88.054581)">other</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_18"/>
+     <g id="text_13">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #1c2530" x="120.485625" y="66.756943" transform="rotate(-0 120.485625 66.756943)">agentic SWE</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_19"/>
+     <g id="text_14">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #1c2530" x="120.485625" y="45.459306" transform="rotate(-0 120.485625 45.459306)">pretraining replay</text>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_20"/>
+     <g id="text_15">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #1c2530" x="120.485625" y="24.161668" transform="rotate(-0 120.485625 24.161668)">math</text>
+     </g>
+    </g>
+   </g>
+   <g id="m0" class="mark"><title>math: 50.6%</title>
+    <path d="M 123.985625 25.638935 
+L 426.629693 25.638935 
+L 426.629693 12.4344 
+L 123.985625 12.4344 
+z
+" clip-path="url(#pf779938225)" style="fill: #257de0"/>
+   </g>
+   <g id="m1" class="mark"><title>pretraining replay: 25.4%</title>
+    <path d="M 123.985625 46.936573 
+L 275.755799 46.936573 
+L 275.755799 33.732038 
+L 123.985625 33.732038 
+z
+" clip-path="url(#pf779938225)" style="fill: #257de0"/>
+   </g>
+   <g id="m2" class="mark"><title>agentic SWE: 8.1%</title>
+    <path d="M 123.985625 68.234211 
+L 172.205519 68.234211 
+L 172.205519 55.029676 
+L 123.985625 55.029676 
+z
+" clip-path="url(#pf779938225)" style="fill: #257de0"/>
+   </g>
+   <g id="m3" class="mark"><title>other: 7.0%</title>
+    <path d="M 123.985625 89.531849 
+L 165.991307 89.531849 
+L 165.991307 76.327313 
+L 123.985625 76.327313 
+z
+" clip-path="url(#pf779938225)" style="fill: #257de0"/>
+   </g>
+   <g id="m4" class="mark"><title>instruction following, chat: 6.3%</title>
+    <path d="M 123.985625 110.829487 
+L 161.509904 110.829487 
+L 161.509904 97.624951 
+L 123.985625 97.624951 
+z
+" clip-path="url(#pf779938225)" style="fill: #257de0"/>
+   </g>
+   <g id="m5" class="mark"><title>science: 1.5%</title>
+    <path d="M 123.985625 132.127124 
+L 132.888679 132.127124 
+L 132.888679 118.922589 
+L 123.985625 118.922589 
+z
+" clip-path="url(#pf779938225)" style="fill: #257de0"/>
+   </g>
+   <g id="m6" class="mark"><title>competitive programming: 1.0%</title>
+    <path d="M 123.985625 153.424762 
+L 129.901077 153.424762 
+L 129.901077 140.220227 
+L 123.985625 140.220227 
+z
+" clip-path="url(#pf779938225)" style="fill: #257de0"/>
+   </g>
+   <g id="m7" class="mark"><title>safety: 0.1%</title>
+    <path d="M 123.985625 174.7224 
+L 124.583145 174.7224 
+L 124.583145 161.517865 
+L 123.985625 161.517865 
+z
+" clip-path="url(#pf779938225)" style="fill: #257de0"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 123.985625 182.8368 
+L 481.105625 182.8368 
+" style="fill: none; stroke: #9aa5b1; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1c2530" x="431.629693" y="22.599168" transform="rotate(-0 431.629693 22.599168)">50.6%</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1c2530" x="280.755799" y="43.896806" transform="rotate(-0 280.755799 43.896806)">25.4%</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1c2530" x="177.205519" y="65.194443" transform="rotate(-0 177.205519 65.194443)">8.1%</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1c2530" x="170.991307" y="86.492081" transform="rotate(-0 170.991307 86.492081)">7.0%</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1c2530" x="166.509904" y="107.789719" transform="rotate(-0 166.509904 107.789719)">6.3%</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1c2530" x="137.888679" y="129.087357" transform="rotate(-0 137.888679 129.087357)">1.5%</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1c2530" x="134.901077" y="150.384994" transform="rotate(-0 134.901077 150.384994)">1.0%</text>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1c2530" x="129.583145" y="171.682632" transform="rotate(-0 129.583145 171.682632)">0.1%</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pf779938225">
+   <rect x="123.985625" y="4.32" width="357.12" height="178.5168"/>
+  </clipPath>
+ </defs>
+</svg>
+</div><figcaption><b>Figure 4.4.</b> V10 in full, by family. Source: <a href="https://github.com/marin-community/marin/issues/12199">#12199</a>.</figcaption></figure>
+<h2 id="wrong">Why do the mixes keep changing?</h2>
+<p>Because each audit finds something. From the <a href="https://github.com/marin-community/marin/issues/12199">#12199</a> index and the code:</p>
+<div class="tablewrap"><table>
+<thead><tr>
+<th>Version</th>
+<th>What was wrong</th>
+<th>Cause</th>
+<th>What changed</th>
+</tr></thead><tbody>
+<tr>
+<td>V5</td>
+<td>Many sources shrank a lot (agenttrove 525,521 → 5,018 rows, <code>science_v2/vendor</code> 221,597 → 70,218)</td>
+<td>The quality gates of the rebuilt pipeline</td>
+<td>Quality-gated stores, per-source loss masks, 20% replay</td>
+</tr>
+<tr>
+<td>V6</td>
+<td>Turns could come out in the wrong order</td>
+<td>A role-queue bug in the turn-splicing serializer when an empty system turn was deleted</td>
+<td>24 stores re-serialized</td>
+</tr>
+<tr>
+<td>V7</td>
+<td>Competitive-programming rows with failing or give-up answers</td>
+<td>Rows that were never judged</td>
+<td>Keep rows that pass the official tests with no give-up phrase (+33,076 rows)</td>
+</tr>
+<tr>
+<td>V8</td>
+<td>Typography that the tokenizer never produces natively</td>
+<td>U+202F and U+2011 characters</td>
+<td>Normalized in every store (4.0M rows rewritten)</td>
+</tr>
+<tr>
+<td>V9</td>
+<td>"Overthinking"</td>
+<td>Very long traces, and prompts that overlap RL tasks</td>
+<td>Traces over 16,384 assistant tokens dropped (−354,383 rows), 6,012 competitive-programming rows that matched RL prompts removed</td>
+</tr>
+<tr>
+<td>V10</td>
+<td>Too much replay and too many Terminus-2 traces</td>
+<td>Decisions made on 2026-11-23</td>
+<td>Replay 20% → 10%, Terminus-2 traces cut to a seeded 20%</td>
+</tr>
+<tr>
+<td>any</td>
+<td>Some penfever opencode exports were unusable</td>
+<td>They leave out the original user request, prompts and tool definitions</td>
+<td>Excluded (<a href="https://github.com/marin-community/marin/blob/95314059c737532a2116c7c09509b5c4d12e2014/lib/marin/src/marin/datakit/sft_sources.py#L65-L72">sft_sources.py</a>)</td>
+</tr>
+</tbody></table></div>
+<p>And the result, so far: no new candidate has beaten step 400407. The 2026-12-08 bundles came in 4.4 and then about 7 points lower on the mini, and the ablation puts the drop on removing <code>science_v2/vendor</code> (GPQA Diamond −23.3 points). That's the same source the V5 gates had already cut by two thirds. The <a href="now.html#sft">Now</a> page has the chart.</p>
+<h2 id="lean">Lean in the SFT data</h2>
+<p>Lean is in the mix as <code>math_proofs_v1/lean</code>, from <a href="https://huggingface.co/datasets/nvidia/Nemotron-Math-Proofs-v1">nvidia/Nemotron-Math-Proofs-v1</a>, at 5.07% of V10.2's weight (<a href="https://github.com/marin-community/marin/issues/12847">#12847</a>). Failed proof attempts that survived as training answers are now dropped (<a href="https://github.com/marin-community/marin/issues/13018">#13018</a>). Our own Lean datasets aren't in any SFT mix yet.</p></div>
+</main>
+<footer>An unofficial guide to Marin by Robert Joseph George, built 2026-12-14 from Marin main 95314059c7 (2026-12-13) and the public GitHub threads. Not an official Marin page. Corrections welcome.</footer>
+</body></html>

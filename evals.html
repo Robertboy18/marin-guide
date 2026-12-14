@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evals · Marin, end to end</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="site"><div class="bar"><a class="brand" href="index.html">Marin <span>end to end</span></a>
+<nav class="tabs"><a href="index.html">Overview</a><a href="history.html">History</a><a href="pretraining.html">Pretraining</a><a href="sft.html">SFT</a><a href="rl.html">RL</a><a href="evals.html" class="on">Evals</a><a href="data.html">Data and tasks</a><a href="now.html">Now</a><a href="glossary.html">Glossary</a></nav></div></header>
+<main>
+<div class="prose-wide"><h1>Evals</h1>
+<p class="lede">How does Marin decide whether a checkpoint is better? A fair amount of machinery goes into that, and most of it was rebuilt this autumn. Every benchmark is now a fixed set of tasks with its own grader, the driver records raw attempts, and scores are computed afterwards from those records.</p>
+<h2 id="flow">From a benchmark to a score</h2>
+<figure id="fig-evals-flow"><div class="frame"><svg role="img" style="width:min(100%, 1104px)" data-w="828" data-h="192"
+ viewBox="0.00 0.00 828.10 192.10" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(10.8 181.3)">
+<g id="node1" class="node">
+<title>imp</title>
+<g id="a_node1"><a xlink:href="#step-imp" xlink:title="Benchmarks become immutable TaskSpec corpora; no harness runs at eval time" target="_self">
+<path fill="#fdf4e3" stroke="#b7791f" stroke-width="1.3" d="M135,-166C135,-166 12,-166 12,-166 6,-166 0,-160 0,-154 0,-154 0,-127 0,-127 0,-121 6,-115 12,-115 12,-115 135,-115 135,-115 141,-115 147,-121 147,-127 147,-127 147,-154 147,-154 147,-160 141,-166 135,-166"/>
+<text text-anchor="start" x="55" y="-152.4" font-family="IBM Plex Sans Medium" font-size="12.00" fill="#1c2530">Curate</text>
+<text text-anchor="start" x="19.5" y="-142" font-family="IBM Plex Sans" font-size="10.00" fill="#5a6876">Evalchemy, lm&#45;eval and</text>
+<text text-anchor="start" x="17.5" y="-132" font-family="IBM Plex Sans" font-size="10.00" fill="#5a6876">Harbor sources compiled</text>
+<text text-anchor="start" x="10" y="-122.8" font-family="JetBrains Mono" font-size="9.00" fill="#8a5a12">taskcompendium.importers</text>
+</a>
+</g>
+</g>
+<g id="node2" class="node">
+<title>lau</title>
+<g id="a_node2"><a xlink:href="#step-lau" xlink:title="Picks corpora and serving hardware, submits Iris jobs" target="_self">
+<path fill="#f2f4f6" stroke="#6b7785" stroke-width="1.3" d="M365,-166C365,-166 232,-166 232,-166 226,-166 220,-160 220,-154 220,-154 220,-127 220,-127 220,-121 226,-115 232,-115 232,-115 365,-115 365,-115 371,-115 377,-121 377,-127 377,-127 377,-154 377,-154 377,-160 371,-166 365,-166"/>
+<text text-anchor="start" x="278.5" y="-152.4" font-family="IBM Plex Sans Medium" font-size="12.00" fill="#1c2530">Launch</text>
+<text text-anchor="start" x="259" y="-142" font-family="IBM Plex Sans" font-size="10.00" fill="#5a6876">one model server,</text>
+<text text-anchor="start" x="273.5" y="-132" font-family="IBM Plex Sans" font-size="10.00" fill="#5a6876">many evals</text>
+<text text-anchor="start" x="230" y="-122.8" font-family="JetBrains Mono" font-size="9.00" fill="#46515d">experiments.evaluation.cli</text>
+</a>
+</g>
+</g>
+<g id="edge1" class="edge">
+<title>imp&#45;&gt;lau</title>
+<path fill="none" stroke="#7b8794" stroke-width="1.2" d="M147.17,-140.5C168.01,-140.5 190.88,-140.5 212.39,-140.5"/>
+<polygon fill="#7b8794" stroke="#7b8794" stroke-width="1.2" points="212.62,-142.95 219.62,-140.5 212.62,-138.05 212.62,-142.95"/>
+</g>
+<g id="node3" class="node">
+<title>srv</title>
+<g id="a_node3"><a xlink:href="#step-srv" xlink:title="Mochi SFT serves on 16 GB200s, TP1 DP16 EP16" target="_self">
+<path fill="#e5f4f2" stroke="#0f6e6a" stroke-width="1.3" d="M561,-161C561,-161 486,-161 486,-161 480,-161 474,-155 474,-149 474,-149 474,-132 474,-132 474,-126 480,-120 486,-120 486,-120 561,-120 561,-120 567,-120 573,-126 573,-132 573,-132 573,-149 573,-149 573,-155 567,-161 561,-161"/>
+<text text-anchor="start" x="507.5" y="-147.4" font-family="IBM Plex Sans Medium" font-size="12.00" fill="#1c2530">Serve</text>
+<text text-anchor="start" x="488.5" y="-137" font-family="IBM Plex Sans" font-size="10.00" fill="#5a6876">H100 or GB200</text>
+<text text-anchor="start" x="484" y="-127.8" font-family="JetBrains Mono" font-size="9.00" fill="#0b5753">Marin vLLM fork</text>
+</a>
+</g>
+</g>
+<g id="edge2" class="edge">
+<title>lau&#45;&gt;srv</title>
+<path fill="none" stroke="#7b8794" stroke-width="1.2" d="M377.19,-140.5C406.63,-140.5 439.46,-140.5 466.55,-140.5"/>
+<polygon fill="#7b8794" stroke="#7b8794" stroke-width="1.2" points="466.67,-142.95 473.67,-140.5 466.67,-138.05 466.67,-142.95"/>
+</g>
+<g id="node4" class="node">
+<title>drv</title>
+<g id="a_node4"><a xlink:href="#step-drv" xlink:title="Records raw attempts; computes no summaries" target="_self">
+<path fill="#f2f4f6" stroke="#6b7785" stroke-width="1.3" d="M794.5,-170.5C794.5,-170.5 702.5,-170.5 702.5,-170.5 696.5,-170.5 690.5,-164.5 690.5,-158.5 690.5,-158.5 690.5,-122.5 690.5,-122.5 690.5,-116.5 696.5,-110.5 702.5,-110.5 702.5,-110.5 794.5,-110.5 794.5,-110.5 800.5,-110.5 806.5,-116.5 806.5,-122.5 806.5,-122.5 806.5,-158.5 806.5,-158.5 806.5,-164.5 800.5,-170.5 794.5,-170.5"/>
+<text text-anchor="start" x="734" y="-156.9" font-family="IBM Plex Sans Medium" font-size="12.00" fill="#1c2530">Drive</text>
+<text text-anchor="start" x="700.5" y="-146.5" font-family="IBM Plex Sans" font-size="10.00" fill="#5a6876">one attempt per item</text>
+<text text-anchor="start" x="729.5" y="-136.5" font-family="IBM Plex Sans" font-size="10.00" fill="#5a6876">and trial</text>
+<text text-anchor="start" x="709" y="-127.3" font-family="JetBrains Mono" font-size="9.00" fill="#46515d">run_evaluation,</text>
+<text text-anchor="start" x="714" y="-118.3" font-family="JetBrains Mono" font-size="9.00" fill="#46515d">RolloutEngine</text>
+</a>
+</g>
+</g>
+<g id="edge3" class="edge">
+<title>srv&#45;&gt;drv</title>
+<path fill="none" stroke="#7b8794" stroke-width="1.2" d="M573.16,-140.5C605.41,-140.5 647.82,-140.5 682.85,-140.5"/>
+<polygon fill="#7b8794" stroke="#7b8794" stroke-width="1.2" points="683.21,-142.95 690.21,-140.5 683.21,-138.05 683.21,-142.95"/>
+<text text-anchor="start" x="603.43" y="-143.3" font-family="IBM Plex Sans" font-size="9.00" fill="#5a6876">replies</text>
+</g>
+<g id="node5" class="node">
+<title>grd</title>
+<g id="a_node5"><a xlink:href="#step-grd" xlink:title="Judges via OpenRouter pinned to Together or Fireworks" target="_self">
+<path fill="#fdf4e3" stroke="#b7791f" stroke-width="1.3" d="M794,-51C794,-51 703,-51 703,-51 697,-51 691,-45 691,-39 691,-39 691,-12 691,-12 691,-6 697,0 703,0 703,0 794,0 794,0 800,0 806,-6 806,-12 806,-12 806,-39 806,-39 806,-45 800,-51 794,-51"/>
+<text text-anchor="start" x="731.5" y="-37.4" font-family="IBM Plex Sans Medium" font-size="12.00" fill="#1c2530">Grade</text>
+<text text-anchor="start" x="701.5" y="-27" font-family="IBM Plex Sans" font-size="10.00" fill="#5a6876">bubblewrap graders,</text>
+<text text-anchor="start" x="717" y="-17" font-family="IBM Plex Sans" font-size="10.00" fill="#5a6876">hosted judges</text>
+<text text-anchor="start" x="701" y="-7.8" font-family="JetBrains Mono" font-size="9.00" fill="#8a5a12">verifyit, Shellbox</text>
+</a>
+</g>
+</g>
+<g id="edge4" class="edge">
+<title>drv&#45;&gt;grd</title>
+<path fill="none" stroke="#7b8794" stroke-width="1.2" d="M748.5,-110.29C748.5,-94.36 748.5,-74.79 748.5,-58.47"/>
+<polygon fill="#7b8794" stroke="#7b8794" stroke-width="1.2" points="750.95,-58.23 748.5,-51.23 746.05,-58.23 750.95,-58.23"/>
+</g>
+<g id="node6" class="node">
+<title>fs</title>
+<g id="a_node6"><a xlink:href="#step-fs" xlink:title="Durable record under s3://marin&#45;us&#45;east&#45;02a/marin/evals" target="_self">
+<path fill="#f2f4f6" stroke="#6b7785" stroke-width="1.3" d="M566.5,-46C566.5,-46 480.5,-46 480.5,-46 474.5,-46 468.5,-40 468.5,-34 468.5,-34 468.5,-17 468.5,-17 468.5,-11 474.5,-5 480.5,-5 480.5,-5 566.5,-5 566.5,-5 572.5,-5 578.5,-11 578.5,-17 578.5,-17 578.5,-34 578.5,-34 578.5,-40 572.5,-46 566.5,-46"/>
+<text text-anchor="start" x="491" y="-32.4" font-family="IBM Plex Sans Medium" font-size="12.00" fill="#1c2530">Raw results</text>
+<text text-anchor="start" x="481" y="-22" font-family="IBM Plex Sans" font-size="10.00" fill="#5a6876">samples, attempts</text>
+<text text-anchor="start" x="478.5" y="-12.8" font-family="JetBrains Mono" font-size="9.00" fill="#46515d">FineStore archive</text>
+</a>
+</g>
+</g>
+<g id="edge5" class="edge">
+<title>grd&#45;&gt;fs</title>
+<path fill="none" stroke="#7b8794" stroke-width="1.2" d="M690.85,-25.5C658.77,-25.5 618.82,-25.5 585.99,-25.5"/>
+<polygon fill="#7b8794" stroke="#7b8794" stroke-width="1.2" points="585.67,-23.05 578.67,-25.5 585.67,-27.95 585.67,-23.05"/>
+</g>
+<g id="node7" class="node">
+<title>sc</title>
+<g id="a_node7"><a xlink:href="#step-sc" xlink:title="score_curated_record, shared by the CLI and Evaldash" target="_self">
+<path fill="#fcecf0" stroke="#b83258" stroke-width="1.3" d="M339,-51C339,-51 258,-51 258,-51 252,-51 246,-45 246,-39 246,-39 246,-12 246,-12 246,-6 252,0 258,0 258,0 339,0 339,0 345,0 351,-6 351,-12 351,-12 351,-39 351,-39 351,-45 345,-51 339,-51"/>
+<text text-anchor="start" x="282.5" y="-37.4" font-family="IBM Plex Sans Medium" font-size="12.00" fill="#1c2530">Score</text>
+<text text-anchor="start" x="256" y="-27" font-family="IBM Plex Sans" font-size="10.00" fill="#5a6876">infra failures count</text>
+<text text-anchor="start" x="275.5" y="-17" font-family="IBM Plex Sans" font-size="10.00" fill="#5a6876">as missing</text>
+<text text-anchor="start" x="269.5" y="-7.8" font-family="JetBrains Mono" font-size="9.00" fill="#8f2443">evalrecords</text>
+</a>
+</g>
+</g>
+<g id="edge6" class="edge">
+<title>fs&#45;&gt;sc</title>
+<path fill="none" stroke="#7b8794" stroke-width="1.2" d="M468.46,-25.5C435.06,-25.5 392.42,-25.5 358.2,-25.5"/>
+<polygon fill="#7b8794" stroke="#7b8794" stroke-width="1.2" points="358.04,-23.05 351.04,-25.5 358.04,-27.95 358.04,-23.05"/>
+</g>
+<g id="node8" class="node">
+<title>dash</title>
+<g id="a_node8"><a xlink:href="#step-dash" xlink:title="Policy releases are manifests plus a git tag" target="_self">
+<path fill="#fcecf0" stroke="#b83258" stroke-width="1.3" d="M118,-46C118,-46 29,-46 29,-46 23,-46 17,-40 17,-34 17,-34 17,-17 17,-17 17,-11 23,-5 29,-5 29,-5 118,-5 118,-5 124,-5 130,-11 130,-17 130,-17 130,-34 130,-34 130,-40 124,-46 118,-46"/>
+<text text-anchor="start" x="48.5" y="-32.4" font-family="IBM Plex Sans Medium" font-size="12.00" fill="#1c2530">Evaldash</text>
+<text text-anchor="start" x="27" y="-22" font-family="IBM Plex Sans" font-size="10.00" fill="#5a6876">cohorts and releases</text>
+<text text-anchor="start" x="47" y="-12.8" font-family="JetBrains Mono" font-size="9.00" fill="#8f2443">Marina app</text>
+</a>
+</g>
+</g>
+<g id="edge7" class="edge">
+<title>sc&#45;&gt;dash</title>
+<path fill="none" stroke="#7b8794" stroke-width="1.2" d="M245.75,-25.5C213.37,-25.5 171.69,-25.5 137.44,-25.5"/>
+<polygon fill="#7b8794" stroke="#7b8794" stroke-width="1.2" points="137.25,-23.05 130.25,-25.5 137.25,-27.95 137.25,-23.05"/>
+</g>
+</g>
+</svg>
+</div><figcaption><b>Figure 6.1.</b> The eval path. Benchmarks from Evalchemy, lm-eval-harness and Harbor are compiled once into TaskSpec corpora, so none of those harnesses runs at eval time. One launch shares one model server across many evals, and scoring happens after the fact from FineStore records.</figcaption></figure>
+<div class="tablewrap"><table>
+<thead><tr>
+<th>Step</th>
+<th>What it does</th>
+<th>Code</th>
+</tr></thead><tbody>
+<tr id="step-imp">
+<td>Curate</td>
+<td>Pinned sources become immutable corpora with a protocol: lm-eval v0.4.12 templates "with no task object or harness dependency", Evalchemy's prompts and scorers, Harbor task packages lowered to TaskSpecs (<a href="https://github.com/marin-community/marin/blob/95314059c737532a2116c7c09509b5c4d12e2014/docs/references/evaluation-tasks.md">evaluation-tasks.md</a>)</td>
+<td><code>taskcompendium.importers</code></td>
+</tr>
+<tr id="step-lau">
+<td>Launch</td>
+<td>Picks corpora and serving hardware and submits Iris jobs; evals in one launch share a model server and a hosted judge (<a href="https://github.com/marin-community/marin/blob/95314059c737532a2116c7c09509b5c4d12e2014/experiments/evaluation/README.md">README</a>)</td>
+<td><code>experiments.evaluation.cli launch</code></td>
+</tr>
+<tr id="step-srv">
+<td>Serve</td>
+<td>Marin's vLLM fork by default; H100s (up to 8 per task) or GB200s (up to 4 per task). Mochi SFT serves on 16 GB200s as TP1 DP16 EP16 (<a href="https://github.com/marin-community/marin/blob/95314059c737532a2116c7c09509b5c4d12e2014/experiments/evaluation/serve/models/open-athena/Mochi-SFT-step400407.yaml">Mochi YAML</a>)</td>
+<td><code>marin.inference</code></td>
+</tr>
+<tr id="step-drv">
+<td>Drive</td>
+<td>One attempt per item and trial, written to FineStore and resumable; "the driver computes no benchmark summaries"</td>
+<td><code>run_evaluation</code>, <code>RolloutEngine.run_task</code></td>
+</tr>
+<tr id="step-grd">
+<td>Grade</td>
+<td>Executable graders in a non-privileged bubblewrap sandbox; judges through OpenRouter, pinned to Together or Fireworks</td>
+<td>verifyit, Shellbox</td>
+</tr>
+<tr id="step-fs">
+<td>Raw results</td>
+<td>Samples, attempts, selection and rollouts under <code>s3://marin-us-east-02a/marin/evals</code></td>
+<td>FineStore</td>
+</tr>
+<tr id="step-sc">
+<td>Score</td>
+<td>The latest finished attempt per row and trial; infrastructure failures count as missing coverage, not as zeros (<a href="https://github.com/marin-community/marin/blob/95314059c737532a2116c7c09509b5c4d12e2014/docs/explanations/evaluation.md">evaluation.md</a>)</td>
+<td><code>evalrecords.score_curated_record</code></td>
+</tr>
+<tr id="step-dash">
+<td>Evaldash</td>
+<td>Cohorts and policy releases; a release is a manifest plus a git tag <code>eval-policy-&lt;version&gt;</code> (<a href="https://github.com/marin-community/marin/blob/95314059c737532a2116c7c09509b5c4d12e2014/docs/explanations/eval-policy.md">eval-policy.md</a>)</td>
+<td>Marina app</td>
+</tr>
+</tbody></table></div>
+<p>Did moving from Harbor to Marin's own runner change the numbers? Mostly not, which is what you'd hope for:</p>
+<figure id="fig-eval-parity"><div class="frame"><svg xmlns:xlink="http://www.w3.org/1999/xlink" role="img" style="width:min(100%, 707px)" viewBox="0 0 530.245994 218.6128" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ 
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 218.6128 
+L 530.245994 218.6128 
+L 530.245994 0 
+L 0 0 
+L 0 218.6128 
+z
+" style="fill: none"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 117.812187 177.2928 
+L 474.932187 177.2928 
+L 474.932187 4.32 
+L 117.812187 4.32 
+L 117.812187 177.2928 
+z
+" style="fill: none"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 151.292187 177.2928 
+L 151.292187 4.32 
+" clip-path="url(#pfda6020215)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2">
+      <defs>
+       <path id="mf95a14574c" d="M 0 0 
+L 0 3.5 
+" style="stroke: #5a6876; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#mf95a14574c" x="151.292187" y="177.2928" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6876" x="151.292187" y="194.5428" transform="rotate(-0 151.292187 194.5428)">−10.0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 191.14933 177.2928 
+L 191.14933 4.32 
+" clip-path="url(#pfda6020215)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#mf95a14574c" x="191.14933" y="177.2928" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6876" x="191.14933" y="194.5428" transform="rotate(-0 191.14933 194.5428)">−7.5</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 231.006473 177.2928 
+L 231.006473 4.32 
+" clip-path="url(#pfda6020215)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#mf95a14574c" x="231.006473" y="177.2928" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6876" x="231.006473" y="194.5428" transform="rotate(-0 231.006473 194.5428)">−5.0</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 270.863616 177.2928 
+L 270.863616 4.32 
+" clip-path="url(#pfda6020215)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#mf95a14574c" x="270.863616" y="177.2928" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6876" x="270.863616" y="194.5428" transform="rotate(-0 270.863616 194.5428)">−2.5</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_9">
+      <path d="M 310.720759 177.2928 
+L 310.720759 4.32 
+" clip-path="url(#pfda6020215)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#mf95a14574c" x="310.720759" y="177.2928" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6876" x="310.720759" y="194.5428" transform="rotate(-0 310.720759 194.5428)">0.0</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_11">
+      <path d="M 350.577902 177.2928 
+L 350.577902 4.32 
+" clip-path="url(#pfda6020215)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#mf95a14574c" x="350.577902" y="177.2928" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6876" x="350.577902" y="194.5428" transform="rotate(-0 350.577902 194.5428)">2.5</text>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_13">
+      <path d="M 390.435045 177.2928 
+L 390.435045 4.32 
+" clip-path="url(#pfda6020215)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_14">
+      <g>
+       <use xlink:href="#mf95a14574c" x="390.435045" y="177.2928" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6876" x="390.435045" y="194.5428" transform="rotate(-0 390.435045 194.5428)">5.0</text>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_15">
+      <path d="M 430.292187 177.2928 
+L 430.292187 4.32 
+" clip-path="url(#pfda6020215)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_16">
+      <g>
+       <use xlink:href="#mf95a14574c" x="430.292187" y="177.2928" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6876" x="430.292187" y="194.5428" transform="rotate(-0 430.292187 194.5428)">7.5</text>
+     </g>
+    </g>
+    <g id="xtick_9">
+     <g id="line2d_17">
+      <path d="M 470.14933 177.2928 
+L 470.14933 4.32 
+" clip-path="url(#pfda6020215)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_18">
+      <g>
+       <use xlink:href="#mf95a14574c" x="470.14933" y="177.2928" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6876" x="470.14933" y="194.5428" transform="rotate(-0 470.14933 194.5428)">10.0</text>
+     </g>
+    </g>
+    <g id="text_10">
+     <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: middle; fill: #5a6876" x="296.372187" y="211.5428" transform="rotate(-0 296.372187 211.5428)">curated minus Harbor, points of mean reward (filled when at least 2 SE from zero)</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_19"/>
+     <g id="text_11">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #1c2530" x="114.312187" y="174.5554" transform="rotate(-0 114.312187 174.5554)">bixbench-pi (100)</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_20"/>
+     <g id="text_12">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #1c2530" x="114.312187" y="143.1058" transform="rotate(-0 114.312187 143.1058)">bfclparity-pi (100)</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_21"/>
+     <g id="text_13">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #1c2530" x="114.312187" y="111.6562" transform="rotate(-0 114.312187 111.6562)">ds-1000-local (100)</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_22"/>
+     <g id="text_14">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #1c2530" x="114.312187" y="80.2066" transform="rotate(-0 114.312187 80.2066)">swebench-verified (100)</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_23"/>
+     <g id="text_15">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #1c2530" x="114.312187" y="48.757" transform="rotate(-0 114.312187 48.757)">ot-tblite-recovery (99)</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_24"/>
+     <g id="text_16">
+      <text style="font-size: 10px; font-family: 'IBM Plex Sans'; text-anchor: end; fill: #1c2530" x="114.312187" y="17.3074" transform="rotate(-0 114.312187 17.3074)">tb2-recovery (87 tasks)</text>
+     </g>
+    </g>
+   </g>
+   <g id="line2d_25">
+    <path d="M 310.720759 177.2928 
+L 310.720759 4.32 
+" clip-path="url(#pfda6020215)" style="fill: none; stroke: #9aa5b1; stroke-linecap: square"/>
+   </g>
+   <g id="w0">
+    <path d="M 262.892187 12.1824 
+L 384.057902 12.1824 
+" clip-path="url(#pfda6020215)" style="fill: none; stroke: #b6d5f8; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_26">
+    <path d="M 293.183616 12.1824 
+L 353.766473 12.1824 
+" clip-path="url(#pfda6020215)" style="fill: none; stroke: #257de0; stroke-width: 2.4; stroke-linecap: round"/>
+   </g>
+   <g id="m0" class="mark"><title>tb2-recovery (87 tasks): +0.8 ± 1.9</title>
+    <defs>
+     <path id="m23436ae9e4" d="M 0 4 
+C 1.060812 4 2.078319 3.578535 2.828427 2.828427 
+C 3.578535 2.078319 4 1.060812 4 0 
+C 4 -1.060812 3.578535 -2.078319 2.828427 -2.828427 
+C 2.078319 -3.578535 1.060812 -4 0 -4 
+C -1.060812 -4 -2.078319 -3.578535 -2.828427 -2.828427 
+C -3.578535 -2.078319 -4 -1.060812 -4 0 
+C -4 1.060812 -3.578535 2.078319 -2.828427 2.828427 
+C -2.078319 3.578535 -1.060812 4 0 4 
+z
+" style="stroke: #257de0; stroke-width: 2"/>
+    </defs>
+    <g clip-path="url(#pfda6020215)">
+     <use xlink:href="#m23436ae9e4" x="323.475045" y="12.1824" style="fill: #ffffff; stroke: #257de0; stroke-width: 2"/>
+    </g>
+   </g>
+   <g id="w1">
+    <path d="M 194.337902 43.632 
+L 360.143616 43.632 
+" clip-path="url(#pfda6020215)" style="fill: none; stroke: #b6d5f8; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_27">
+    <path d="M 235.78933 43.632 
+L 318.692187 43.632 
+" clip-path="url(#pfda6020215)" style="fill: none; stroke: #257de0; stroke-width: 2.4; stroke-linecap: round"/>
+   </g>
+   <g id="m1" class="mark"><title>ot-tblite-recovery (99): −2.1 ± 2.6</title>
+    <g clip-path="url(#pfda6020215)">
+     <use xlink:href="#m23436ae9e4" x="277.240759" y="43.632" style="fill: #ffffff; stroke: #257de0; stroke-width: 2"/>
+    </g>
+   </g>
+   <g id="w2">
+    <path d="M 189.555045 75.0816 
+L 400.000759 75.0816 
+" clip-path="url(#pfda6020215)" style="fill: none; stroke: #b6d5f8; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_28">
+    <path d="M 242.166473 75.0816 
+L 347.38933 75.0816 
+" clip-path="url(#pfda6020215)" style="fill: none; stroke: #257de0; stroke-width: 2.4; stroke-linecap: round"/>
+   </g>
+   <g id="m2" class="mark"><title>swebench-verified (100): −1.0 ± 3.3</title>
+    <g clip-path="url(#pfda6020215)">
+     <use xlink:href="#m23436ae9e4" x="294.777902" y="75.0816" style="fill: #ffffff; stroke: #257de0; stroke-width: 2"/>
+    </g>
+   </g>
+   <g id="w3">
+    <path d="M 297.966473 106.5312 
+L 451.017902 106.5312 
+" clip-path="url(#pfda6020215)" style="fill: none; stroke: #b6d5f8; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_29">
+    <path d="M 336.22933 106.5312 
+L 412.755045 106.5312 
+" clip-path="url(#pfda6020215)" style="fill: none; stroke: #257de0; stroke-width: 2.4; stroke-linecap: round"/>
+   </g>
+   <g id="m3" class="mark"><title>ds-1000-local (100): +4.0 ± 2.4</title>
+    <g clip-path="url(#pfda6020215)">
+     <use xlink:href="#m23436ae9e4" x="374.492187" y="106.5312" style="fill: #ffffff; stroke: #257de0; stroke-width: 2"/>
+    </g>
+   </g>
+   <g id="w4">
+    <path d="M 141.726473 137.9808 
+L 447.82933 137.9808 
+" clip-path="url(#pfda6020215)" style="fill: none; stroke: #b6d5f8; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_30">
+    <path d="M 218.252187 137.9808 
+L 371.303616 137.9808 
+" clip-path="url(#pfda6020215)" style="fill: none; stroke: #257de0; stroke-width: 2.4; stroke-linecap: round"/>
+   </g>
+   <g id="m4" class="mark"><title>bfclparity-pi (100): −1.0 ± 4.8</title>
+    <g clip-path="url(#pfda6020215)">
+     <use xlink:href="#m23436ae9e4" x="294.777902" y="137.9808" style="fill: #ffffff; stroke: #257de0; stroke-width: 2"/>
+    </g>
+   </g>
+   <g id="w5">
+    <path d="M 297.966473 169.4304 
+L 451.017902 169.4304 
+" clip-path="url(#pfda6020215)" style="fill: none; stroke: #b6d5f8; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_31">
+    <path d="M 336.22933 169.4304 
+L 412.755045 169.4304 
+" clip-path="url(#pfda6020215)" style="fill: none; stroke: #257de0; stroke-width: 2.4; stroke-linecap: round"/>
+   </g>
+   <g id="m5" class="mark"><title>bixbench-pi (100): +4.0 ± 2.4</title>
+    <g clip-path="url(#pfda6020215)">
+     <use xlink:href="#m23436ae9e4" x="374.492187" y="169.4304" style="fill: #ffffff; stroke: #257de0; stroke-width: 2"/>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 117.812187 177.2928 
+L 474.932187 177.2928 
+" style="fill: none; stroke: #9aa5b1; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1c2530" x="482.074587" y="15.7449" transform="rotate(-0 482.074587 15.7449)">+0.8 ± 1.9</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1c2530" x="482.074587" y="47.1945" transform="rotate(-0 482.074587 47.1945)">−2.1 ± 2.6</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1c2530" x="482.074587" y="78.6441" transform="rotate(-0 482.074587 78.6441)">−1.0 ± 3.3</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1c2530" x="482.074587" y="110.0937" transform="rotate(-0 482.074587 110.0937)">+4.0 ± 2.4</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1c2530" x="482.074587" y="141.5433" transform="rotate(-0 482.074587 141.5433)">−1.0 ± 4.8</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 9.5px; font-family: 'IBM Plex Sans'; text-anchor: start; fill: #1c2530" x="482.074587" y="172.9929" transform="rotate(-0 482.074587 172.9929)">+4.0 ± 2.4</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pfda6020215">
+   <rect x="117.812187" y="4.32" width="357.12" height="172.9728"/>
+  </clipPath>
+ </defs>
+</svg>
+</div><figcaption><b>Figure 6.2.</b> Marin's curated runner against Harbor on the same agentic tasks, with Qwen3-Coder-30B-A3B and up to 100 tasks each. Every difference is within 2 standard errors except the two +4.0s, which sit right at the edge. Source: <a href="https://github.com/marin-community/marin/issues/11664">#11664</a>.</figcaption></figure>
+<h2 id="policy">Which evals, and when?</h2>
+<ul><li><strong>The eval policy</strong> (<a href="https://github.com/marin-community/marin/issues/10197">#10197</a>) is the canonical public set: in-distribution benchmarks the team may look at during development, plus held-back out-of-distribution ones (AAII 4.3, Terminal-Bench Science, DeepSWE 1.1) whose questions and scores nobody looks at until the model is frozen. The November 30 update (<a href="https://github.com/marin-community/marin/issues/12156">#12156</a>) drops saturated benchmarks (MATH-500, GSM8K, MBPP+, PIQA, BoolQ, AIME24) and contaminated ones (FinanceBench, SWE-bench Verified). The full in-distribution set has to run in at most 24 hours on Mochi.</li><li><strong>The mini</strong> (<code>marin-2026-11-30</code>) is 23 evals, 17 chat and 6 agent, on 784 fixed items, about 2 hours 10 minutes on Mochi SFT (<a href="https://github.com/marin-community/marin/blob/95314059c737532a2116c7c09509b5c4d12e2014/experiments/evaluation/configs/mini_2026_11_30/README.md">README</a>). Items were picked from the full policy's results to drop ones that every model scored alike, so mini scores aren't on the full scale. Compare a checkpoint only with a mini run of its base.</li><li><strong>Micro210</strong> is a frozen suite of 200 tasks from 20 sources (440 assignments) for SFT ablations, judged by GLM-5.3-Flash on Together. Its scores aren't comparable with the older MiniMax judge policy (<a href="https://github.com/marin-community/marin/blob/95314059c737532a2116c7c09509b5c4d12e2014/experiments/evaluation/README.md#micro210-judge-policy">README</a>).</li><li><strong>EvalLite</strong> runs inside RL on the training job's own machines, with no container image or judge. It has 1,500 tasks with a 100-task active subset, and it's for comparing checkpoints of one model, not a headline number (<a href="https://github.com/marin-community/marin/blob/95314059c737532a2116c7c09509b5c4d12e2014/docs/references/task-curation.md#evallite">task-curation.md</a>).</li></ul>
+<p>Of these, only <code>marin-2026-11-20-trial</code> is registered in code as a policy version, and it says itself that it's a trial (<a href="https://github.com/marin-community/marin/blob/95314059c737532a2116c7c09509b5c4d12e2014/experiments/evaluation/policy/versions/__init__.py">versions</a>). The <code>marin-2026-12-10</code> policy is still "upcoming".</p>
+<h2 id="wrong">What went wrong in evals, and why</h2>
+<p>Graders are code, so they have bugs. A few that were found and fixed:</p>
+<div class="tablewrap"><table>
+<thead><tr>
+<th>Problem</th>
+<th>Cause</th>
+<th>Fix</th>
+</tr></thead><tbody>
+<tr>
+<td>A CRUXEval output task passed with <code>assert f(&#x27;a&#x27;, &#x27;b&#x27;) == f(&#x27;a&#x27;, &#x27;b&#x27;)</code></td>
+<td>The test recomputes <code>f</code></td>
+<td>Fixed in a 71-corpus regrade (<a href="https://github.com/marin-community/marin/issues/10927">#10927</a>)</td>
+</tr>
+<tr>
+<td>OlympiadBench item 1122's reference scored 0 against itself, and <code>x = x</code> matched it</td>
+<td>Grader defects</td>
+<td>Same regrade</td>
+</tr>
+<tr>
+<td>HumanEval+ and MBPP+ failed valid reference solutions</td>
+<td>A 3-second limit</td>
+<td>60 seconds: 163 of 164 and 378 of 378 references now pass</td>
+</tr>
+<tr>
+<td>Models that return reasoning separately failed MRCR and could fail IFBench</td>
+<td>The default graded reasoning plus content</td>
+<td>Chat tasks grade the final answer only (<a href="https://github.com/marin-community/marin/issues/12221">#12221</a>)</td>
+</tr>
+<tr>
+<td>Three IFBench checkers failed correct replies</td>
+<td>Checker bugs, found by the mini trace audit</td>
+<td>Fixed (<a href="https://github.com/marin-community/marin/issues/13188">#13188</a>)</td>
+</tr>
+<tr>
+<td>FACTS Grounding grades were cut off</td>
+<td>The verifier deadline was one judge call plus 30 s; it declares 3,660 s for three calls and got 1,230 s</td>
+<td>The deadline follows the judge time (<a href="https://github.com/marin-community/marin/issues/12930">#12930</a>)</td>
+</tr>
+<tr>
+<td>One failed tmux install cancelled every attempt and left the server idle for about 35 minutes</td>
+<td>One episode error failed the whole run</td>
+<td>Errors fail only their own attempt (<a href="https://github.com/marin-community/marin/issues/12599">#12599</a>)</td>
+</tr>
+<tr>
+<td>Terminal-Bench timed out at 64 parallel attempts</td>
+<td>Model latency, and the Daytona organization hit its CPU limit</td>
+<td>Concurrency 16 or 32 (<a href="https://github.com/marin-community/marin/issues/11664">#11664</a>)</td>
+</tr>
+<tr>
+<td>Laptops couldn't reach the judges after the move to CoreWeave</td>
+<td>The key lived in GCP Secret Manager</td>
+<td>Judges through OpenRouter, pinned to one provider, since OpenRouter otherwise spreads a model over 20 to 30 hosts at different precisions (<a href="https://github.com/marin-community/marin/issues/13076">#13076</a>)</td>
+</tr>
+</tbody></table></div>
+<p>And this week the mini itself got audited: Karan Sagar's trace audit found scores that are invalid for every model, from tasks with empty inputs to a judge that's no longer served (<a href="https://github.com/marin-community/marin/issues/13183">#13183</a>). The six benchmarks that used that judge moved to Muse Spark on Fireworks (<a href="https://github.com/marin-community/marin/issues/13214">#13214</a>). Evalchemy, for the record, was curated into TaskSpec rows (96 declarations for 31 benchmarks) and then removed as a runtime (<a href="https://github.com/marin-community/marin/issues/10757">#10757</a>, <a href="https://github.com/marin-community/marin/issues/10957">#10957</a>). The PRs don't give a reason beyond the replacement itself, and the old verified cohorts stay readable.</p></div>
+</main>
+<footer>An unofficial guide to Marin by Robert Joseph George, built 2026-12-14 from Marin main 95314059c7 (2026-12-13) and the public GitHub threads. Not an official Marin page. Corrections welcome.</footer>
+</body></html>
