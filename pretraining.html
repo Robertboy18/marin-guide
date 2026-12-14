@@ -14,8 +14,7 @@
  viewBox="0.00 0.00 813.10 272.60" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(10.8 261.8)">
 <g id="node1" class="node">
-<title>cat</title>
-<g id="a_node1"><a xlink:href="#step-cat" xlink:title="One mixture component per source, with a rough token count as its first weight" target="_self">
+<g id="a_node1"><a xlink:href="#step-cat" xlink:title="One mixture component per source, with a rough token count as its first weight" target="_self"><title>One mixture component per source, with a rough token count as its first weight</title>
 <path fill="#fdf4e3" stroke="#b7791f" stroke-width="1.3" d="M112,-251C112,-251 24,-251 24,-251 18,-251 12,-245 12,-239 12,-239 12,-222 12,-222 12,-216 18,-210 24,-210 24,-210 112,-210 112,-210 118,-210 124,-216 124,-222 124,-222 124,-239 124,-239 124,-245 118,-251 112,-251"/>
 <text text-anchor="start" x="46.5" y="-237.4" font-family="IBM Plex Sans Medium" font-size="12.00" fill="#1c2530">Catalog</text>
 <text text-anchor="start" x="22" y="-227" font-family="IBM Plex Sans" font-size="10.00" fill="#5a6876">292 sources, pinned</text>
@@ -24,8 +23,7 @@
 </g>
 </g>
 <g id="node2" class="node">
-<title>dl</title>
-<g id="a_node2"><a xlink:href="#step-dl" xlink:title="Zephyr worker pool, 8 parallel downloads by default" target="_self">
+<g id="a_node2"><a xlink:href="#step-dl" xlink:title="Zephyr worker pool, 8 parallel downloads by default" target="_self"><title>Zephyr worker pool, 8 parallel downloads by default</title>
 <path fill="#fdf4e3" stroke="#b7791f" stroke-width="1.3" d="M323.5,-251C323.5,-251 242.5,-251 242.5,-251 236.5,-251 230.5,-245 230.5,-239 230.5,-239 230.5,-222 230.5,-222 230.5,-216 236.5,-210 242.5,-210 242.5,-210 323.5,-210 323.5,-210 329.5,-210 335.5,-216 335.5,-222 335.5,-222 335.5,-239 335.5,-239 335.5,-245 329.5,-251 323.5,-251"/>
 <text text-anchor="start" x="255" y="-237.4" font-family="IBM Plex Sans Medium" font-size="12.00" fill="#1c2530">Download</text>
 <text text-anchor="start" x="254.5" y="-227" font-family="IBM Plex Sans" font-size="10.00" fill="#5a6876">CPU workers</text>
@@ -34,13 +32,11 @@
 </g>
 </g>
 <g id="edge1" class="edge">
-<title>cat&#45;&gt;dl</title>
 <path fill="none" stroke="#7b8794" stroke-width="1.2" d="M124.21,-230.5C154.62,-230.5 192.18,-230.5 223.13,-230.5"/>
 <polygon fill="#7b8794" stroke="#7b8794" stroke-width="1.2" points="223.44,-232.95 230.44,-230.5 223.44,-228.05 223.44,-232.95"/>
 </g>
 <g id="node3" class="node">
-<title>norm</title>
-<g id="a_node3"><a xlink:href="#step-norm" xlink:title="xxh3&#45;128 ids from dupekit, exact dedup by id, sorted shards" target="_self">
+<g id="a_node3"><a xlink:href="#step-norm" xlink:title="xxh3&#45;128 ids from dupekit, exact dedup by id, sorted shards" target="_self"><title>xxh3&#45;128 ids from dupekit, exact dedup by id, sorted shards</title>
 <path fill="#fdf4e3" stroke="#b7791f" stroke-width="1.3" d="M542.5,-251C542.5,-251 453.5,-251 453.5,-251 447.5,-251 441.5,-245 441.5,-239 441.5,-239 441.5,-222 441.5,-222 441.5,-216 447.5,-210 453.5,-210 453.5,-210 542.5,-210 542.5,-210 548.5,-210 554.5,-216 554.5,-222 554.5,-222 554.5,-239 554.5,-239 554.5,-245 548.5,-251 542.5,-251"/>
 <text text-anchor="start" x="469.5" y="-237.4" font-family="IBM Plex Sans Medium" font-size="12.00" fill="#1c2530">Normalize</text>
 <text text-anchor="start" x="451.5" y="-227" font-family="IBM Plex Sans" font-size="10.00" fill="#5a6876">to Parquet, exact ids</text>
@@ -49,13 +45,11 @@
 </g>
 </g>
 <g id="edge2" class="edge">
-<title>dl&#45;&gt;norm</title>
 <path fill="none" stroke="#7b8794" stroke-width="1.2" d="M335.59,-230.5C365.41,-230.5 402.94,-230.5 434.4,-230.5"/>
 <polygon fill="#7b8794" stroke="#7b8794" stroke-width="1.2" points="434.43,-232.95 441.43,-230.5 434.43,-228.05 434.43,-232.95"/>
 </g>
 <g id="node4" class="node">
-<title>emb</title>
-<g id="a_node4"><a xlink:href="#step-emb" xlink:title="int8 Harrier embeddings, computed by H100 TEI servers" target="_self">
+<g id="a_node4"><a xlink:href="#step-emb" xlink:title="int8 Harrier embeddings, computed by H100 TEI servers" target="_self"><title>int8 Harrier embeddings, computed by H100 TEI servers</title>
 <path fill="#fdf4e3" stroke="#b7791f" stroke-width="1.3" d="M764,-251C764,-251 662,-251 662,-251 656,-251 650,-245 650,-239 650,-239 650,-222 650,-222 650,-216 656,-210 662,-210 662,-210 764,-210 764,-210 770,-210 776,-216 776,-222 776,-222 776,-239 776,-239 776,-245 770,-251 764,-251"/>
 <text text-anchor="start" x="694" y="-237.4" font-family="IBM Plex Sans Medium" font-size="12.00" fill="#1c2530">Embed</text>
 <text text-anchor="start" x="665.5" y="-227" font-family="IBM Plex Sans" font-size="10.00" fill="#5a6876">Harrier 0.6b on H100</text>
@@ -64,13 +58,11 @@
 </g>
 </g>
 <g id="edge3" class="edge">
-<title>norm&#45;&gt;emb</title>
 <path fill="none" stroke="#7b8794" stroke-width="1.2" d="M554.77,-230.5C581.72,-230.5 614.2,-230.5 642.69,-230.5"/>
 <polygon fill="#7b8794" stroke="#7b8794" stroke-width="1.2" points="642.84,-232.95 649.84,-230.5 642.84,-228.05 642.84,-232.95"/>
 </g>
 <g id="node5" class="node">
-<title>lab</title>
-<g id="a_node5"><a xlink:href="#step-lab" xlink:title="Topic clusters from Harrier embeddings; a fusion quality scorer on H100" target="_self">
+<g id="a_node5"><a xlink:href="#step-lab" xlink:title="Topic clusters from Harrier embeddings; a fusion quality scorer on H100" target="_self"><title>Topic clusters from Harrier embeddings; a fusion quality scorer on H100</title>
 <path fill="#fdf4e3" stroke="#b7791f" stroke-width="1.3" d="M779.5,-146C779.5,-146 646.5,-146 646.5,-146 640.5,-146 634.5,-140 634.5,-134 634.5,-134 634.5,-117 634.5,-117 634.5,-111 640.5,-105 646.5,-105 646.5,-105 779.5,-105 779.5,-105 785.5,-105 791.5,-111 791.5,-117 791.5,-117 791.5,-134 791.5,-134 791.5,-140 785.5,-146 779.5,-146"/>
 <text text-anchor="start" x="697.5" y="-132.4" font-family="IBM Plex Sans Medium" font-size="12.00" fill="#1c2530">Label</text>
 <text text-anchor="start" x="650.5" y="-122" font-family="IBM Plex Sans" font-size="10.00" fill="#5a6876">40 topics, 5 quality buckets</text>
@@ -79,13 +71,11 @@
 </g>
 </g>
 <g id="edge4" class="edge">
-<title>emb&#45;&gt;lab</title>
 <path fill="none" stroke="#7b8794" stroke-width="1.2" d="M713,-209.76C713,-193.65 713,-171.15 713,-153.46"/>
 <polygon fill="#7b8794" stroke="#7b8794" stroke-width="1.2" points="715.45,-153.2 713,-146.2 710.55,-153.2 715.45,-153.2"/>
 </g>
 <g id="node6" class="node">
-<title>dedup</title>
-<g id="a_node6"><a xlink:href="#step-dedup" xlink:title="MinHash and LSH, connected components, 75% word 3&#45;gram verification" target="_self">
+<g id="a_node6"><a xlink:href="#step-dedup" xlink:title="MinHash and LSH, connected components, 75% word 3&#45;gram verification" target="_self"><title>MinHash and LSH, connected components, 75% word 3&#45;gram verification</title>
 <path fill="#fdf4e3" stroke="#b7791f" stroke-width="1.3" d="M546,-146C546,-146 450,-146 450,-146 444,-146 438,-140 438,-134 438,-134 438,-117 438,-117 438,-111 444,-105 450,-105 450,-105 546,-105 546,-105 552,-105 558,-111 558,-117 558,-117 558,-134 558,-134 558,-140 552,-146 546,-146"/>
 <text text-anchor="start" x="480" y="-132.4" font-family="IBM Plex Sans Medium" font-size="12.00" fill="#1c2530">Dedup</text>
 <text text-anchor="start" x="448" y="-122" font-family="IBM Plex Sans" font-size="10.00" fill="#5a6876">exact + fuzzy MinHash</text>
@@ -94,13 +84,11 @@
 </g>
 </g>
 <g id="edge5" class="edge">
-<title>lab&#45;&gt;dedup</title>
 <path fill="none" stroke="#7b8794" stroke-width="1.2" d="M634.47,-125.5C611.74,-125.5 587.14,-125.5 565.17,-125.5"/>
 <polygon fill="#7b8794" stroke="#7b8794" stroke-width="1.2" points="565.13,-123.05 558.13,-125.5 565.13,-127.95 565.13,-123.05"/>
 </g>
 <g id="node7" class="node">
-<title>decon</title>
-<g id="a_node7"><a xlink:href="#step-decon" xlink:title="Rarest 20&#45;character key per eval item, then two mmBERT scorers on H100" target="_self">
+<g id="a_node7"><a xlink:href="#step-decon" xlink:title="Rarest 20&#45;character key per eval item, then two mmBERT scorers on H100" target="_self"><title>Rarest 20&#45;character key per eval item, then two mmBERT scorers on H100</title>
 <path fill="#fdf4e3" stroke="#b7791f" stroke-width="1.3" d="M331,-146C331,-146 235,-146 235,-146 229,-146 223,-140 223,-134 223,-134 223,-117 223,-117 223,-111 229,-105 235,-105 235,-105 331,-105 331,-105 337,-105 343,-111 343,-117 343,-117 343,-134 343,-134 343,-140 337,-146 331,-146"/>
 <text text-anchor="start" x="240.5" y="-132.4" font-family="IBM Plex Sans Medium" font-size="12.00" fill="#1c2530">Decontaminate</text>
 <text text-anchor="start" x="239" y="-122" font-family="IBM Plex Sans" font-size="10.00" fill="#5a6876">rare keys + encoder</text>
@@ -109,13 +97,11 @@
 </g>
 </g>
 <g id="edge6" class="edge">
-<title>dedup&#45;&gt;decon</title>
 <path fill="none" stroke="#7b8794" stroke-width="1.2" d="M437.82,-125.5C410.57,-125.5 378.24,-125.5 350.19,-125.5"/>
 <polygon fill="#7b8794" stroke="#7b8794" stroke-width="1.2" points="350.16,-123.05 343.16,-125.5 350.16,-127.95 350.16,-123.05"/>
 </g>
 <g id="node8" class="node">
-<title>tok</title>
-<g id="a_node8"><a xlink:href="#step-tok" xlink:title="Per&#45;(topic, quality) Levanter caches on CoreWeave S3" target="_self">
+<g id="a_node8"><a xlink:href="#step-tok" xlink:title="Per&#45;(topic, quality) Levanter caches on CoreWeave S3" target="_self"><title>Per&#45;(topic, quality) Levanter caches on CoreWeave S3</title>
 <path fill="#e9f1fb" stroke="#2b6cb0" stroke-width="1.3" d="M119,-146C119,-146 17,-146 17,-146 11,-146 5,-140 5,-134 5,-134 5,-117 5,-117 5,-111 11,-105 17,-105 17,-105 119,-105 119,-105 125,-105 131,-111 131,-117 131,-117 131,-134 131,-134 131,-140 125,-146 119,-146"/>
 <text text-anchor="start" x="16.5" y="-132.4" font-family="IBM Plex Sans Medium" font-size="12.00" fill="#1c2530">Tokenize and store</text>
 <text text-anchor="start" x="15" y="-122" font-family="IBM Plex Sans" font-size="10.00" fill="#5a6876">200 cells, 23.1T tokens</text>
@@ -124,13 +110,11 @@
 </g>
 </g>
 <g id="edge7" class="edge">
-<title>decon&#45;&gt;tok</title>
 <path fill="none" stroke="#7b8794" stroke-width="1.2" d="M222.82,-125.5C196.6,-125.5 165.67,-125.5 138.38,-125.5"/>
 <polygon fill="#7b8794" stroke="#7b8794" stroke-width="1.2" points="138.16,-123.05 131.16,-125.5 138.16,-127.95 138.16,-123.05"/>
 </g>
 <g id="node9" class="node">
-<title>mix</title>
-<g id="a_node9"><a xlink:href="#step-mix" xlink:title="Initial, main from step 108,000, cooldown from about 80%" target="_self">
+<g id="a_node9"><a xlink:href="#step-mix" xlink:title="Initial, main from step 108,000, cooldown from about 80%" target="_self"><title>Initial, main from step 108,000, cooldown from about 80%</title>
 <path fill="#e9f1fb" stroke="#2b6cb0" stroke-width="1.3" d="M124,-41C124,-41 12,-41 12,-41 6,-41 0,-35 0,-29 0,-29 0,-12 0,-12 0,-6 6,0 12,0 12,0 124,0 124,0 130,0 136,-6 136,-12 136,-12 136,-29 136,-29 136,-35 130,-41 124,-41"/>
 <text text-anchor="start" x="47" y="-27.4" font-family="IBM Plex Sans Medium" font-size="12.00" fill="#1c2530">Mixture</text>
 <text text-anchor="start" x="15.5" y="-17" font-family="IBM Plex Sans" font-size="10.00" fill="#5a6876">200 weights x 3 phases</text>
@@ -139,7 +123,6 @@
 </g>
 </g>
 <g id="edge8" class="edge">
-<title>tok&#45;&gt;mix</title>
 <path fill="none" stroke="#7b8794" stroke-width="1.2" d="M68,-104.76C68,-88.65 68,-66.15 68,-48.46"/>
 <polygon fill="#7b8794" stroke="#7b8794" stroke-width="1.2" points="70.45,-48.2 68,-41.2 65.55,-48.2 70.45,-48.2"/>
 </g>
@@ -239,16 +222,16 @@ z
      <g id="line2d_1">
       <path d="M 173.234062 337.0752 
 L 173.234062 27.72 
-" clip-path="url(#pcce2fc168e)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
+" clip-path="url(#peebafd25d3)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="line2d_2">
       <defs>
-       <path id="m5779d0b51b" d="M 0 0 
+       <path id="me8db8adbbc" d="M 0 0 
 L 0 3.5 
 " style="stroke: #5a6876; stroke-width: 0.8"/>
       </defs>
       <g>
-       <use xlink:href="#m5779d0b51b" x="173.234062" y="337.0752" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+       <use xlink:href="#me8db8adbbc" x="173.234062" y="337.0752" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_1">
@@ -259,11 +242,11 @@ L 0 3.5
      <g id="line2d_3">
       <path d="M 225.444589 337.0752 
 L 225.444589 27.72 
-" clip-path="url(#pcce2fc168e)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
+" clip-path="url(#peebafd25d3)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="line2d_4">
       <g>
-       <use xlink:href="#m5779d0b51b" x="225.444589" y="337.0752" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+       <use xlink:href="#me8db8adbbc" x="225.444589" y="337.0752" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_2">
@@ -274,11 +257,11 @@ L 225.444589 27.72
      <g id="line2d_5">
       <path d="M 277.655115 337.0752 
 L 277.655115 27.72 
-" clip-path="url(#pcce2fc168e)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
+" clip-path="url(#peebafd25d3)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="line2d_6">
       <g>
-       <use xlink:href="#m5779d0b51b" x="277.655115" y="337.0752" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+       <use xlink:href="#me8db8adbbc" x="277.655115" y="337.0752" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_3">
@@ -289,11 +272,11 @@ L 277.655115 27.72
      <g id="line2d_7">
       <path d="M 329.865641 337.0752 
 L 329.865641 27.72 
-" clip-path="url(#pcce2fc168e)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
+" clip-path="url(#peebafd25d3)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="line2d_8">
       <g>
-       <use xlink:href="#m5779d0b51b" x="329.865641" y="337.0752" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+       <use xlink:href="#me8db8adbbc" x="329.865641" y="337.0752" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_4">
@@ -304,11 +287,11 @@ L 329.865641 27.72
      <g id="line2d_9">
       <path d="M 382.076168 337.0752 
 L 382.076168 27.72 
-" clip-path="url(#pcce2fc168e)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
+" clip-path="url(#peebafd25d3)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="line2d_10">
       <g>
-       <use xlink:href="#m5779d0b51b" x="382.076168" y="337.0752" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+       <use xlink:href="#me8db8adbbc" x="382.076168" y="337.0752" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_5">
@@ -319,11 +302,11 @@ L 382.076168 27.72
      <g id="line2d_11">
       <path d="M 434.286694 337.0752 
 L 434.286694 27.72 
-" clip-path="url(#pcce2fc168e)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
+" clip-path="url(#peebafd25d3)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="line2d_12">
       <g>
-       <use xlink:href="#m5779d0b51b" x="434.286694" y="337.0752" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+       <use xlink:href="#me8db8adbbc" x="434.286694" y="337.0752" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_6">
@@ -334,11 +317,11 @@ L 434.286694 27.72
      <g id="line2d_13">
       <path d="M 486.49722 337.0752 
 L 486.49722 27.72 
-" clip-path="url(#pcce2fc168e)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
+" clip-path="url(#peebafd25d3)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="line2d_14">
       <g>
-       <use xlink:href="#m5779d0b51b" x="486.49722" y="337.0752" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+       <use xlink:href="#me8db8adbbc" x="486.49722" y="337.0752" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_7">
@@ -393,7 +376,7 @@ L 408.181431 52.973619
 L 408.181431 41.7816 
 L 173.234062 41.7816 
 z
-" clip-path="url(#pcce2fc168e)" style="fill: #257de0"/>
+" clip-path="url(#peebafd25d3)" style="fill: #257de0"/>
    </g>
    <g id="m0_1" class="mark"><title>Command-line agent transcripts, initial (step 0): 1.3%</title>
     <path d="M 173.234062 101.776025 
@@ -401,7 +384,7 @@ L 207.170905 101.776025
 L 207.170905 90.584006 
 L 173.234062 90.584006 
 z
-" clip-path="url(#pcce2fc168e)" style="fill: #257de0"/>
+" clip-path="url(#peebafd25d3)" style="fill: #257de0"/>
    </g>
    <g id="m0_2" class="mark"><title>Natural-science research, initial (step 0): 8.8%</title>
     <path d="M 173.234062 150.578431 
@@ -409,7 +392,7 @@ L 402.960378 150.578431
 L 402.960378 139.386413 
 L 173.234062 139.386413 
 z
-" clip-path="url(#pcce2fc168e)" style="fill: #257de0"/>
+" clip-path="url(#peebafd25d3)" style="fill: #257de0"/>
    </g>
    <g id="m0_3" class="mark"><title>General software and web code, initial (step 0): 7.9%</title>
     <path d="M 173.234062 199.380837 
@@ -417,7 +400,7 @@ L 379.465641 199.380837
 L 379.465641 188.188819 
 L 173.234062 188.188819 
 z
-" clip-path="url(#pcce2fc168e)" style="fill: #257de0"/>
+" clip-path="url(#peebafd25d3)" style="fill: #257de0"/>
    </g>
    <g id="m0_4" class="mark"><title>Mathematics problems and proofs, initial (step 0): 4.3%</title>
     <path d="M 173.234062 248.183244 
@@ -425,7 +408,7 @@ L 285.486694 248.183244
 L 285.486694 236.991225 
 L 173.234062 236.991225 
 z
-" clip-path="url(#pcce2fc168e)" style="fill: #257de0"/>
+" clip-path="url(#peebafd25d3)" style="fill: #257de0"/>
    </g>
    <g id="m0_5" class="mark"><title>Law, courts and regulation, initial (step 0): 1.1%</title>
     <path d="M 173.234062 296.98565 
@@ -433,7 +416,7 @@ L 201.949852 296.98565
 L 201.949852 285.793631 
 L 173.234062 285.793631 
 z
-" clip-path="url(#pcce2fc168e)" style="fill: #257de0"/>
+" clip-path="url(#peebafd25d3)" style="fill: #257de0"/>
    </g>
    <g id="m1_0" class="mark"><title>Performance logs and low-level code, main (step 108,000): 10.6%</title>
     <path d="M 173.234062 65.987594 
@@ -441,7 +424,7 @@ L 449.949852 65.987594
 L 449.949852 54.795575 
 L 173.234062 54.795575 
 z
-" clip-path="url(#pcce2fc168e)" style="fill: #f47230"/>
+" clip-path="url(#peebafd25d3)" style="fill: #f47230"/>
    </g>
    <g id="m1_1" class="mark"><title>Command-line agent transcripts, main (step 108,000): 6.0%</title>
     <path d="M 173.234062 114.79 
@@ -449,7 +432,7 @@ L 329.865641 114.79
 L 329.865641 103.597981 
 L 173.234062 103.597981 
 z
-" clip-path="url(#pcce2fc168e)" style="fill: #f47230"/>
+" clip-path="url(#peebafd25d3)" style="fill: #f47230"/>
    </g>
    <g id="m1_2" class="mark"><title>Natural-science research, main (step 108,000): 6.9%</title>
     <path d="M 173.234062 163.592406 
@@ -457,7 +440,7 @@ L 353.360378 163.592406
 L 353.360378 152.400388 
 L 173.234062 152.400388 
 z
-" clip-path="url(#pcce2fc168e)" style="fill: #f47230"/>
+" clip-path="url(#peebafd25d3)" style="fill: #f47230"/>
    </g>
    <g id="m1_3" class="mark"><title>General software and web code, main (step 108,000): 4.5%</title>
     <path d="M 173.234062 212.394812 
@@ -465,7 +448,7 @@ L 290.707747 212.394812
 L 290.707747 201.202794 
 L 173.234062 201.202794 
 z
-" clip-path="url(#pcce2fc168e)" style="fill: #f47230"/>
+" clip-path="url(#peebafd25d3)" style="fill: #f47230"/>
    </g>
    <g id="m1_4" class="mark"><title>Mathematics problems and proofs, main (step 108,000): 1.8%</title>
     <path d="M 173.234062 261.197219 
@@ -473,7 +456,7 @@ L 220.223536 261.197219
 L 220.223536 250.0052 
 L 173.234062 250.0052 
 z
-" clip-path="url(#pcce2fc168e)" style="fill: #f47230"/>
+" clip-path="url(#peebafd25d3)" style="fill: #f47230"/>
    </g>
    <g id="m1_5" class="mark"><title>Law, courts and regulation, main (step 108,000): 3.6%</title>
     <path d="M 173.234062 309.999625 
@@ -481,7 +464,7 @@ L 267.21301 309.999625
 L 267.21301 298.807606 
 L 173.234062 298.807606 
 z
-" clip-path="url(#pcce2fc168e)" style="fill: #f47230"/>
+" clip-path="url(#peebafd25d3)" style="fill: #f47230"/>
    </g>
    <g id="m2_0" class="mark"><title>Performance logs and low-level code, cooldown (step 312,192): 11.4%</title>
     <path d="M 173.234062 79.001569 
@@ -489,7 +472,7 @@ L 470.834062 79.001569
 L 470.834062 67.80955 
 L 173.234062 67.80955 
 z
-" clip-path="url(#pcce2fc168e)" style="fill: #00b894"/>
+" clip-path="url(#peebafd25d3)" style="fill: #00b894"/>
    </g>
    <g id="m2_1" class="mark"><title>Command-line agent transcripts, cooldown (step 312,192): 6.6%</title>
     <path d="M 173.234062 127.803975 
@@ -497,7 +480,7 @@ L 345.528799 127.803975
 L 345.528799 116.611956 
 L 173.234062 116.611956 
 z
-" clip-path="url(#pcce2fc168e)" style="fill: #00b894"/>
+" clip-path="url(#peebafd25d3)" style="fill: #00b894"/>
    </g>
    <g id="m2_2" class="mark"><title>Natural-science research, cooldown (step 312,192): 11.3%</title>
     <path d="M 173.234062 176.606381 
@@ -505,7 +488,7 @@ L 468.223536 176.606381
 L 468.223536 165.414363 
 L 173.234062 165.414363 
 z
-" clip-path="url(#pcce2fc168e)" style="fill: #00b894"/>
+" clip-path="url(#peebafd25d3)" style="fill: #00b894"/>
    </g>
    <g id="m2_3" class="mark"><title>General software and web code, cooldown (step 312,192): 3.1%</title>
     <path d="M 173.234062 225.408787 
@@ -513,7 +496,7 @@ L 254.160378 225.408787
 L 254.160378 214.216769 
 L 173.234062 214.216769 
 z
-" clip-path="url(#pcce2fc168e)" style="fill: #00b894"/>
+" clip-path="url(#peebafd25d3)" style="fill: #00b894"/>
    </g>
    <g id="m2_4" class="mark"><title>Mathematics problems and proofs, cooldown (step 312,192): 1.4%</title>
     <path d="M 173.234062 274.211194 
@@ -521,7 +504,7 @@ L 209.781431 274.211194
 L 209.781431 263.019175 
 L 173.234062 263.019175 
 z
-" clip-path="url(#pcce2fc168e)" style="fill: #00b894"/>
+" clip-path="url(#peebafd25d3)" style="fill: #00b894"/>
    </g>
    <g id="m2_5" class="mark"><title>Law, courts and regulation, cooldown (step 312,192): 2.9%</title>
     <path d="M 173.234062 323.0136 
@@ -529,7 +512,7 @@ L 248.939326 323.0136
 L 248.939326 311.821581 
 L 173.234062 311.821581 
 z
-" clip-path="url(#pcce2fc168e)" style="fill: #00b894"/>
+" clip-path="url(#peebafd25d3)" style="fill: #00b894"/>
    </g>
    <g id="patch_3">
     <path d="M 173.234062 337.0752 
@@ -628,7 +611,7 @@ z
   </g>
  </g>
  <defs>
-  <clipPath id="pcce2fc168e">
+  <clipPath id="peebafd25d3">
    <rect x="173.234062" y="27.72" width="357.12" height="309.3552"/>
   </clipPath>
  </defs>
@@ -682,8 +665,7 @@ z
  viewBox="0.00 0.00 835.60 200.03" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(10.8 176.8)">
 <g id="node1" class="node">
-<title>lap</title>
-<g id="a_node1"><a xlink:href="#step-lap" xlink:title="The CLI bundles the working tree and submits it to the hub" target="_self">
+<g id="a_node1"><a xlink:href="#step-lap" xlink:title="The CLI bundles the working tree and submits it to the hub" target="_self"><title>The CLI bundles the working tree and submits it to the hub</title>
 <path fill="#f2f4f6" stroke="#6b7785" stroke-width="1.3" d="M135,-161C135,-161 12,-161 12,-161 6,-161 0,-155 0,-149 0,-149 0,-132 0,-132 0,-126 6,-120 12,-120 12,-120 135,-120 135,-120 141,-120 147,-126 147,-132 147,-132 147,-149 147,-149 147,-155 141,-161 135,-161"/>
 <text text-anchor="start" x="54.5" y="-147.4" font-family="IBM Plex Sans Medium" font-size="12.00" fill="#1c2530">Laptop</text>
 <text text-anchor="start" x="50" y="-137" font-family="IBM Plex Sans" font-size="10.00" fill="#5a6876">iris job run</text>
@@ -692,8 +674,7 @@ z
 </g>
 </g>
 <g id="node2" class="node">
-<title>hub</title>
-<g id="a_node2"><a xlink:href="#step-hub" xlink:title="A pure federation hub that routes every job to a spoke cluster" target="_self">
+<g id="a_node2"><a xlink:href="#step-hub" xlink:title="A pure federation hub that routes every job to a spoke cluster" target="_self"><title>A pure federation hub that routes every job to a spoke cluster</title>
 <path fill="#f2f4f6" stroke="#6b7785" stroke-width="1.3" d="M350,-161C350,-161 247,-161 247,-161 241,-161 235,-155 235,-149 235,-149 235,-132 235,-132 235,-126 241,-120 247,-120 247,-120 350,-120 350,-120 356,-120 362,-126 362,-132 362,-132 362,-149 362,-149 362,-155 356,-161 350,-161"/>
 <text text-anchor="start" x="260" y="-147.4" font-family="IBM Plex Sans Medium" font-size="12.00" fill="#1c2530">Iris hub marin</text>
 <text text-anchor="start" x="245" y="-137" font-family="IBM Plex Sans" font-size="10.00" fill="#5a6876">CoreWeave, no capacity</text>
@@ -702,13 +683,11 @@ z
 </g>
 </g>
 <g id="edge1" class="edge">
-<title>lap&#45;&gt;hub</title>
 <path fill="none" stroke="#7b8794" stroke-width="1.2" d="M147.17,-140.5C173.06,-140.5 202.08,-140.5 227.73,-140.5"/>
 <polygon fill="#7b8794" stroke="#7b8794" stroke-width="1.2" points="227.87,-142.95 234.87,-140.5 227.87,-138.05 227.87,-142.95"/>
 </g>
 <g id="node3" class="node">
-<title>coord</title>
-<g id="a_node3"><a xlink:href="#step-coord" xlink:title="Builds the artifact graph and submits accelerator steps through Fray" target="_self">
+<g id="a_node3"><a xlink:href="#step-coord" xlink:title="Builds the artifact graph and submits accelerator steps through Fray" target="_self"><title>Builds the artifact graph and submits accelerator steps through Fray</title>
 <path fill="#f2f4f6" stroke="#6b7785" stroke-width="1.3" d="M590,-161C590,-161 457,-161 457,-161 451,-161 445,-155 445,-149 445,-149 445,-132 445,-132 445,-126 451,-120 457,-120 457,-120 590,-120 590,-120 596,-120 602,-126 602,-132 602,-132 602,-149 602,-149 602,-155 596,-161 590,-161"/>
 <text text-anchor="start" x="491" y="-147.4" font-family="IBM Plex Sans Medium" font-size="12.00" fill="#1c2530">Coordinator</text>
 <text text-anchor="start" x="494" y="-137" font-family="IBM Plex Sans" font-size="10.00" fill="#5a6876">one CPU task</text>
@@ -717,13 +696,11 @@ z
 </g>
 </g>
 <g id="edge2" class="edge">
-<title>hub&#45;&gt;coord</title>
 <path fill="none" stroke="#7b8794" stroke-width="1.2" d="M362.07,-140.5C385.59,-140.5 412.66,-140.5 437.82,-140.5"/>
 <polygon fill="#7b8794" stroke="#7b8794" stroke-width="1.2" points="437.86,-142.95 444.86,-140.5 437.86,-138.05 437.86,-142.95"/>
 </g>
 <g id="node4" class="node">
-<title>gang</title>
-<g id="a_node4"><a xlink:href="#step-gang" xlink:title="704 GB200s, one JAX process per GPU" target="_self">
+<g id="a_node4"><a xlink:href="#step-gang" xlink:title="704 GB200s, one JAX process per GPU" target="_self"><title>704 GB200s, one JAX process per GPU</title>
 <path fill="#e9f1fb" stroke="#2b6cb0" stroke-width="1.3" d="M802,-166C802,-166 695,-166 695,-166 689,-166 683,-160 683,-154 683,-154 683,-127 683,-127 683,-121 689,-115 695,-115 695,-115 802,-115 802,-115 808,-115 814,-121 814,-127 814,-127 814,-154 814,-154 814,-160 808,-166 802,-166"/>
 <text text-anchor="start" x="713.5" y="-152.4" font-family="IBM Plex Sans Medium" font-size="12.00" fill="#1c2530">GB200 gang</text>
 <text text-anchor="start" x="699.5" y="-142" font-family="IBM Plex Sans" font-size="10.00" fill="#5a6876">11 racks x 16 workers</text>
@@ -733,14 +710,12 @@ z
 </g>
 </g>
 <g id="edge3" class="edge">
-<title>coord&#45;&gt;gang</title>
 <path fill="none" stroke="#7b8794" stroke-width="1.2" d="M602.19,-140.5C626.08,-140.5 652.21,-140.5 675.69,-140.5"/>
 <polygon fill="#7b8794" stroke="#7b8794" stroke-width="1.2" points="675.89,-142.95 682.89,-140.5 675.89,-138.05 675.89,-142.95"/>
 <text text-anchor="start" x="608.1" y="-133.3" font-family="IBM Plex Sans" font-size="9.00" fill="#5a6876">Fray JobRequest</text>
 </g>
 <g id="node5" class="node">
-<title>loop</title>
-<g id="a_node5"><a xlink:href="#step-loop" xlink:title="Grug&#39;s own jitted loop, with Levanter config, data loader and checkpointer" target="_self">
+<g id="a_node5"><a xlink:href="#step-loop" xlink:title="Grug&#39;s own jitted loop, with Levanter config, data loader and checkpointer" target="_self"><title>Grug&#39;s own jitted loop, with Levanter config, data loader and checkpointer</title>
 <path fill="#e9f1fb" stroke="#2b6cb0" stroke-width="1.3" d="M802,-51C802,-51 695,-51 695,-51 689,-51 683,-45 683,-39 683,-39 683,-12 683,-12 683,-6 689,0 695,0 695,0 802,0 802,0 808,0 814,-6 814,-12 814,-12 814,-39 814,-39 814,-45 808,-51 802,-51"/>
 <text text-anchor="start" x="721" y="-37.4" font-family="IBM Plex Sans Medium" font-size="12.00" fill="#1c2530">Train loop</text>
 <text text-anchor="start" x="704" y="-27" font-family="IBM Plex Sans" font-size="10.00" fill="#5a6876">QB routing, MuonH,</text>
@@ -750,13 +725,11 @@ z
 </g>
 </g>
 <g id="edge4" class="edge">
-<title>gang&#45;&gt;loop</title>
 <path fill="none" stroke="#7b8794" stroke-width="1.2" d="M748.5,-114.98C748.5,-98.42 748.5,-76.67 748.5,-58.76"/>
 <polygon fill="#7b8794" stroke="#7b8794" stroke-width="1.2" points="750.95,-58.35 748.5,-51.35 746.05,-58.35 750.95,-58.35"/>
 </g>
 <g id="node6" class="node">
-<title>ckpt</title>
-<g id="a_node6"><a xlink:href="#step-ckpt" xlink:title="Permanent checkpoints are several TB each" target="_self">
+<g id="a_node6"><a xlink:href="#step-ckpt" xlink:title="Permanent checkpoints are several TB each" target="_self"><title>Permanent checkpoints are several TB each</title>
 <path fill="#e9f1fb" stroke="#2b6cb0" stroke-width="1.3" d="M582,-51C582,-51 465,-51 465,-51 459,-51 453,-45 453,-39 453,-39 453,-12 453,-12 453,-6 459,0 465,0 465,0 582,0 582,0 588,0 594,-6 594,-12 594,-12 594,-39 594,-39 594,-45 588,-51 582,-51"/>
 <text text-anchor="start" x="489.5" y="-37.4" font-family="IBM Plex Sans Medium" font-size="12.00" fill="#1c2530">Checkpoints</text>
 <text text-anchor="start" x="482" y="-27" font-family="IBM Plex Sans" font-size="10.00" fill="#5a6876">every 6,000 steps,</text>
@@ -766,13 +739,11 @@ z
 </g>
 </g>
 <g id="edge5" class="edge">
-<title>loop&#45;&gt;ckpt</title>
 <path fill="none" stroke="#7b8794" stroke-width="1.2" d="M682.82,-25.5C657.33,-25.5 627.95,-25.5 601.42,-25.5"/>
 <polygon fill="#7b8794" stroke="#7b8794" stroke-width="1.2" points="601.38,-23.05 594.38,-25.5 601.38,-27.95 601.38,-23.05"/>
 </g>
 <g id="node8" class="node">
-<title>mon</title>
-<g id="a_node8"><a xlink:href="#step-mon" xlink:title="W&amp;B marin_moe, Finelog telemetry; Grafana is turned down after the cutover" target="_self">
+<g id="a_node8"><a xlink:href="#step-mon" xlink:title="W&amp;B marin_moe, Finelog telemetry; Grafana is turned down after the cutover" target="_self"><title>W&amp;B marin_moe, Finelog telemetry; Grafana is turned down after the cutover</title>
 <path fill="#f2f4f6" stroke="#6b7785" stroke-width="1.3" d="M127,-46C127,-46 20,-46 20,-46 14,-46 8,-40 8,-34 8,-34 8,-17 8,-17 8,-11 14,-5 20,-5 20,-5 127,-5 127,-5 133,-5 139,-11 139,-17 139,-17 139,-34 139,-34 139,-40 133,-46 127,-46"/>
 <text text-anchor="start" x="44" y="-32.4" font-family="IBM Plex Sans Medium" font-size="12.00" fill="#1c2530">Monitoring</text>
 <text text-anchor="start" x="36.5" y="-22" font-family="IBM Plex Sans" font-size="10.00" fill="#5a6876">loss, MFU, drops</text>
@@ -781,14 +752,12 @@ z
 </g>
 </g>
 <g id="edge7" class="edge">
-<title>loop&#45;&gt;mon</title>
 <path fill="none" stroke="#7b8794" stroke-width="1.2" stroke-dasharray="5,2" d="M682.97,-10.3C656.5,-4.88 625.55,0.54 597.2,3.2 434.61,18.48 392.49,12.33 229.8,-1.8 202.32,-4.19 172.32,-8.35 146.02,-12.53"/>
 <polygon fill="#7b8794" stroke="#7b8794" stroke-width="1.2" points="145.58,-10.12 139.06,-13.65 146.36,-14.96 145.58,-10.12"/>
 <text text-anchor="start" x="379.54" y="8.84" font-family="IBM Plex Sans" font-size="9.00" fill="#5a6876">metrics</text>
 </g>
 <g id="node7" class="node">
-<title>exp</title>
-<g id="a_node7"><a xlink:href="#step-exp" xlink:title="CPU export, then a paced upload to a Hugging Face branch" target="_self">
+<g id="a_node7"><a xlink:href="#step-exp" xlink:title="CPU export, then a paced upload to a Hugging Face branch" target="_self"><title>CPU export, then a paced upload to a Hugging Face branch</title>
 <path fill="#fcecf0" stroke="#b83258" stroke-width="1.3" d="M352,-46C352,-46 245,-46 245,-46 239,-46 233,-40 233,-34 233,-34 233,-17 233,-17 233,-11 239,-5 245,-5 245,-5 352,-5 352,-5 358,-5 364,-11 364,-17 364,-17 364,-34 364,-34 364,-40 358,-46 352,-46"/>
 <text text-anchor="start" x="280.5" y="-32.4" font-family="IBM Plex Sans Medium" font-size="12.00" fill="#1c2530">Export</text>
 <text text-anchor="start" x="259.5" y="-22" font-family="IBM Plex Sans" font-size="10.00" fill="#5a6876">BF16 safetensors</text>
@@ -797,7 +766,6 @@ z
 </g>
 </g>
 <g id="edge6" class="edge">
-<title>ckpt&#45;&gt;exp</title>
 <path fill="none" stroke="#7b8794" stroke-width="1.2" d="M452.93,-25.5C427.01,-25.5 397.63,-25.5 371.5,-25.5"/>
 <polygon fill="#7b8794" stroke="#7b8794" stroke-width="1.2" points="371.23,-23.05 364.23,-25.5 371.23,-27.95 371.23,-23.05"/>
 </g>
@@ -871,12 +839,12 @@ z
     <g id="xtick_1">
      <g id="line2d_1">
       <defs>
-       <path id="mc29a0b0ff2" d="M 0 0 
+       <path id="m18cddd3494" d="M 0 0 
 L 0 3.5 
 " style="stroke: #5a6876; stroke-width: 0.8"/>
       </defs>
       <g>
-       <use xlink:href="#mc29a0b0ff2" x="68.893352" y="148.464" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+       <use xlink:href="#m18cddd3494" x="68.893352" y="148.464" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_1">
@@ -886,7 +854,7 @@ L 0 3.5
     <g id="xtick_2">
      <g id="line2d_2">
       <g>
-       <use xlink:href="#mc29a0b0ff2" x="110.146462" y="148.464" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+       <use xlink:href="#m18cddd3494" x="110.146462" y="148.464" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_2">
@@ -896,7 +864,7 @@ L 0 3.5
     <g id="xtick_3">
      <g id="line2d_3">
       <g>
-       <use xlink:href="#mc29a0b0ff2" x="151.399571" y="148.464" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+       <use xlink:href="#m18cddd3494" x="151.399571" y="148.464" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_3">
@@ -906,7 +874,7 @@ L 0 3.5
     <g id="xtick_4">
      <g id="line2d_4">
       <g>
-       <use xlink:href="#mc29a0b0ff2" x="192.65268" y="148.464" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+       <use xlink:href="#m18cddd3494" x="192.65268" y="148.464" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_4">
@@ -916,7 +884,7 @@ L 0 3.5
     <g id="xtick_5">
      <g id="line2d_5">
       <g>
-       <use xlink:href="#mc29a0b0ff2" x="233.90579" y="148.464" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+       <use xlink:href="#m18cddd3494" x="233.90579" y="148.464" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_5">
@@ -926,7 +894,7 @@ L 0 3.5
     <g id="xtick_6">
      <g id="line2d_6">
       <g>
-       <use xlink:href="#mc29a0b0ff2" x="275.158899" y="148.464" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+       <use xlink:href="#m18cddd3494" x="275.158899" y="148.464" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_6">
@@ -936,7 +904,7 @@ L 0 3.5
     <g id="xtick_7">
      <g id="line2d_7">
       <g>
-       <use xlink:href="#mc29a0b0ff2" x="316.412009" y="148.464" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+       <use xlink:href="#m18cddd3494" x="316.412009" y="148.464" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_7">
@@ -946,7 +914,7 @@ L 0 3.5
     <g id="xtick_8">
      <g id="line2d_8">
       <g>
-       <use xlink:href="#mc29a0b0ff2" x="357.665118" y="148.464" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+       <use xlink:href="#m18cddd3494" x="357.665118" y="148.464" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_8">
@@ -956,7 +924,7 @@ L 0 3.5
     <g id="xtick_9">
      <g id="line2d_9">
       <g>
-       <use xlink:href="#mc29a0b0ff2" x="398.918228" y="148.464" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+       <use xlink:href="#m18cddd3494" x="398.918228" y="148.464" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_9">
@@ -972,16 +940,16 @@ L 0 3.5
      <g id="line2d_10">
       <path d="M 52.660625 141.912 
 L 409.780625 141.912 
-" clip-path="url(#p06de2c8f1e)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
+" clip-path="url(#p0b9276312a)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="line2d_11">
       <defs>
-       <path id="m73f68dfe31" d="M 0 0 
+       <path id="m109cbca503" d="M 0 0 
 L -3.5 0 
 " style="stroke: #1c2530; stroke-width: 0.8"/>
       </defs>
       <g>
-       <use xlink:href="#m73f68dfe31" x="52.660625" y="141.912" style="fill: #1c2530; stroke: #1c2530; stroke-width: 0.8"/>
+       <use xlink:href="#m109cbca503" x="52.660625" y="141.912" style="fill: #1c2530; stroke: #1c2530; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_11">
@@ -992,11 +960,11 @@ L -3.5 0
      <g id="line2d_12">
       <path d="M 52.660625 98.232 
 L 409.780625 98.232 
-" clip-path="url(#p06de2c8f1e)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
+" clip-path="url(#p0b9276312a)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="line2d_13">
       <g>
-       <use xlink:href="#m73f68dfe31" x="52.660625" y="98.232" style="fill: #1c2530; stroke: #1c2530; stroke-width: 0.8"/>
+       <use xlink:href="#m109cbca503" x="52.660625" y="98.232" style="fill: #1c2530; stroke: #1c2530; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_12">
@@ -1007,11 +975,11 @@ L 409.780625 98.232
      <g id="line2d_14">
       <path d="M 52.660625 54.552 
 L 409.780625 54.552 
-" clip-path="url(#p06de2c8f1e)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
+" clip-path="url(#p0b9276312a)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="line2d_15">
       <g>
-       <use xlink:href="#m73f68dfe31" x="52.660625" y="54.552" style="fill: #1c2530; stroke: #1c2530; stroke-width: 0.8"/>
+       <use xlink:href="#m109cbca503" x="52.660625" y="54.552" style="fill: #1c2530; stroke: #1c2530; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_13">
@@ -1022,11 +990,11 @@ L 409.780625 54.552
      <g id="line2d_16">
       <path d="M 52.660625 10.872 
 L 409.780625 10.872 
-" clip-path="url(#p06de2c8f1e)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
+" clip-path="url(#p0b9276312a)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="line2d_17">
       <g>
-       <use xlink:href="#m73f68dfe31" x="52.660625" y="10.872" style="fill: #1c2530; stroke: #1c2530; stroke-width: 0.8"/>
+       <use xlink:href="#m109cbca503" x="52.660625" y="10.872" style="fill: #1c2530; stroke: #1c2530; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_14">
@@ -1047,11 +1015,11 @@ L 390.874696 54.552
 L 390.874696 10.872 
 L 393.547898 10.872 
 L 393.547898 10.872 
-" clip-path="url(#p06de2c8f1e)" style="fill: none; stroke: #257de0; stroke-width: 2; stroke-linecap: square"/>
+" clip-path="url(#p0b9276312a)" style="fill: none; stroke: #257de0; stroke-width: 2; stroke-linecap: square"/>
    </g>
    <g id="m0" class="mark"><title>16K from step 257,553 (2026-10-14)</title>
     <defs>
-     <path id="mdc0ff18603" d="M 0 3.5 
+     <path id="m1c6d2947b1" d="M 0 3.5 
 C 0.928211 3.5 1.81853 3.131218 2.474874 2.474874 
 C 3.131218 1.81853 3.5 0.928211 3.5 0 
 C 3.5 -0.928211 3.131218 -1.81853 2.474874 -2.474874 
@@ -1063,18 +1031,18 @@ C -1.81853 3.131218 -0.928211 3.5 0 3.5
 z
 " style="stroke: #ffffff; stroke-width: 1.5"/>
     </defs>
-    <g clip-path="url(#p06de2c8f1e)">
-     <use xlink:href="#mdc0ff18603" x="281.390594" y="98.232" style="fill: #257de0; stroke: #ffffff; stroke-width: 1.5"/>
+    <g clip-path="url(#p0b9276312a)">
+     <use xlink:href="#m1c6d2947b1" x="281.390594" y="98.232" style="fill: #257de0; stroke: #ffffff; stroke-width: 1.5"/>
     </g>
    </g>
    <g id="m1" class="mark"><title>65K from step 372,000 (2026-11-02)</title>
-    <g clip-path="url(#p06de2c8f1e)">
-     <use xlink:href="#mdc0ff18603" x="375.816486" y="54.552" style="fill: #257de0; stroke: #ffffff; stroke-width: 1.5"/>
+    <g clip-path="url(#p0b9276312a)">
+     <use xlink:href="#m1c6d2947b1" x="375.816486" y="54.552" style="fill: #257de0; stroke: #ffffff; stroke-width: 1.5"/>
     </g>
    </g>
    <g id="m2" class="mark"><title>262K from step 390,251 (2026-11-07), 3,240 more steps</title>
-    <g clip-path="url(#p06de2c8f1e)">
-     <use xlink:href="#mdc0ff18603" x="390.874696" y="10.872" style="fill: #257de0; stroke: #ffffff; stroke-width: 1.5"/>
+    <g clip-path="url(#p0b9276312a)">
+     <use xlink:href="#m1c6d2947b1" x="390.874696" y="10.872" style="fill: #257de0; stroke: #ffffff; stroke-width: 1.5"/>
     </g>
    </g>
    <g id="patch_3">
@@ -1090,7 +1058,7 @@ L 409.780625 148.464
   </g>
  </g>
  <defs>
-  <clipPath id="p06de2c8f1e">
+  <clipPath id="p0b9276312a">
    <rect x="52.660625" y="4.32" width="357.12" height="144.144"/>
   </clipPath>
  </defs>
@@ -1173,16 +1141,16 @@ z
      <g id="line2d_1">
       <path d="M 121.971563 163.9872 
 L 121.971563 4.32 
-" clip-path="url(#p11e402f900)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
+" clip-path="url(#pc98e10d58e)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="line2d_2">
       <defs>
-       <path id="mcf852792df" d="M 0 0 
+       <path id="m3236fd6b5d" d="M 0 0 
 L 0 3.5 
 " style="stroke: #5a6876; stroke-width: 0.8"/>
       </defs>
       <g>
-       <use xlink:href="#mcf852792df" x="121.971563" y="163.9872" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+       <use xlink:href="#m3236fd6b5d" x="121.971563" y="163.9872" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_1">
@@ -1193,11 +1161,11 @@ L 0 3.5
      <g id="line2d_3">
       <path d="M 162.759173 163.9872 
 L 162.759173 4.32 
-" clip-path="url(#p11e402f900)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
+" clip-path="url(#pc98e10d58e)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="line2d_4">
       <g>
-       <use xlink:href="#mcf852792df" x="162.759173" y="163.9872" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+       <use xlink:href="#m3236fd6b5d" x="162.759173" y="163.9872" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_2">
@@ -1208,11 +1176,11 @@ L 162.759173 4.32
      <g id="line2d_5">
       <path d="M 203.546783 163.9872 
 L 203.546783 4.32 
-" clip-path="url(#p11e402f900)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
+" clip-path="url(#pc98e10d58e)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="line2d_6">
       <g>
-       <use xlink:href="#mcf852792df" x="203.546783" y="163.9872" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+       <use xlink:href="#m3236fd6b5d" x="203.546783" y="163.9872" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_3">
@@ -1223,11 +1191,11 @@ L 203.546783 4.32
      <g id="line2d_7">
       <path d="M 244.334393 163.9872 
 L 244.334393 4.32 
-" clip-path="url(#p11e402f900)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
+" clip-path="url(#pc98e10d58e)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="line2d_8">
       <g>
-       <use xlink:href="#mcf852792df" x="244.334393" y="163.9872" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+       <use xlink:href="#m3236fd6b5d" x="244.334393" y="163.9872" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_4">
@@ -1238,11 +1206,11 @@ L 244.334393 4.32
      <g id="line2d_9">
       <path d="M 285.122003 163.9872 
 L 285.122003 4.32 
-" clip-path="url(#p11e402f900)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
+" clip-path="url(#pc98e10d58e)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="line2d_10">
       <g>
-       <use xlink:href="#mcf852792df" x="285.122003" y="163.9872" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+       <use xlink:href="#m3236fd6b5d" x="285.122003" y="163.9872" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_5">
@@ -1253,11 +1221,11 @@ L 285.122003 4.32
      <g id="line2d_11">
       <path d="M 325.909614 163.9872 
 L 325.909614 4.32 
-" clip-path="url(#p11e402f900)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
+" clip-path="url(#pc98e10d58e)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="line2d_12">
       <g>
-       <use xlink:href="#mcf852792df" x="325.909614" y="163.9872" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+       <use xlink:href="#m3236fd6b5d" x="325.909614" y="163.9872" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_6">
@@ -1268,11 +1236,11 @@ L 325.909614 4.32
      <g id="line2d_13">
       <path d="M 366.697224 163.9872 
 L 366.697224 4.32 
-" clip-path="url(#p11e402f900)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
+" clip-path="url(#pc98e10d58e)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="line2d_14">
       <g>
-       <use xlink:href="#mcf852792df" x="366.697224" y="163.9872" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+       <use xlink:href="#m3236fd6b5d" x="366.697224" y="163.9872" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_7">
@@ -1283,11 +1251,11 @@ L 366.697224 4.32
      <g id="line2d_15">
       <path d="M 407.484834 163.9872 
 L 407.484834 4.32 
-" clip-path="url(#p11e402f900)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
+" clip-path="url(#pc98e10d58e)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="line2d_16">
       <g>
-       <use xlink:href="#mcf852792df" x="407.484834" y="163.9872" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+       <use xlink:href="#m3236fd6b5d" x="407.484834" y="163.9872" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_8">
@@ -1298,11 +1266,11 @@ L 407.484834 4.32
      <g id="line2d_17">
       <path d="M 448.272444 163.9872 
 L 448.272444 4.32 
-" clip-path="url(#p11e402f900)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
+" clip-path="url(#pc98e10d58e)" style="fill: none; stroke: #e6eaee; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="line2d_18">
       <g>
-       <use xlink:href="#mcf852792df" x="448.272444" y="163.9872" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
+       <use xlink:href="#m3236fd6b5d" x="448.272444" y="163.9872" style="fill: #5a6876; stroke: #5a6876; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_9">
@@ -1363,7 +1331,7 @@ L 244.008092 25.171896
 L 244.008092 11.5776 
 L 121.971563 11.5776 
 z
-" clip-path="url(#p11e402f900)" style="fill: #257de0"/>
+" clip-path="url(#pc98e10d58e)" style="fill: #257de0"/>
    </g>
    <g id="m1" class="mark"><title>fixed all-to-all: 19.3%</title>
     <path d="M 121.971563 47.09818 
@@ -1371,7 +1339,7 @@ L 279.167012 47.09818
 L 279.167012 33.503884 
 L 121.971563 33.503884 
 z
-" clip-path="url(#p11e402f900)" style="fill: #257de0"/>
+" clip-path="url(#pc98e10d58e)" style="fill: #257de0"/>
    </g>
    <g id="m2" class="mark"><title>+ gather dispatch: 21.9%</title>
     <path d="M 121.971563 69.024464 
@@ -1379,7 +1347,7 @@ L 300.458145 69.024464
 L 300.458145 55.430168 
 L 121.971563 55.430168 
 z
-" clip-path="url(#p11e402f900)" style="fill: #257de0"/>
+" clip-path="url(#pc98e10d58e)" style="fill: #257de0"/>
    </g>
    <g id="m3" class="mark"><title>+ custom VJPs: 24.1%</title>
     <path d="M 121.971563 90.950748 
@@ -1387,7 +1355,7 @@ L 318.730994 90.950748
 L 318.730994 77.356452 
 L 121.971563 77.356452 
 z
-" clip-path="url(#p11e402f900)" style="fill: #257de0"/>
+" clip-path="url(#pc98e10d58e)" style="fill: #257de0"/>
    </g>
    <g id="m4" class="mark"><title>live hero, ragged (#8549): 22.9%</title>
     <path d="M 121.971563 112.877032 
@@ -1395,7 +1363,7 @@ L 308.534092 112.877032
 L 308.534092 99.282736 
 L 121.971563 99.282736 
 z
-" clip-path="url(#p11e402f900)" style="fill: #257de0"/>
+" clip-path="url(#pc98e10d58e)" style="fill: #257de0"/>
    </g>
    <g id="m5" class="mark"><title>Belay ladder (#12440): 30.8%</title>
     <path d="M 121.971563 134.803316 
@@ -1403,7 +1371,7 @@ L 373.223241 134.803316
 L 373.223241 121.20902 
 L 121.971563 121.20902 
 z
-" clip-path="url(#p11e402f900)" style="fill: #257de0"/>
+" clip-path="url(#pc98e10d58e)" style="fill: #257de0"/>
    </g>
    <g id="m6" class="mark"><title>Belay ladder, MXFP8: 37.1%</title>
     <path d="M 121.971563 156.7296 
@@ -1411,7 +1379,7 @@ L 424.61563 156.7296
 L 424.61563 143.135304 
 L 121.971563 143.135304 
 z
-" clip-path="url(#p11e402f900)" style="fill: #257de0"/>
+" clip-path="url(#pc98e10d58e)" style="fill: #257de0"/>
    </g>
    <g id="patch_3">
     <path d="M 121.971563 163.9872 
@@ -1442,7 +1410,7 @@ L 479.091563 163.9872
   </g>
  </g>
  <defs>
-  <clipPath id="p11e402f900">
+  <clipPath id="pc98e10d58e">
    <rect x="121.971563" y="4.32" width="357.12" height="159.6672"/>
   </clipPath>
  </defs>
