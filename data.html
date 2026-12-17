@@ -213,7 +213,12 @@
 <tr>
 <td>Goedel-Prover-V3 statements, RL</td>
 <td class="num">940 tasks</td>
-<td>the <code>goedel</code> family in Big Mochi (<a href="https://github.com/marin-community/marin/blob/95314059c737532a2116c7c09509b5c4d12e2014/experiments/post_training/task_curation/recipes/big-mochi.json">recipe</a>)</td>
+<td>built as the <code>goedel</code> family for Big Mochi, then left out of the run on 2026-12-14: 0 of 80 rollouts earned a reward (<a href="https://github.com/marin-community/marin/issues/12798#issuecomment-7713488490">#12798</a>)</td>
+</tr>
+<tr>
+<td>Goedel-Prover-V3 trajectories, SFT</td>
+<td class="num">7,391 rows</td>
+<td>draft source with Min Li's audit applied (<a href="https://github.com/marin-community/marin/issues/13590">#13590</a>), tested on Snowball first (<a href="https://github.com/marin-community/marin-logbooks/issues/152">marin-logbooks #152</a>)</td>
 </tr>
 <tr>
 <td>miniF2F test, eval</td>
@@ -238,10 +243,10 @@
 <tr>
 <td>Nemotron Lean proofs, SFT</td>
 <td class="num">5.07% of V10.2's weight</td>
-<td><code>math_proofs_v1/lean</code> (<a href="https://github.com/marin-community/marin/issues/12847">#12847</a>)</td>
+<td><code>math_proofs_v1/lean</code> (<a href="https://github.com/marin-community/marin/issues/12847">#12847</a>); also about 4% of the stored sequences in Mochi's production SFT (<a href="https://github.com/marin-community/marin/blob/95314059c737532a2116c7c09509b5c4d12e2014/experiments/grug/moe_hero_ep/hero_sft_stores_2026_09_29.json">stores</a>)</td>
 </tr>
 </tbody></table></div>
-<p>Everything Lean in RL and evals is graded by the same kernel-replay grader (Lean 4.34.1): check the reference, compile the candidate, export, clean up, then verify the proof in the kernel. Since <a href="https://github.com/marin-community/marin/issues/13113">#13113</a>, a verify timeout scores 0 instead of ending as an infrastructure error, which RL would have skipped. Namespace and module support is approved and waiting to merge (<a href="https://github.com/marin-community/marin/issues/13054">#13054</a>), and the Goedel converter follows it (<a href="https://github.com/marin-community/marin/issues/12971">#12971</a>).</p>
+<p>Everything Lean in RL and evals is graded by the same kernel-replay grader (Lean 4.34.1): check the reference, compile the candidate, export, clean up, then verify the proof in the kernel. Since <a href="https://github.com/marin-community/marin/issues/13113">#13113</a>, a verify timeout scores 0 instead of ending as an infrastructure error, which RL would have skipped. Namespace and module support merged on 2026-12-17 (<a href="https://github.com/marin-community/marin/issues/13054">#13054</a>), and so did the Goedel converter (<a href="https://github.com/marin-community/marin/issues/12971">#12971</a>).</p>
 <p>Other Lean datasets under consideration include the Nemotron-Math-Proofs-Lean-v4.34.1 dataset on Hugging Face (421,675 proofs of 368,218 statements), the SFT allowlist in <a href="https://github.com/marin-community/marin/issues/11648">#11648</a> (323,155 rows), Goedel RL V2 (about 96,800 tasks) and AuXSpec (3,337 tasks).</p></div>
 </main>
 <footer>Updated December 2026</footer>
