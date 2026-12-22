@@ -171,7 +171,8 @@
 <td>eval launcher</td>
 </tr>
 </tbody></table></div>
-<p>The production run is <code>hero-sft-fullab-step393k-v2</code>: step 393,491 to step 400,407 on 11 racks, on the "10.05" full-AB stores with a 20.35% replay share (<a href="https://github.com/marin-community/marin/blob/95314059c737532a2116c7c09509b5c4d12e2014/experiments/post_training/mochi_sft.py">mochi_sft.py</a>). Since 2026-12-10, 10% replay is the canonical recipe (<a href="https://github.com/marin-community/marin/issues/13055">#13055</a>). </p>
+<p>The production run is <code>hero-sft-fullab-step393k-v2</code>: step 393,491 to step 400,407 on 11 racks, on the "10.05" full-AB stores with a 20.35% replay share (<a href="https://github.com/marin-community/marin/blob/95314059c737532a2116c7c09509b5c4d12e2014/experiments/post_training/mochi_sft.py">mochi_sft.py</a>). Since 2026-12-10, 10% replay is the canonical recipe (<a href="https://github.com/marin-community/marin/issues/13055">#13055</a>).</p>
+<p>Mochi SFT2 continues from step 400,407 on 128 GB200s; the training job was submitted on 2026-12-21 (<a href="https://github.com/marin-community/marin/issues/13703">#13703</a>, draft, Ben Feuer). Its mix is 90% new data, 6.3B unique tokens, and 10% clean-books replay: nine Phase 3 splits from <code>ricdomolm/deepseek-synthetic</code> (48.8% pooled, 10.5% Terminal-Bench, 8.1% TB-Science lite), Lean Goedel traces (13.1%), Lean Nemotron proofs (8.7%) and Big Mochi trace repair (0.8%), for 4,324 updates. The Phase 3 splits were decontaminated against the December eval items first.</p>
 <p>One issue during SFT was how unevenly the router distributed tokens across experts. With the router bias frozen, SFT data loads a few experts at 15 to 35 times the mean, and the first smoke run dropped 5.0% of routed assignments. Renumbering experts so the capacity blocks balance (greedy LPT) brought it to 0.71%, and six "shadow" experts take it to 0.053% for 4.3% more step time (<a href="https://github.com/marin-community/marin/blob/95314059c737532a2116c7c09509b5c4d12e2014/experiments/grug/moe_hero_ep/README.md#L715-L747">hero README</a>).</p>
 <figure id="fig-micro210"><div class="frame"><svg xmlns:xlink="http://www.w3.org/1999/xlink" aria-labelledby="fig-micro210-caption" role="img" style="width:min(100%, 668px)" viewBox="0 0 500.946591 261.856" xmlns="http://www.w3.org/2000/svg" version="1.1">
 
@@ -1309,7 +1310,32 @@ L 481.105625 182.8368
 </tbody></table></div>
 <p>On the mini eval suite, the two December 8 bundles scored 4.4 and roughly 7 points below step 400,407. The ablation traced much of the drop to removing <code>science_v2/vendor</code> (GPQA Diamond −23.3 points). That's the same source the V5 gates had already cut by two thirds. The <a href="now.html#sft">Now</a> page has the chart.</p>
 <h2 id="lean">Lean in the SFT data</h2>
-<p>Lean is in the mix as <code>math_proofs_v1/lean</code>, from <a href="https://huggingface.co/datasets/nvidia/Nemotron-Math-Proofs-v1">nvidia/Nemotron-Math-Proofs-v1</a>, at 5.07% of V10.2's weight (<a href="https://github.com/marin-community/marin/issues/12847">#12847</a>). Failed proof attempts that survived as training answers are now dropped (<a href="https://github.com/marin-community/marin/issues/13018">#13018</a>), and since 2026-12-17 the source keeps only rows whose own proof passes on Lean 4.34.1 (<a href="https://github.com/marin-community/marin/issues/11648">#11648</a>). Goedel-Prover-V3's agent traces are next: a draft source (<a href="https://github.com/marin-community/marin/issues/13590">#13590</a>) and a Snowball experiment that checks whether SFT on them moves theorem proving off the floor (<a href="https://github.com/marin-community/marin-logbooks/issues/152">marin-logbooks #152</a>).</p></div>
+<p>Lean is in the mix as <code>math_proofs_v1/lean</code>, from <a href="https://huggingface.co/datasets/nvidia/Nemotron-Math-Proofs-v1">nvidia/Nemotron-Math-Proofs-v1</a>, at 5.07% of V10.2's weight (<a href="https://github.com/marin-community/marin/issues/12847">#12847</a>). Failed proof attempts that survived as training answers are now dropped (<a href="https://github.com/marin-community/marin/issues/13018">#13018</a>), and since 2026-12-17 the source keeps only rows whose own proof passes on Lean 4.34.1 (<a href="https://github.com/marin-community/marin/issues/11648">#11648</a>). Goedel-Prover-V3's agent traces merged as a source the same day, 7,391 of 7,426 rows after Min Li's audit (<a href="https://github.com/marin-community/marin/issues/13590">#13590</a>).</p>
+<p>Ben Feuer tested both on Snowball (<a href="https://github.com/marin-community/marin-logbooks/issues/152">marin-logbooks #152</a>): SFT on the Goedel traces, on the verified Nemotron proofs, and on both in one mix, 7.26 passes each. Scored with the compiler (a bash tool and Lean, pass@1 averaged over 8 tries):</p>
+<div class="tablewrap"><table>
+<thead><tr>
+<th>Snowball</th>
+<th>miniF2F</th>
+<th>ProofNet-Verified</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Base (09-21 SFT)</td>
+<td>13.82%</td>
+<td>1.30%</td>
+</tr>
+<tr>
+<td>Goedel traces (7,422)</td>
+<td>48.77%</td>
+<td>21.96%</td>
+</tr>
+<tr>
+<td>Goedel traces + Nemotron proofs (94,064 rows)</td>
+<td>62.91%</td>
+<td>31.65%</td>
+</tr>
+</tbody></table></div>
+<p>Training on both beat each source alone (<a href="https://github.com/marin-community/marin-logbooks/issues/152#issuecomment-7879996868">results</a>), and the <a href="https://huggingface.co/open-athena/Grug-67B-A2B-Lean-Snowball-Arm3-Both-step785">checkpoint</a> is public. Round 2, Goedel-style self-distillation from that model, is sampling under the Goedel-Prover-V3 harness since 2026-12-21 (<a href="https://github.com/marin-community/marin-logbooks/issues/152#issuecomment-7932670988">comment</a>). Mochi SFT2 puts the same two Lean sources at 13.1% and 8.7% of its mix (<a href="https://github.com/marin-community/marin/issues/13703">#13703</a>).</p></div>
 </main>
 <footer>Updated December 2026</footer>
 </body></html>

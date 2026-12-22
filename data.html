@@ -213,12 +213,12 @@
 <tr>
 <td>Goedel-Prover-V3 statements, RL</td>
 <td class="num">940 tasks</td>
-<td>built as the <code>goedel</code> family for Big Mochi, then left out of the run on 2026-12-14: 0 of 80 rollouts earned a reward (<a href="https://github.com/marin-community/marin/issues/12798#issuecomment-7713488490">#12798</a>)</td>
+<td>built as the <code>goedel</code> family for Big Mochi, then left out of the run on 2026-12-14: 0 of 80 rollouts earned a reward (<a href="https://github.com/marin-community/marin/issues/12798#issuecomment-7713488490">#12798</a>). Rebuilt from reads of the whole <code>Main.lean</code> as 1,229 tasks that all compile (<a href="https://github.com/marin-community/marin/issues/13585">#13585</a>, draft), plus an agentic version with a bash tool (<a href="https://github.com/marin-community/marin/issues/13702">#13702</a>, draft)</td>
 </tr>
 <tr>
 <td>Goedel-Prover-V3 trajectories, SFT</td>
 <td class="num">7,391 rows</td>
-<td>draft source with Min Li's audit applied (<a href="https://github.com/marin-community/marin/issues/13590">#13590</a>), tested on Snowball first (<a href="https://github.com/marin-community/marin-logbooks/issues/152">marin-logbooks #152</a>)</td>
+<td>merged 2026-12-17 with Min Li's audit applied (<a href="https://github.com/marin-community/marin/issues/13590">#13590</a>); used in Lean on Snowball (<a href="https://github.com/marin-community/marin-logbooks/issues/152">marin-logbooks #152</a>) and Mochi SFT2 (<a href="https://github.com/marin-community/marin/issues/13703">#13703</a>)</td>
 </tr>
 <tr>
 <td>miniF2F test, eval</td>
@@ -247,7 +247,7 @@
 </tr>
 </tbody></table></div>
 <p>Everything Lean in RL and evals is graded by the same kernel-replay grader (Lean 4.34.1): check the reference, compile the candidate, export, clean up, then verify the proof in the kernel. Since <a href="https://github.com/marin-community/marin/issues/13113">#13113</a>, a verify timeout scores 0 instead of ending as an infrastructure error, which RL would have skipped. Namespace and module support merged on 2026-12-17 (<a href="https://github.com/marin-community/marin/issues/13054">#13054</a>), and so did the Goedel converter (<a href="https://github.com/marin-community/marin/issues/12971">#12971</a>).</p>
-<p>Other Lean datasets under consideration include the Nemotron-Math-Proofs-Lean-v4.34.1 dataset on Hugging Face (421,675 proofs of 368,218 statements), the SFT allowlist in <a href="https://github.com/marin-community/marin/issues/11648">#11648</a> (323,155 rows), Goedel RL V2 (about 96,800 tasks) and AuXSpec (3,337 tasks).</p></div>
+<p>The SFT allowlist in <a href="https://github.com/marin-community/marin/issues/11648">#11648</a> (323,155 rows from the Nemotron-Math-Proofs-Lean-v4.34.1 dataset on Hugging Face, 421,675 proofs of 368,218 statements) merged on 2026-12-17. AuXSpec-Proofs' training split, 2,954 code-verification proofs over 2,840 LeetCode problems, is in review (<a href="https://github.com/marin-community/marin/issues/13266">#13266</a>, Lisa Sun). Goedel RL V2 (about 96,800 tasks) is still under consideration.</p></div>
 </main>
 <footer>Updated December 2026</footer>
 </body></html>

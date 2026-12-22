@@ -132,7 +132,7 @@
 </g>
 </g>
 </svg>
-</div><figcaption id="fig-overview-life-caption"><b>Figure 1.1.</b> SFT started at pretraining step 393,491. Big Mochi is scheduled to start from SFT step 400,407. The dashed edge is chat data, which goes through the same Datakit pipeline as the pretraining text.</figcaption></figure>
+</div><figcaption id="fig-overview-life-caption"><b>Figure 1.1.</b> SFT started at pretraining step 393,491. Big Mochi started from SFT step 400,407 and ran 200 RL steps from Dec 15 to Dec 18. The dashed edge is chat data, which goes through the same Datakit pipeline as the pretraining text.</figcaption></figure>
 <div class="tablewrap"><table>
 <thead><tr>
 <th>Stage</th>
@@ -261,20 +261,20 @@
 </div>
 </div><figcaption><b>Figure 1.2.</b> Marin's software, from the hardware up. Every chip links to its code. Dashed chips are offline or turned down: the GCP TPUs since the control plane moved to CoreWeave on 2026-12-07 (<a href="https://github.com/marin-community/marin/issues/13022">#13022</a>), and Grafana since <a href="https://github.com/marin-community/marin/issues/13226">#13226</a>. All of <code>lib/</code> lives in the one Marin monorepo. SkyRL and Harbor are vendored forks, and the vLLM forks are pinned under <code>config/external/</code>.</figcaption></figure>
 
-<ul><li><strong>There are two training stacks, not one.</strong> Pretraining and SFT run on JAX. Grug is Marin's copy-and-edit template. It borrows Levanter's configs, data loader and checkpointer but runs its own training loop (<a href="https://github.com/marin-community/marin/blob/95314059c737532a2116c7c09509b5c4d12e2014/experiments/grug/README.md">grug README</a>). RL on SkyRL runs on PyTorch, since SkyRL only accepts the Megatron strategy (<a href="https://github.com/marin-community/marin/blob/95314059c737532a2116c7c09509b5c4d12e2014/vendor/skyrl/skyrl-train/skyrl_train/config/validation.py#L119-L121">validation.py</a>), though Big Mochi itself now trains with a Levanter learner (<a href="https://github.com/marin-community/marin/issues/13398">#13398</a>).</li><li><strong>Evals don't run Evalchemy or lm-eval-harness anymore.</strong> Both get compiled into fixed task corpora once, and the eval driver runs those (<a href="https://github.com/marin-community/marin/blob/95314059c737532a2116c7c09509b5c4d12e2014/docs/explanations/evaluation.md">evaluation.md</a>).</li><li><strong>Marin moved its training jobs to CoreWeave in December 2026.</strong> The Iris hub has no capacity of its own and sends every job to a CoreWeave cluster (<a href="https://github.com/marin-community/marin/blob/95314059c737532a2116c7c09509b5c4d12e2014/lib/iris/config/marin.yaml">marin.yaml</a>). The TPUs that trained the 2025 models are offline for the moment.</li></ul>
+<ul><li><strong>There are two training stacks, not one.</strong> Pretraining and SFT run on JAX. Grug is Marin's copy-and-edit template. It borrows Levanter's configs, data loader and checkpointer but runs its own training loop (<a href="https://github.com/marin-community/marin/blob/95314059c737532a2116c7c09509b5c4d12e2014/experiments/grug/README.md">grug README</a>). RL on SkyRL runs on PyTorch, since SkyRL only accepts the Megatron strategy (<a href="https://github.com/marin-community/marin/blob/95314059c737532a2116c7c09509b5c4d12e2014/vendor/skyrl/skyrl-train/skyrl_train/config/validation.py#L119-L121">validation.py</a>), though Big Mochi itself trained with a Levanter learner (<a href="https://github.com/marin-community/marin/issues/13398">#13398</a>).</li><li><strong>Evals don't run Evalchemy or lm-eval-harness anymore.</strong> Both get compiled into fixed task corpora once, and the eval driver runs those (<a href="https://github.com/marin-community/marin/blob/95314059c737532a2116c7c09509b5c4d12e2014/docs/explanations/evaluation.md">evaluation.md</a>).</li><li><strong>Marin moved its training jobs to CoreWeave in December 2026.</strong> The Iris hub has no capacity of its own and sends every job to a CoreWeave cluster (<a href="https://github.com/marin-community/marin/blob/95314059c737532a2116c7c09509b5c4d12e2014/lib/iris/config/marin.yaml">marin.yaml</a>). The TPUs that trained the 2025 models are offline for the moment.</li></ul>
 <h2 id="models">Models and checkpoints</h2>
 <div class="tablewrap"><table>
 <thead><tr>
 <th>Name</th>
 <th>What it is</th>
 <th>Size</th>
-<th>Status on 2026-12-14</th>
+<th>Status on 2026-12-22</th>
 </tr></thead><tbody>
 <tr>
 <td>Mochi</td>
 <td>The 2026 hero, a mixture-of-experts model</td>
 <td>535.5B stored, 22.76B active; 48 layers, 384 routed experts (top 8) plus 2 shared (<a href="https://huggingface.co/open-athena/Marin-Mochi-535B-A23B">HF</a>)</td>
-<td>Base model on HF. SFT step 400,407 is internal and is the start for Big Mochi RL</td>
+<td>Base model on HF. SFT step 400,407 is internal. Big Mochi RL from it went from 37.37 to 45.51 on 23 benchmarks (<a href="https://github.com/marin-community/marin/issues/13731">#13731</a>); Mochi SFT2 continues SFT from it (<a href="https://github.com/marin-community/marin/issues/13703">#13703</a>)</td>
 </tr>
 <tr>
 <td>Snowball</td>
@@ -286,7 +286,7 @@
 <td>Belay</td>
 <td>The recipe from the Belay experiment loop on a small ladder</td>
 <td>not fixed</td>
-<td>Probable architecture for the next hero, "tentatively Q2 2027" (<a href="https://github.com/marin-community/marin/issues/12440">#12440</a>)</td>
+<td>Probable architecture for the next hero, "tentatively Q2 2027" (<a href="https://github.com/marin-community/marin/issues/12440">#12440</a>); compared with the Mochi recipe at d2048 since Dec 19 (<a href="https://github.com/marin-community/marin/issues/13705">#13705</a>)</td>
 </tr>
 <tr>
 <td>Delphi</td>

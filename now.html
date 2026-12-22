@@ -8,10 +8,52 @@
 <nav class="tabs"><a href="index.html">Overview</a><a href="history.html">History</a><a href="pretraining.html">Pretraining</a><a href="sft.html">SFT</a><a href="rl.html">RL</a><a href="evals.html">Evals</a><a href="data.html">Data and tasks</a><a href="now.html" class="on" aria-current="page">Now</a><a href="glossary.html">Glossary</a></nav></div></header>
 <main>
 <div class="prose-wide"><h1>Marin in December 2026</h1>
-<p class="lede">As of December 14, Marin had run small tests for Big Mochi. The full RL run on roughly 70,000 tasks was still pending, with a milestone set for December 21.</p>
-<div class="note">Update, 2026-12-17: Big Mochi is running. It launched on 2026-12-15 on 640 GB200s (64 training, 576 inference) with a Levanter learner, starting from Mochi SFT step 400407 on the 68,652-task set (<a href="https://github.com/marin-community/marin/issues/12798#issuecomment-7738115362">launch log</a>). At step 35 it restarted with nine families, adding SWE-rebench, TaskForge and structural closure (<a href="https://github.com/marin-community/marin/issues/12798#issuecomment-7754208550">restart</a>). By 2026-12-17 at 18:00 UTC it had reached checkpoint 140 of 200. EvalLite stayed close to its starting 86/100, and Mini-lite moved between about 34% and 41%, best 40.78% at step 105 (<a href="https://github.com/marin-community/marin/issues/12798">#12798</a>). Goedel was left out on 2026-12-14. In a test that day, 0 of 80 Goedel rollouts earned a reward with a 32,768-token reply budget, 39 hit the length limit and 1 of 44 proofs compiled (<a href="https://github.com/marin-community/marin/issues/12798#issuecomment-7713488490">comment</a>, <a href="https://github.com/marin-community/marin/issues/12798#issuecomment-7710766457">burn-down</a>). <a href="https://github.com/marin-community/marin/issues/13199">#13199</a> merged with a 2,000-task pilot lock and a 68,652-task full lock in six families. On the SFT side, Bridge plus 10% MRCR data now matches step 400407 on the mini (+0.1 ± 2.0 points, <a href="https://github.com/marin-community/marin/issues/13158#issuecomment-7701493579">comment</a>).</div>
-
-<h2 id="bigmochi">Big Mochi launch checklist</h2>
+<p class="lede">Big Mochi, Marin's first big RL run on Mochi (535B-A23B), finished its 200 steps on December 18. On the 23-benchmark suite it went from 37.37 after SFT to 45.51 (<a href="https://github.com/marin-community/marin/issues/13731">#13731</a>). Until the end of Q1 2027 most of Marin's compute goes to post-training Mochi (<a href="https://openathena.ai/blog/the-next-9-months-of-marin/">The Next 9 Months of Marin</a>).</p>
+<h2 id="results">How did Big Mochi go?</h2>
+<ul><li>It launched on 2026-12-15 on 640 GB200s (64 training, 576 inference) with a Levanter learner, from Mochi SFT step 400407 on the 68,652-task set (<a href="https://github.com/marin-community/marin/issues/12798#issuecomment-7738115362">launch log</a>). At step 35 it restarted with nine families, adding SWE-rebench, TaskForge and structural closure (<a href="https://github.com/marin-community/marin/issues/12798#issuecomment-7754208550">restart</a>), and it reached step 200 on 2026-12-18 (<a href="https://github.com/marin-community/marin/issues/12798#issuecomment-7846185067">training log</a>). Goedel stayed out: in a test on 2026-12-14, 0 of 80 Goedel rollouts earned a reward (<a href="https://github.com/marin-community/marin/issues/12798#issuecomment-7713488490">comment</a>).</li><li>Chris McConnell's report runs the full 23-benchmark suite, each benchmark counted equally (<a href="https://github.com/marin-community/marin/issues/13731">#13731</a>). Steps 150 and 200 were effectively tied. The biggest gains came on LiveCodeBench and IMO AnswerBench, and the biggest drop on <a href="https://github.com/marin-community/marin/issues/13731#issuecomment-7924966164">FACTS Grounding</a>.</li></ul>
+<div class="tablewrap"><table>
+<thead><tr>
+<th>Checkpoint</th>
+<th>Chat and reasoning (17)</th>
+<th>Agents (6)</th>
+<th>All (23)</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>SFT (start of RL)</td>
+<td>40.27</td>
+<td>29.16</td>
+<td>37.37</td>
+</tr>
+<tr>
+<td>RL step 105</td>
+<td>46.51</td>
+<td>35.09</td>
+<td>43.53</td>
+</tr>
+<tr>
+<td>RL step 150</td>
+<td>47.74</td>
+<td>39.13</td>
+<td>45.49</td>
+</tr>
+<tr>
+<td>RL step 200</td>
+<td>48.74</td>
+<td>36.33</td>
+<td>45.51</td>
+</tr>
+<tr>
+<td>SFT to step 200</td>
+<td>+8.48</td>
+<td>+7.18</td>
+<td>+8.14</td>
+</tr>
+</tbody></table></div>
+<ul><li>Two caveats from the report. Mochi SFT tends to loop in its reasoning and RL removes the loops, so timeouts and reasoning budgets decide a lot of the gain. And nine benchmarks were <a href="https://github.com/marin-community/marin/issues/13731#issuecomment-7924967893">set aside</a> for overlap with training data or possible answer exposure; on the rest Mochi still improved, by less.</li><li>Karan Sagar's review of the rollouts in all nine families (<a href="https://github.com/marin-community/marin/issues/13681">#13681</a>): where SFT and step 200 both finished cleanly, step 200 was not a stronger reasoner or instruction follower. It comes with grader changes, for example structural answers scored on the whole response (<a href="https://github.com/marin-community/marin/issues/13685">#13685</a>) and no CalibForge reward when 0 tests ran (<a href="https://github.com/marin-community/marin/issues/13687">#13687</a>).</li><li>The in-run Mini at step 200 was 43.26% (chat 48.24%, agent 29.17%) (<a href="https://github.com/marin-community/marin/issues/12798#issuecomment-7846185067">training log</a>). A separate Mini run scored 44.50, and the team hasn't established why the two differ (<a href="https://github.com/marin-community/marin/issues/13731#issuecomment-7924955685">comment</a>).</li></ul>
+<h2 id="next">What's next?</h2>
+<ul><li>Isaac Hodes's post <a href="https://openathena.ai/blog/the-next-9-months-of-marin/">The Next 9 Months of Marin</a> (2026-12-17): through Q1 2027 most compute goes to post-training Mochi to build and share RL data. From Q2 into Q3 2027 Marin pre-trains a more capable successor, on text and likely images, then post-trains it.</li><li>Mochi SFT2 (<a href="https://github.com/marin-community/marin/issues/13703">#13703</a>, draft, Ben Feuer): continued SFT from step 400407 on 128 GB200s; the training job was submitted on 2026-12-21. 90% is new data (nine Phase 3 splits, Lean Goedel traces 13.1%, Lean Nemotron proofs 8.7%, Big Mochi trace repair 0.8%) and 10% is clean-books replay.</li><li>David Hall set up ten Mochi RL updates on three GB200 racks with compiled vLLM, as a baseline on Snowball tasks; the dry run passed and it is waiting for racks (<a href="https://github.com/marin-community/marin/issues/13716">#13716</a>).</li><li>Larry Dial is comparing the Mochi recipe with Belay, the candidate recipe for the next model, at a shared d2048 shape: Mochi in bf16, then MXFP8, then Belay's architecture, then its optimizer (<a href="https://github.com/marin-community/marin/issues/13705">#13705</a>). Runs 1 and 2 had launched by 2026-12-22.</li></ul>
+<h2 id="bigmochi">Before launch: the checklist</h2>
 <p>David Hall (dlwh) took over coordination in the week of Nov 30 (<a href="https://github.com/marin-community/marin/issues/13246">#13246</a>). The plan lives in <a href="https://github.com/marin-community/marin/issues/12798">#12798</a>: start from the production Mochi SFT checkpoint, step 400,407, and train on a locked task set. On 2026-12-08 dlwh wrote that the new V10.3 SFT base "won't land in time", so the start stays at step 400,407 (<a href="https://github.com/marin-community/marin/issues/12798#issuecomment-7527320790">comment</a>).</p>
 <figure id="fig-bigmochi-mix"><div class="frame"><svg xmlns:xlink="http://www.w3.org/1999/xlink" aria-labelledby="fig-bigmochi-mix-caption" role="img" style="width:min(100%, 701px)" viewBox="0 0 526.019375 205.3072" xmlns="http://www.w3.org/2000/svg" version="1.1">
 
@@ -301,7 +343,7 @@ L 521.699375 163.9872
 <tr>
 <td>Both "launch12" arms died before the first update</td>
 <td>S3 errors that carry checksums crashed FineStore archive commits</td>
-<td>Open, <a href="https://github.com/marin-community/marin/issues/13195">#13195</a></td>
+<td>Closed 2026-12-17 (<a href="https://github.com/marin-community/marin/issues/13195">#13195</a>)</td>
 </tr>
 <tr>
 <td>Graders scored correct work as 0</td>
@@ -577,11 +619,11 @@ L 567.938437 131.1526
 </div><figcaption id="fig-sft-bridge-caption"><b>Figure 8.2.</b> Why Bundle 2 lost: the "bridge" ablation adds Bundle 2's changes one at a time. The drop comes from removing the <code>science_v2/vendor</code> source, not from the new replay or the decontamination. Values are paired differences on the mini chat evals (17 evals, or GPQA Diamond alone); the thick line is ±1 SE, the thin line ±2 SE. These are single runs on small n. Source: <a href="https://github.com/marin-community/marin/issues/13158#issuecomment-7679808458">#13158 comment</a>.</figcaption></figure>
 <p>Marin reduced the default replay share from the production run’s 20.35% to 10% (<a href="https://github.com/marin-community/marin/issues/13055">#13055</a>). Other SFT data fixes since 2026-12-05:</p>
 <ul><li>failed Lean proof attempts dropped from Nemotron Math-Proofs (<a href="https://github.com/marin-community/marin/issues/13018">#13018</a>),</li><li>a tool-converter splice that the audit found in 7.7% of rows fixed (<a href="https://github.com/marin-community/marin/issues/12863">#12863</a>),</li><li>the decontamination bloom filter replaced by rarest-key scanning plus encoder scoring (<a href="https://github.com/marin-community/marin/issues/11993">#11993</a>).</li></ul>
-<p>V10.3 is still not sealed (<a href="https://github.com/marin-community/marin/issues/12738">#12738</a>).</p>
+<p>V10.3 is still not sealed (<a href="https://github.com/marin-community/marin/issues/12738">#12738</a>). Mochi SFT2 builds its own mix (<a href="#next">What's next</a>).</p>
 <h2 id="evals">Evals</h2>
-<ul><li>The machinery for the new eval policy merged: commit-pinned policies in <code>experiments/evaluation/policy/</code>, releases as manifests plus a git tag, and public docs in <code>docs/evaluations/</code> (<a href="https://github.com/marin-community/marin/issues/12896">#12896</a>, <a href="https://github.com/marin-community/marin/issues/12897">#12897</a>, <a href="https://github.com/marin-community/marin/issues/12898">#12898</a>, <a href="https://github.com/marin-community/marin/issues/13163">#13163</a>). The policy itself, <code>marin-2026-12-10</code>, is still called "upcoming" (<a href="https://github.com/marin-community/marin/issues/13214">#13214</a>).</li><li>Karan Sagar's trace audit of the mini suite found scores that are invalid for every model (<a href="https://github.com/marin-community/marin/issues/13183">#13183</a>, 29 comments): ot-tblite tasks with empty inputs, two tb2 tasks that cannot be graded, and a judge (gpt-oss-120b) that is no longer served. The mini moved to the Muse judge (<a href="https://github.com/marin-community/marin/issues/13214">#13214</a>).</li><li>Hint-assisted evals closed as done on 2026-12-12 (<a href="https://github.com/marin-community/marin/issues/9541#issuecomment-7639768265">#9541</a>). Hints on small rungs detect SFT data-recipe changes that unhinted accuracy misses, and forecasts of that change carry across scale. Forecasts of the big model's absolute score do not.</li><li>The long loop's Exp7 rerun (V10.1 mix, SFT then 100 RL updates) moved EvalLite from 0.63 to 0.77 and the mini chat suite from 0.275 to 0.302 (<a href="https://github.com/marin-community/marin/issues/11337#issuecomment-7640660081">#11337</a>).</li></ul>
+<ul><li>The machinery for the new eval policy merged: commit-pinned policies in <code>experiments/evaluation/policy/</code>, releases as manifests plus a git tag, and public docs in <code>docs/evaluations/</code> (<a href="https://github.com/marin-community/marin/issues/12896">#12896</a>, <a href="https://github.com/marin-community/marin/issues/12897">#12897</a>, <a href="https://github.com/marin-community/marin/issues/12898">#12898</a>, <a href="https://github.com/marin-community/marin/issues/13163">#13163</a>). Big Mochi's report runs the <a href="https://github.com/marin-community/marin/blob/f6e7bcf5432c/experiments/evaluation/policy/versions/marin_2026_12_10/README.md"><code>marin_2026_12_10</code></a> policy, 23 benchmarks (<a href="https://github.com/marin-community/marin/issues/13731">#13731</a>).</li><li>Karan Sagar's trace audit of the mini suite found scores that are invalid for every model (<a href="https://github.com/marin-community/marin/issues/13183">#13183</a>, 29 comments): ot-tblite tasks with empty inputs, two tb2 tasks that cannot be graded, and a judge (gpt-oss-120b) that is no longer served. The mini moved to the Muse judge (<a href="https://github.com/marin-community/marin/issues/13214">#13214</a>).</li><li>Hint-assisted evals closed as done on 2026-12-12 (<a href="https://github.com/marin-community/marin/issues/9541#issuecomment-7639768265">#9541</a>). Hints on small rungs detect SFT data-recipe changes that unhinted accuracy misses, and forecasts of that change carry across scale. Forecasts of the big model's absolute score do not.</li><li>The long loop's Exp7 rerun (V10.1 mix, SFT then 100 RL updates) moved EvalLite from 0.63 to 0.77 and the mini chat suite from 0.275 to 0.302 (<a href="https://github.com/marin-community/marin/issues/11337#issuecomment-7640660081">#11337</a>).</li></ul>
 <h2 id="data">RL data</h2>
-<ul><li>Atlas v2 (<a href="https://github.com/marin-community/marin/issues/12948">#12948</a>) is still a draft, last pushed 2026-12-10. Atlas moved from Ben Feuer to Zack Nichols (<a href="https://github.com/marin-community/marin/issues/13246">#13246</a>). The <a href="data.html#atlas">DAPO-Math audit</a> found that over half of the flagged prompts shared only a common phrase with an eval question.</li><li>RL task sets are now a checked-in definition plus a lock under <a href="https://github.com/marin-community/marin/tree/95314059c737532a2116c7c09509b5c4d12e2014/experiments/post_training/task_sets"><code>task_sets/</code></a> (<a href="https://github.com/marin-community/marin/issues/13040">#13040</a>), and the Snowball and Mochi presets read their train and held-out sets from these locks (<a href="https://github.com/marin-community/marin/issues/13041">#13041</a>).</li><li>New sources: sealed SWE-rebench-V2.1 (7,207 graded rows, <a href="https://github.com/marin-community/marin/issues/13097">#13097</a>), about 26,000 TaskForge tasks (<a href="https://github.com/marin-community/marin/issues/13035">#13035</a>), and CalibForge script graders on the agent's machine (<a href="https://github.com/marin-community/marin/issues/13155">#13155</a>). One SWE-rebench task exposed its reference fix in its Git history (<a href="https://github.com/marin-community/marin/issues/13065">#13065</a>).</li></ul>
+<ul><li>Atlas v2 (<a href="https://github.com/marin-community/marin/issues/12948">#12948</a>) is still a draft, last pushed 2026-12-17. Atlas moved from Ben Feuer to Zack Nichols (<a href="https://github.com/marin-community/marin/issues/13246">#13246</a>). The <a href="data.html#atlas">DAPO-Math audit</a> found that over half of the flagged prompts shared only a common phrase with an eval question.</li><li>RL task sets are now a checked-in definition plus a lock under <a href="https://github.com/marin-community/marin/tree/95314059c737532a2116c7c09509b5c4d12e2014/experiments/post_training/task_sets"><code>task_sets/</code></a> (<a href="https://github.com/marin-community/marin/issues/13040">#13040</a>), and the Snowball and Mochi presets read their train and held-out sets from these locks (<a href="https://github.com/marin-community/marin/issues/13041">#13041</a>).</li><li>New sources: sealed SWE-rebench-V2.1 (7,207 graded rows, <a href="https://github.com/marin-community/marin/issues/13097">#13097</a>), about 26,000 TaskForge tasks (<a href="https://github.com/marin-community/marin/issues/13035">#13035</a>), and CalibForge script graders on the agent's machine (<a href="https://github.com/marin-community/marin/issues/13155">#13155</a>). One SWE-rebench task exposed its reference fix in its Git history (<a href="https://github.com/marin-community/marin/issues/13065">#13065</a>).</li></ul>
 <h2 id="infra">The move to CoreWeave</h2>
 <ul><li>On 2026-12-08 the control plane moved from GCP to CoreWeave US-EAST-02A: Iris, Finelog, OpenBao and Grafana (<a href="https://github.com/marin-community/marin/issues/13022">#13022</a>). The TPU CI runner was removed because it "doesn't work anymore" (<a href="https://github.com/marin-community/marin/issues/13064">#13064</a>), and Loom and Belay are not deployed on CoreWeave yet (<a href="https://github.com/marin-community/marin/issues/13180">#13180</a>).</li><li>Security work came with the move: secrets in OpenBao, Iris rejects credentials in job environment variables, and images are scanned on push (<a href="https://github.com/marin-community/marin/issues/13087">#13087</a>, <a href="https://github.com/marin-community/marin/issues/13063">#13063</a>).</li></ul>
 <figure id="fig-merged-prs"><div class="frame"><svg xmlns:xlink="http://www.w3.org/1999/xlink" aria-labelledby="fig-merged-prs-caption" role="img" style="width:min(100%, 593px)" viewBox="0 0 445.200144 205.3072" xmlns="http://www.w3.org/2000/svg" version="1.1">
@@ -845,72 +887,93 @@ L 440.088438 163.9872
 </svg>
 </div><figcaption id="fig-merged-prs-caption"><b>Figure 8.3.</b> Where the work went: the 153 PRs merged from 2026-12-05 to 2026-12-14, each put in one area by hand. Five merged into feature branches, not main. Source: <code>gh pr list --state merged</code>.</figcaption></figure>
 <h2 id="people">Who's doing what?</h2>
-<p>From the standup for the week ending 2026-12-04 (<a href="https://github.com/marin-community/marin/issues/13246">#13246</a>).</p>
+<p>From the standup for the week ending 2026-12-11 (<a href="https://github.com/marin-community/marin/issues/13528">#13528</a>), the last one posted.</p>
 <div class="tablewrap"><table>
 <thead><tr>
 <th>Person</th>
 <th>Did</th>
 <th>Plan</th>
-</tr></thead><tbody>
+</tr></thead>
+<tbody>
 <tr>
-<td>David Hall (dlwh)</td>
-<td>Marin talk at SOFAIR London; Common Crawl workshop; took over Big Mochi coordination</td>
-<td>Shepherd Big Mochi</td>
+<td>Ahmad Qamar (atqamar)</td>
+<td>Built and tested the Big Mochi launch preset (3-rack pilot, full-data rehearsal); locked RL task sets (<a href="https://github.com/marin-community/marin/issues/13040">#13040</a>, <a href="https://github.com/marin-community/marin/issues/13041">#13041</a>); mini-lite scoring during RL (<a href="https://github.com/marin-community/marin/issues/13194">#13194</a>)</td>
+<td>Support the launch; land <a href="https://github.com/marin-community/marin/issues/13199">#13199</a>, <a href="https://github.com/marin-community/marin/issues/13194">#13194</a>, <a href="https://github.com/marin-community/marin/issues/12370">#12370</a>; filter tasks by pass rate before a run</td>
 </tr>
 <tr>
 <td>Amy Sartran (asartran)</td>
-<td>Started the pass over Atlas for ~250k Big Mochi candidates; tested judges</td>
-<td>The candidate list (<a href="https://github.com/marin-community/marin/issues/12852">#12852</a>); Trainium op fusion</td>
+<td>QC'd about 71k tasks in seven groups for Big Mochi (<a href="https://github.com/marin-community/marin/issues/12852">#12852</a>)</td>
+<td>Last Big Mochi prep, then two weeks out</td>
 </tr>
 <tr>
 <td>Ben Feuer (penfever)</td>
-<td>Mochi RL experiments; Atlas ETL</td>
-<td>Hand Atlas ETL over</td>
-</tr>
-<tr>
-<td>Zack Nichols (znichols)</td>
-<td>~12k BixBench-style task proposals (~2k became TaskSpecs); took over Atlas</td>
-<td>Atlas design doc; finish the BixBench catalog</td>
-</tr>
-<tr>
-<td>Chris McConnell (chrismc91)</td>
-<td>Merged the mini policy and eval polish; EvalDash viewer</td>
-<td>Land policy management and the full policy; OOD evals</td>
+<td>Mochi RL experiments (data repair, structure closure); handed off Atlas ETL</td>
+<td>Write the Big Mochi blog</td>
 </tr>
 <tr>
 <td>Betsy Cannon (forklady42)</td>
-<td>Task repair about 5× faster; fixed an Iris sandbox timeout</td>
-<td>Run repair on 2,500 tasks</td>
+<td>Ran task repair on about 1,700 tasks</td>
+<td>Faster repair; data for Big Mochi</td>
 </tr>
 <tr>
-<td>Mark Muchane (muchanem)</td>
-<td>Re-architected the TaskForge PR stack; task repair merged</td>
-<td>Get all TaskForge tasks into Atlas</td>
+<td>Chris McConnell (chrismc91)</td>
+<td>Mini policy after the CoreWeave cutover; RL data decontaminated against the new eval set; policy docs</td>
+<td>Evals for Big Mochi; evals talk at the MfS community meeting</td>
+</tr>
+<tr>
+<td>David Hall (dlwh)</td>
+<td>Big Mochi coordination</td>
+<td>Kick off and babysit Big Mochi</td>
 </tr>
 <tr>
 <td>David Lundgren (davidlundgren)</td>
-<td>Hinted scaling laws; SFT data ablations; Muon vs Adam expert-bank A/B</td>
-<td>Write up findings</td>
+<td>SFT scaling laws (<a href="https://github.com/marin-community/marin/issues/13190">#13190</a>); found Mochi's SFT learning rate too low (<a href="https://github.com/marin-community/marin/issues/13232">#13232</a>); an SFT learning-rate sweep (<a href="https://github.com/marin-community/marin/issues/13223">#13223</a>)</td>
+<td>Coverage doc; hand off PRs before time off</td>
 </tr>
 <tr>
 <td>Gonzalo Benegas (gonzalobenegas)</td>
-<td>FineDNA and SWE-rebench-V2-PRs into Atlas</td>
-<td>Finish them</td>
+<td>MarinDNA paper; FineDNA (<a href="https://github.com/marin-community/marin/issues/12839">#12839</a>); SWE-rebench-V2-PRs blocked by reward hacking (<a href="https://github.com/marin-community/marin/issues/13065">#13065</a>)</td>
+<td>MarinDNA paper; science data</td>
+</tr>
+<tr>
+<td>Karan Sagar (karansag)</td>
+<td>SFT Bundles 1 and 2; MuonH vs Adam for SFT (<a href="https://github.com/marin-community/marin/issues/12610#issuecomment-7607790271">#12610</a>)</td>
+<td>Finish SFT experiments; loop detection; MRCR (<a href="https://github.com/marin-community/marin/issues/12772">#12772</a>)</td>
+</tr>
+<tr>
+<td>Mark Muchane (muchanem)</td>
+<td>Kimi tasks; TaskForge tasks into Atlas; in-house inference design doc; Marina bring-up</td>
+<td>Release the design doc; finish Marina</td>
+</tr>
+<tr>
+<td>Matt Wittmann (mcwitt)</td>
+<td>Ragged EP blog post; Daytona stress tests (declarative mode has about 25% more overhead than snapshots)</td>
+<td>Big Mochi; SWE-rebench fixes into the preset</td>
+</tr>
+<tr>
+<td>Rafal Wojdyla (ravwojdyla)</td>
+<td>Agentic tasks for Big Mochi with Amy and Matt</td>
+<td>More Big Mochi tasks</td>
+</tr>
+<tr>
+<td>Romain Yon (yonromai)</td>
+<td>Mochi PPO 1.58× faster on 64 GB200s (<a href="https://github.com/marin-community/marin/issues/13247">#13247</a>); rolling batches (<a href="https://github.com/marin-community/marin/issues/13241">#13241</a>); Hublot run monitoring; cutoffs for runaway rollouts (<a href="https://github.com/marin-community/marin/issues/13126">#13126</a>)</td>
+<td>Out</td>
 </tr>
 <tr>
 <td>Tim O'Donnell (timodonnell)</td>
-<td>Mochi SFT on SWE-Bench Science and BixBench: tool calls inside reasoning in about half the traces</td>
-<td>MarinFold blog post; new envs into Atlas</td>
+<td>MarinFold blog post; BixBench RL tasks (<a href="https://github.com/marin-community/marin/issues/12829">#12829</a>)</td>
+<td>Marin for Science blog post; MfS RL data into main</td>
 </tr>
 <tr>
-<td>Russell Power (rjpower)</td>
-<td>PR review burndown; new CoreWeave security model</td>
-<td>Roll out CoreWeave-native infra</td>
+<td>Zack Nichols (znichols)</td>
+<td>A few thousand BixBench-like tasks; Atlas back-end refactor</td>
+<td>Update Atlas for the new platform</td>
 </tr>
 </tbody></table></div>
-<p>The week before (<a href="https://github.com/marin-community/marin/issues/12803">#12803</a>) adds Romain Yon (inference "perfmax" RFC, the Hublot RL app, an RL glossary), Matt Wittmann (Kata sandboxes on CoreWeave, dropless expert parallelism for Mochi SFT), Rafal Wojdyla (FineRollout, Daytona v2), Karan Sagar (long-loop search, replay experiments) and Louisa Huang (compute usage in Finelog, Grafana fleet views).</p>
-<h2 id="lean">Lean tasks in Big Mochi</h2>
-<ul><li><code>goedel</code>, 940 Goedel-Prover-V3 statements, was built for Big Mochi but is out of this run: 0 of 80 rollouts earned a reward on 2026-12-14 (<a href="https://github.com/marin-community/marin/issues/12798#issuecomment-7713488490">comment</a>). With RLOO-N, a group where every attempt scores 0 gives no update.</li><li>In the 2026-12-13 agentic probe with GLM-5.3, goedel passed 0 of 10: the model ran out of tokens before writing a proof (<a href="https://github.com/marin-community/marin/issues/13028#issuecomment-7676701764">#13028</a>).</li><li>The grader now scores a verify timeout as 0 rather than an infra error (<a href="https://github.com/marin-community/marin/issues/13113">#13113</a>, merged 2026-12-11). Namespace and module support is approved and waiting to merge (<a href="https://github.com/marin-community/marin/issues/13054">#13054</a>).</li><li>NuminaMath-LEAN dropped 29 tasks with contradictory hypotheses and the ones two judges flagged as vacuous or answer-leaking (<a href="https://github.com/marin-community/marin/issues/12266">#12266</a>, merged 2026-12-12).</li><li>On 2026-12-17 the Lean pieces landed: namespaces and module files in the grader (<a href="https://github.com/marin-community/marin/issues/13054">#13054</a>), the Goedel-Prover-V3 RL sources (<a href="https://github.com/marin-community/marin/issues/12971">#12971</a>) and the Nemotron Lean SFT rows whose proofs pass on 4.34.1 (<a href="https://github.com/marin-community/marin/issues/11648">#11648</a>).</li><li>Goedel-Prover-V3 is now headed for SFT: a draft source that applies Min Li's audit and keeps 7,391 of 7,426 rows (<a href="https://github.com/marin-community/marin/issues/13590">#13590</a>), and a Snowball experiment comparing SFT on those traces, on the verified Nemotron proofs and on both, scored on miniF2F and ProofNet-Verified (<a href="https://github.com/marin-community/marin-logbooks/issues/152">marin-logbooks #152</a>). The Goedel problems stay out of RL.</li></ul></div>
+<p>The week before (<a href="https://github.com/marin-community/marin/issues/13246">#13246</a>) adds Russell Power (PR review burndown, the new CoreWeave security model) and Tim O'Donnell's Mochi SFT runs on SWE-Bench Science and BixBench, where about half the traces put tool calls inside the reasoning.</p>
+<h2 id="lean">Lean</h2>
+<ul><li><code>goedel</code>, 940 Goedel-Prover-V3 statements, was built for Big Mochi but is out of this run: 0 of 80 rollouts earned a reward on 2026-12-14 (<a href="https://github.com/marin-community/marin/issues/12798#issuecomment-7713488490">comment</a>). With RLOO-N, a group where every attempt scores 0 gives no update.</li><li>In the 2026-12-13 agentic probe with GLM-5.3, goedel passed 0 of 10: the model ran out of tokens before writing a proof (<a href="https://github.com/marin-community/marin/issues/13028#issuecomment-7676701764">#13028</a>).</li><li>The grader now scores a verify timeout as 0 rather than an infra error (<a href="https://github.com/marin-community/marin/issues/13113">#13113</a>, merged 2026-12-11).</li><li>NuminaMath-LEAN dropped 29 tasks with contradictory hypotheses and the ones two judges flagged as vacuous or answer-leaking (<a href="https://github.com/marin-community/marin/issues/12266">#12266</a>, merged 2026-12-12).</li><li>On 2026-12-17 the Lean pieces landed: namespaces and module files in the grader (<a href="https://github.com/marin-community/marin/issues/13054">#13054</a>), the Goedel-Prover-V3 RL sources (<a href="https://github.com/marin-community/marin/issues/12971">#12971</a>) and the Nemotron Lean SFT rows whose proofs pass on 4.34.1 (<a href="https://github.com/marin-community/marin/issues/11648">#11648</a>).</li><li>Goedel-Prover-V3 went to SFT instead: the source merged on 2026-12-17 with Min Li's audit, keeping 7,391 of 7,426 rows (<a href="https://github.com/marin-community/marin/issues/13590">#13590</a>).</li><li>Ben Feuer's Lean on Snowball run (<a href="https://github.com/marin-community/marin-logbooks/issues/152">marin-logbooks #152</a>) trained Snowball on those traces, on the verified Nemotron proofs, and on both in one mix. With the compiler, the mix of both got 62.91% on miniF2F and 31.65% on ProofNet-Verified (pass@1, average of 8), up from 13.82% and 1.30% for the base (<a href="https://github.com/marin-community/marin-logbooks/issues/152#issuecomment-7879996868">results</a>). The <a href="https://huggingface.co/open-athena/Grug-67B-A2B-Lean-Snowball-Arm3-Both-step785">checkpoint</a> is public.</li><li>On 2026-12-20 that harness moved to Goedel-Prover-V3's protocol (no 30-minute cap, the model keeps going after a bad submission, a summary at 180k tokens) and PutnamBench joined at pass@4 (<a href="https://github.com/marin-community/marin-logbooks/issues/152#issuecomment-7894202296">comment</a>). Round 2, self-distillation from the mixed run, restarted on 2026-12-21 under that protocol after the old harness gave 5 passing proofs out of 30,229 (<a href="https://github.com/marin-community/marin-logbooks/issues/152#issuecomment-7932670988">comment</a>).</li><li>Lean RL data in review: Goedel tasks frozen only from a read of the whole <code>Main.lean</code>, 1,229 tasks that all compile (<a href="https://github.com/marin-community/marin/issues/13585">#13585</a>, draft); an agentic version with a bash tool, to be rebuilt on top of it (<a href="https://github.com/marin-community/marin/issues/13702">#13702</a>, draft); and Lisa Sun's AuXSpec-Proofs, 2,954 code-verification proofs over 2,840 LeetCode problems (<a href="https://github.com/marin-community/marin/issues/13266">#13266</a>).</li></ul></div>
 </main>
 <footer>Updated December 2026</footer>
 </body></html>
